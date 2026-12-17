@@ -98,7 +98,7 @@ We wrote four principles to keep every decision anchored to the participant: **I
 `[Chart: Comfort by feedback method, as a diverging bar chart]`
 
 **2. Phones and samples don't mix.**
-**69% said they didn't have enough hands** to manage the kit and a phone at once. **54% worried about dropping or splashing their phone.** And **85% preferred to read the instructions first and confirm their steps afterward**, not follow along live.
+**69% said they didn't have enough hands** to manage the kit and a phone at once. **54% worried about dropping or splashing their phone.** And **85% preferred to read the instructions first and confirm their steps afterward**.
 
 **3. People sort before they read.**
 Participants **unpacked and sorted the whole kit before they read the instructions.** Instructions have to work at a glance, in a hurry.
@@ -133,7 +133,7 @@ The workflow mapping showed something important. **The step where the app tells 
 
 ### The Pivot: From a Digital App to a Healthcare Service
 
-The research showed the hardest problems weren't on a screen. They were in **unpacking a box, reading instructions in a cramped bathroom, keeping track of three devices over three weeks, and mailing samples back**. An app couldn't fix any of that on its own.
+The research showed the hardest problems were in **unpacking a box, reading instructions in a cramped bathroom, keeping track of three devices over three weeks, and mailing samples back**. An app couldn't fix any of that on its own.
 
 **I made the case for a service design solution, and Dr. Chandru approved it.** We kept the app for what it does well, the post-collection survey, and designed every other touchpoint around it.
 
@@ -181,7 +181,7 @@ The research showed the hardest problems weren't on a screen. They were in **unp
 
 ### Bridging Digital Design into the Physical World
 
-We didn't leave our digital skills behind. **We translated familiar interface patterns into paper, packaging and labels**, so the physical kit works the way a well-designed app does.
+**We translated familiar interface patterns into paper, packaging and labels**, so the physical kit works the way a well-designed app does.
 
 | Digital pattern | Physical version in the kit |
 |---|---|
@@ -221,10 +221,10 @@ The overview guide went through three rounds: a dense single sheet, two competin
 
 ## Takeaways
 
-* **Question the brief before answering it.** The brief handed us a solution, an app, rather than a problem. I reframed it around the decision Dr. Chandru actually needed to make: **why do participants contaminate samples, and how can she capture that without being in the room?** That reframe is what opened the door to a service solution.
-* **Use research to de-risk decisions, not to confirm them.** Before anyone designed a screen, I ran a quick survey to test the riskiest assumption: that people would talk to their phone mid-collection. **Thirteen responses, analyzed in R, invalidated it in under two weeks**, before the team had sunk a quarter into building it.
-* **Navigate ambiguity by reducing it.** The sponsor's timeline, IRB status and study design kept shifting. Instead of waiting for certainty, we **scoped to what the study needed no matter what changed**: a reusable survey package and a kit that would work for any device.
-* **Influence without authority.** Changing a sponsor's core concept is a stakeholder problem as much as a research one. I **brought evidence and an alternative, not just a no**, and framed the pivot around her goal of reliable data. She approved it the same meeting.
+* **Question the brief before answering it.** The brief handed us a solution: an app. I reframed it around the decision Dr. Chandru actually needed to make: **why do participants contaminate samples, and how can she capture that without being in the room?** That reframe is what opened the door to a service solution.
+* **Use research to de-risk decisions.** Before anyone designed a screen, I ran a quick survey to test the riskiest assumption: that people would talk to their phone mid-collection. **Thirteen responses, analyzed in R, invalidated it in under two weeks**, before the team had sunk a quarter into building it.
+* **Navigate ambiguity by reducing it.** The sponsor's timeline, IRB status and study design kept shifting. We **scoped to what the study needed no matter what changed**: a reusable survey package and a kit that would work for any device.
+* **Influence without authority.** Changing a sponsor's core concept is a stakeholder problem as much as a research one. I **brought evidence and an alternative**, and framed the pivot around her goal of reliable data. She approved it the same meeting.
 * **Build research infrastructure that outlasts the project.** I steered the team to REDCap/MyCap, the HIPAA-compliant platform the lab already used. **The question sets are modular**, so the lab can reuse them to evaluate its own prototypes after we're gone.
 
 **What I'd Measure Next:** The real test is the study itself. I'd pair each participant's survey ratings with their **lab contamination results by device**, to see whether perceived ease predicts a clean sample. I'd also track **kit completion and on-time return rates** as the service's own success metrics.
