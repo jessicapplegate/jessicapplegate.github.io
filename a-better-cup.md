@@ -45,7 +45,7 @@ We reviewed five studies of midstream urine collection devices, from a large ran
 |---|---|---|
 | Hayward et al., *BJGP* 2022 | Single-blind RCT, n=1,264 women | Contamination was nearly identical across Peezy (26.5%), Whiz (28.2%) and standard instructions (29%). **Neither device reduced contamination**, and Peezy failed in 25% of uses. |
 | Glogowska et al., *BJGP* 2023 | Qualitative interviews, n=29 women aged 20–88 | Women liked the devices, but **needed clear instructions** and most didn't know contamination was a problem. Devices were harder to use with limited mobility, higher weight or low vision. |
-| Collier et al., *JCP* 2013 | Non-randomized comparison, 420 renal transplant patients vs. 424 controls | Peezy samples showed **more** contamination markers than the standard method, not fewer. |
+| Collier et al., *JCP* 2013 | Non-randomized comparison, 420 renal transplant patients vs. 424 controls | Peezy samples showed **more** contamination markers than the standard method. |
 | Pilot cohort (NIH manuscript) | Three-arm pilot, n=62 | Peezy samples had lower bacterial counts, but the study **excluded women with recurrent UTIs**, the population our sponsor studies. |
 | NIHR / Forte Medical case study | Manufacturer usability study, n=17 | Reported about a 15% drop in contamination, but from a small, manufacturer-led study. |
 
