@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>UW Medicine: From App to Healthcare Service - Jessica Applegate</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                font-family: "Inter", sans-serif;
+                background-color: #ffffff;
+                color: #1a1a1a;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            nav {
+                backdrop-filter: blur(10px);
+                background-color: rgba(255, 255, 255, 0.8);
+            }
+
+            h1 {
+                letter-spacing: -0.04em;
+                font-weight: 700;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 6rem;
+            }
+
+            .impact-card {
+                border-left: 4px solid #2563eb;
+                background-color: #eff6ff;
+                padding: 1.5rem;
+                border-radius: 0 0.75rem 0.75rem 0;
+            }
+
+            .figure img {
+                transition: box-shadow 0.3s ease, transform 0.3s ease;
+            }
+            .figure:hover img {
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XBKCQCB5FH');
+    </script>
+    <body class="selection:bg-blue-100 selection:text-blue-900">
+        <nav class="fixed top-0 w-full z-50 py-6">
+            <div class="container mx-auto px-6 flex justify-between items-center">
+                <a href="index.html" class="text-xl font-bold tracking-tighter">Jessica Applegate</a>
+                <div class="hidden md:flex items-center space-x-10 text-sm font-medium text-gray-500">
+                    <a href="index.html#projects" class="hover:text-black transition-colors">Work</a>
+                    <a href="about.html" class="hover:text-black transition-colors">About</a>
+                    <a
+                        href="https://docs.google.com/document/d/15MfiJ6FZPKg8WslcF1OjXYO_8v2TTUzG/edit"
+                        target="_blank"
+                        class="px-5 py-2.5 bg-black text-white rounded-full hover:bg-gray-800 transition-all"
+                        >Resume</a
+                    >
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mx-auto flex flex-wrap pt-32 pb-16">
+            <!-- Side Navigation -->
+            <aside class="w-full sm:w-1/4 md:w-1/5 px-2">
+                <div class="sticky top-32 p-4 w-full bg-gray-100 rounded-2xl">
+                    <ul class="flex flex-col space-y-2">
+                        <li><a href="#overview" class="text-gray-500 hover:text-black transition-colors font-medium">Overview</a></li>
+                        <li><a href="#understand" class="text-gray-500 hover:text-black transition-colors font-medium">Understand</a></li>
+                        <li><a href="#research" class="text-gray-500 hover:text-black transition-colors font-medium">Research</a></li>
+                        <li><a href="#outcome" class="text-gray-500 hover:text-black transition-colors font-medium">Outcome & Impact</a></li>
+                        <li><a href="#takeaways" class="text-gray-500 hover:text-black transition-colors font-medium">Takeaways</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main role="main" class="w-full sm:w-3/4 md:w-4/5 p-8">
+                <h1 class="text-4xl font-bold mb-4">
+                    <span class="text-blue-600">UW Medicine:</span> Pivoting from a Digital App to a Healthcare Service
+                </h1>
+                <p class="text-lg italic text-gray-600 mb-8 border-l-2 border-gray-100 pl-4">
+                    <strong>The Mission:</strong> Our sponsor, Dr. Maya Chandru (UW Medicine Urology), asked us to
+                    build a mobile app for her at-home urine collection study. Research led us to pivot to a
+                    <strong>comprehensive service design solution</strong>, carrying our digital design experience
+                    into the physical world.
+                </p>
+
+                <div class="figure mb-12">
+                    <img
+                        src="images/icup-hero.png"
+                        alt="The Self-Guided Study Kit: overview guide, day-based kits, MyCap survey, collection cards and vial labels"
+                        class="w-full rounded-2xl shadow-xl border border-gray-100"
+                    />
+                </div>
+
+                <!-- Pivot at a glance -->
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_2fr] gap-4 items-stretch mb-12">
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-md">
+                        <p class="text-gray-500 font-bold text-xs uppercase tracking-widest mb-2">Proposed</p>
+                        <p class="text-xl font-bold text-gray-800 mb-2">A digital app</p>
+                        <p class="text-sm text-gray-600">Participants narrate their experience into their phone while collecting a sample.</p>
+                    </div>
+                    <div class="flex items-center justify-center text-4xl font-bold text-blue-600">&rarr;</div>
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-md">
+                        <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-2">Delivered</p>
+                        <p class="text-xl font-bold text-gray-800 mb-3">An end-to-end healthcare service</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1 rounded-full bg-blue-600 text-white hover:bg-blue-800 transition-colors">Physical kit</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-blue-600 text-white hover:bg-blue-800 transition-colors">Paper instructions</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-blue-600 text-white hover:bg-blue-800 transition-colors">App survey</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-blue-600 text-white hover:bg-blue-800 transition-colors">Sample return</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-none">
+                    <!-- OVERVIEW -->
+                    <section id="overview" class="mb-16">
+                        <h2 class="text-3xl font-bold mb-6">Overview</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                            <div class="impact-card">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-1">The Problem</p>
+                                <p class="text-gray-800 font-medium">
+                                    UTIs affect <span class="text-blue-700">400M people a year</span>, and in outpatient
+                                    settings <span class="text-blue-700">up to 60% of urine samples come back
+                                    contaminated</span>. Better collection devices exist but haven't fixed it, and nobody
+                                    can watch people use them to find out why.
+                                </p>
+                            </div>
+                            <div class="impact-card">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-1">The Pivot</p>
+                                <p class="text-gray-800 font-medium">
+                                    <span class="text-blue-700">77% of participants didn't want to narrate from the
+                                    bathroom</span>, so an app alone couldn't do the job. We redesigned the
+                                    <span class="text-blue-700">whole participant journey</span>, from the box arriving
+                                    to the sample going back to the lab. Participants said it reduced their anxiety.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-3">My Role</p>
+                                <p class="font-semibold mb-3">UX Researcher & Product Manager <span class="font-normal text-gray-500">(team of 4)</span></p>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                                    <li><strong>Wrote the survey</strong> and <strong>analyzed it in R</strong></li>
+                                    <li><strong>Chose the research protocols</strong> for each phase</li>
+                                    <li><strong>Moved the team to REDCap/MyCap</strong>, the HIPAA-compliant platform the lab keeps using</li>
+                                    <li><strong>Led the switch from an app to service design</strong></li>
+                                    <li>Built and presented the team's slide decks</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-3">Context</p>
+                                <p class="text-sm text-gray-700 mb-4">
+                                    Two-quarter HCDE Capstone (Winter–Spring 2026), University of Washington. Sponsored by
+                                    UW Medicine Urology.
+                                </p>
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-3">Methods</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">Literature Review</span>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">Benchmarking</span>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">Survey (n=13)</span>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">Contextual Inquiry (n=5)</span>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">Iterative Prototyping</span>
+                                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-600 hover:text-white transition-colors">R</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- UNDERSTAND -->
+                    <section id="understand" class="mb-16">
+                        <h2 class="text-3xl font-bold mb-4 text-gray-900">Understand</h2>
+                        <p class="mb-4">
+                            Dr. Chandru's original brief was a mobile app where participants
+                            <strong>narrate their experience in real time</strong> while collecting a sample. Urine
+                            collection is too private to observe, so live narration looked like the next best thing.
+                            As a team of digital designers, an app was our comfort zone too.
+                        </p>
+                        <p class="mb-6">
+                            We reframed the question before designing anything:
+                            <strong class="text-blue-700">Would people actually talk into their phone while peeing into a cup?</strong>
+                        </p>
+
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 mb-8">
+                            <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-2">How Might We</p>
+                            <p class="text-xl font-semibold text-gray-800">
+                                Capture what participants <em>actually feel</em> collecting urine samples at home,
+                                <em>without</em> a researcher present?
+                            </p>
+                        </div>
+
+                        <div class="figure mb-8">
+                            <img src="images/icup-slide-who-we-are.png" alt="Who we are: sponsor, participants, our role and how might we" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+
+                        <ul class="list-disc list-inside space-y-2 mb-8">
+                            <li><strong>Secondary research:</strong> Midstream device trials, including an RCT with n=1,264, showed device design alone hasn't fixed contamination. <strong>The participant experience is the missing data.</strong></li>
+                            <li><strong>Benchmarking:</strong> We audited instructions from at-home COVID, STI, Cologuard and UTI kits, plus FDA and HE75 human factors guidance.</li>
+                            <li><strong>Constraints:</strong> IRB and HIPAA requirements, a fixed 3-round study protocol, and a 4-hour sample viability window.</li>
+                        </ul>
+
+                        <h3 class="text-2xl font-bold mb-4">Jobs to Be Done</h3>
+                        <p class="mb-4">
+                            We framed needs for two groups: <strong>patients</strong>, who want to give a sample with
+                            dignity and without mess, and the <strong>care team</strong>, who need a clean sample on the
+                            first try.
+                        </p>
+                        <div class="figure mb-10">
+                            <img src="images/icup-slide-jtbd.png" alt="Jobs to be done for patients and the care team" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+
+                        <h3 class="text-2xl font-bold mb-4">Design Principles</h3>
+                        <p class="mb-4">
+                            Four principles kept every decision anchored to the participant:
+                            <strong>Inclusive, Clear, Empathetic and Private.</strong>
+                        </p>
+                        <div class="figure">
+                            <img src="images/icup-slide-design-principles.png" alt="The four design principles" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+                    </section>
+
+                    <!-- RESEARCH -->
+                    <section id="research" class="mb-16">
+                        <h2 class="text-3xl font-bold mb-4">Research</h2>
+                        <div class="bg-gray-50 border border-gray-100 p-6 rounded-xl mb-10">
+                            <h3 class="text-2xl font-bold mb-4 text-blue-600">Methodology & Rigor</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                    <h4 class="font-bold text-gray-900 mb-2">Survey (n=13)</h4>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        Tested comfort with different ways of giving instructions and feedback. 12 of 13
+                                        were women aged 25–44; 11 had done an at-home medical test. Analyzed in R.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                    <h4 class="font-bold text-gray-900 mb-2">Contextual Inquiry (n=5)</h4>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        Women with past UTIs walked through our prototypes <strong>in their own
+                                        bathrooms</strong>, thinking aloud about space, lighting and where they'd put things.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                    <h4 class="font-bold text-gray-900 mb-2">Artifacts Tested</h4>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        The study overview guide, the in-app survey questions and the physical box
+                                        prototype.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="mb-4">
+                            We worked through <strong>Discover → Define → Develop → Deliver</strong> across two quarters.
+                            Storyboards mapped 10 participant journey moments, from the box arriving to the sample
+                            being returned.
+                        </p>
+                        <div class="figure mb-12">
+                            <img src="images/icup-process.png" alt="Our process: Discover, Define and Develop, with storyboard sketches and early kit prototypes" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+
+                        <h3 class="text-2xl font-bold mb-6">Key Findings</h3>
+
+                        <div class="mb-10">
+                            <p class="font-bold text-lg mb-2">1. Live narration was a non-starter.</p>
+                            <p class="mb-6">
+                                <strong>77% (10/13) were uncomfortable</strong> with live voice recording.
+                                <strong>92% (12/13) were comfortable</strong> answering a survey after collecting and
+                                washing their hands.
+                            </p>
+
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md">
+                                <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-1">Comfort by feedback method (n=13)</p>
+                                <div class="flex gap-4 text-xs text-gray-500 mb-5">
+                                    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm bg-blue-600"></span>Comfortable</span>
+                                    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm bg-gray-200"></span>Neutral</span>
+                                    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm bg-blue-200"></span>Uncomfortable</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div>
+                                        <p class="text-sm font-medium mb-1">Live voice recording, in the bathroom</p>
+                                        <div class="flex h-7 rounded-md overflow-hidden text-xs font-semibold">
+                                            <div class="bg-blue-600 text-white flex items-center pl-2" style="width: 15%">15%</div>
+                                            <div class="bg-gray-200" style="width: 8%"></div>
+                                            <div class="bg-blue-200 text-blue-900 flex items-center justify-end pr-2" style="width: 77%">77%</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium mb-1">Voice memo, after collection</p>
+                                        <div class="flex h-7 rounded-md overflow-hidden text-xs font-semibold">
+                                            <div class="bg-blue-600 text-white flex items-center pl-2" style="width: 15%">15%</div>
+                                            <div class="bg-gray-200" style="width: 31%"></div>
+                                            <div class="bg-blue-200 text-blue-900 flex items-center justify-end pr-2" style="width: 54%">54%</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium mb-1">Survey, after collection</p>
+                                        <div class="flex h-7 rounded-md overflow-hidden text-xs font-semibold">
+                                            <div class="bg-blue-600 text-white flex items-center pl-2" style="width: 92%">92%</div>
+                                            <div class="bg-blue-200 text-blue-900 flex items-center justify-end pr-2" style="width: 8%">8%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                            <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow">
+                                <p class="text-3xl font-bold text-blue-600">69%</p>
+                                <p class="text-sm text-gray-700">didn't have enough hands to manage the kit and a phone at once</p>
+                            </div>
+                            <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow">
+                                <p class="text-3xl font-bold text-blue-600">54%</p>
+                                <p class="text-sm text-gray-700">worried about dropping or splashing their phone</p>
+                            </div>
+                            <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow">
+                                <p class="text-3xl font-bold text-blue-600">85%</p>
+                                <p class="text-sm text-gray-700">preferred to read instructions first and confirm their steps afterward</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6 mb-10">
+                            <div>
+                                <p class="font-bold text-lg mb-1">2. Phones and samples don't mix.</p>
+                                <p>The phone is useful <strong>before and after</strong> collection, not during it.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg mb-1">3. People sort before they read.</p>
+                                <p>Participants <strong>unpacked and sorted the whole kit before they read the instructions.</strong> Instructions have to work at a glance, in a hurry.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg mb-1">4. The bathroom is a hostile work environment.</p>
+                                <p>Small counters, wet surfaces and no space to lay things out. Paper instructions risked getting ruined.</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg mb-1">5. Structure reduced anxiety.</p>
+                                <p>Color coding, day-based packaging and checklists <strong>made a multi-day, three-device study feel manageable.</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 space-y-6">
+                            <blockquote class="border-l-4 border-blue-600 pl-4 italic text-xl text-gray-700">
+                                "I would have to place the cup and supplies on the floor next to the toilet because I
+                                have no counter space."
+                                <cite class="block text-sm font-bold mt-2 text-gray-500 uppercase not-italic">— Participant 1, leading to the "what to bring into the bathroom" guidance</cite>
+                            </blockquote>
+                            <blockquote class="border-l-4 border-blue-600 pl-4 italic text-xl text-gray-700">
+                                "Ew. It's kind of gross. But I would do it."
+                                <cite class="block text-sm font-bold mt-2 text-gray-500 uppercase not-italic">— Participant 2, on photo upload after collection</cite>
+                            </blockquote>
+                        </div>
+                    </section>
+
+                    <!-- OUTCOME -->
+                    <section id="outcome" class="mb-16">
+                        <h2 class="text-3xl font-bold mb-6">Outcome & Impact</h2>
+
+                        <h3 class="text-2xl font-bold mb-4">What We Explored First: The App</h3>
+                        <p class="mb-4">
+                            We started where the brief pointed. We mapped the happy path for each collection cycle and
+                            designed MyCap screens that showed which round and device came next.
+                        </p>
+                        <div class="figure mb-6">
+                            <img src="images/icup-happy-path.png" alt="Happy-path workflow for one collection cycle" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 max-w-xl mx-auto mb-6">
+                            <figure class="figure">
+                                <img src="images/icup-app-home.png" alt="App home screen showing round progress" class="rounded-2xl shadow-lg border border-gray-100" />
+                                <figcaption class="text-xs text-gray-500 mt-2 text-center">App home</figcaption>
+                            </figure>
+                            <figure class="figure">
+                                <img src="images/icup-app-survey-question.png" alt="Post-collection survey question" class="rounded-2xl shadow-lg border border-gray-100" />
+                                <figcaption class="text-xs text-gray-500 mt-2 text-center">Post-collection question</figcaption>
+                            </figure>
+                        </div>
+                        <p class="mb-12">
+                            The mapping showed that <strong>the step telling users to "set the phone aside" was doing
+                            the most work.</strong> That matched the survey: the phone helps before and after
+                            collection, not during it.
+                        </p>
+
+                        <h3 class="text-2xl font-bold mb-4">The Pivot: From a Digital App to a Healthcare Service</h3>
+                        <p class="mb-4">
+                            The research showed the hardest problems weren't on a screen. They were in
+                            <strong>unpacking a box, reading instructions in a cramped bathroom, keeping track of three
+                            devices over three weeks, and mailing samples back</strong>. An app couldn't fix any of that
+                            on its own.
+                        </p>
+                        <p class="mb-6">
+                            <strong>I made the case for a service design solution, and Dr. Chandru approved it.</strong>
+                            We kept the app for what it does well, the post-collection survey, and designed every other
+                            touchpoint around it.
+                        </p>
+
+                        <div class="overflow-x-auto mb-12 rounded-2xl border border-gray-100 shadow-md">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-blue-600 text-white">
+                                    <tr>
+                                        <th class="p-4"></th>
+                                        <th class="p-4">Original Brief</th>
+                                        <th class="p-4">What We Delivered</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Feedback capture</td><td class="p-4">Live voice narration during collection</td><td class="p-4">Post-collection REDCap/MyCap surveys</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Scope</td><td class="p-4">Mobile app only</td><td class="p-4">Survey package + physical kit + instructions</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Scalability</td><td class="p-4">One study</td><td class="p-4">Modular question sets, reusable for future device prototypes</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Privacy</td><td class="p-4">Bathroom audio stored in a database</td><td class="p-4">HIPAA-compliant REDCap, discreet packaging, participant IDs instead of names</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-2xl font-bold mb-4">Bridging Digital Design into the Physical World</h3>
+                        <p class="mb-6">
+                            We didn't leave our digital skills behind. <strong>We translated familiar interface patterns
+                            into paper, packaging and labels</strong>, so the physical kit works the way a well-designed
+                            app does.
+                        </p>
+                        <div class="overflow-x-auto mb-12 rounded-2xl border border-gray-100 shadow-md">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-blue-600 text-white">
+                                    <tr><th class="p-4">Digital pattern</th><th class="p-4">Physical version in the kit</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Onboarding screen</td><td class="p-4">The "What's Inside?" box lid, the first thing participants see</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Progress indicator</td><td class="p-4">Separate Day 1, Day 2 and Day 3 kits, opened one at a time</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Color as navigation</td><td class="p-4">Purple, blue and orange for Collections A, B and C, on every card, sticker, vial and bag</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Deep links</td><td class="p-4">A QR code on each kit card that opens the right survey in MyCap</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Task checklists</td><td class="p-4">Numbered steps and checkboxes, so participants can confirm what they've done</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4 font-bold">Help button</td><td class="p-4">A "Need Help?" study-team line on the lid and the brochure</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-2xl font-bold mb-4">Iterations from Testing</h3>
+                        <p class="mb-4">
+                            The overview guide went through three rounds: a dense single sheet, two competing concepts
+                            tested in class, and a final tri-fold.
+                        </p>
+                        <div class="figure mb-6">
+                            <img src="images/icup-slide-feedback-iterations.png" alt="Early prototype with Concept 1 and Concept 2 and the feedback received" class="rounded-2xl shadow-md border border-gray-100" />
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start mb-6">
+                            <figure class="figure">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Before: single sheet</p>
+                                <img src="images/icup-overview-v1.png" alt="First version of the overview sheet" class="rounded-xl shadow-md border border-gray-100" />
+                            </figure>
+                            <figure class="figure md:col-span-2">
+                                <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-2">After: tri-fold, inside</p>
+                                <img src="images/icup-overview-final-inside.png" alt="Final tri-fold overview guide, inside panels" class="rounded-xl shadow-md border border-gray-100" />
+                            </figure>
+                        </div>
+                        <div class="figure max-w-xl mx-auto mb-8">
+                            <img src="images/icup-trifold-mockup.png" alt="Final tri-fold overview guide, printed" class="rounded-2xl" />
+                        </div>
+
+                        <div class="overflow-x-auto mb-12 rounded-2xl border border-gray-100 shadow-md">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-blue-600 text-white">
+                                    <tr><th class="p-4">Before (V1)</th><th class="p-4">After (Final)</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">Dense text with clinical language</td><td class="p-4">Checklists with plain language and more visuals</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">"Complete on 1 day" was confusing</td><td class="p-4">Reworded throughout; Days 1 & 2 separated from Day 3</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">Participants thought all 3 days needed shipping</td><td class="p-4">"Only Day 3 samples go to the lab" called out in bold</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">Vials looked like a 4th device</td><td class="p-4">Simple 4-step vial graphic after each sample</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">No way to confirm steps</td><td class="p-4">Checkboxes for every step in Collections A, B and C</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">Generic phone number; nobody expected a person to answer</td><td class="p-4">Clearly labeled live study-team support</td></tr>
+                                    <tr class="hover:bg-blue-50 transition-colors"><td class="p-4">One QR code with an unclear destination</td><td class="p-4">Main QR code to the app, plus one per collection</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3 class="text-2xl font-bold mb-6">Final Deliverables</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 uppercase tracking-wider font-bold">Survey</span>
+                                <h4 class="font-bold text-gray-900 mt-3 mb-2">Usability Question Package</h4>
+                                <p class="text-sm text-gray-700">Pre-screening and post-collection question sets for each device, plus photo-upload instructions, in plain language.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 uppercase tracking-wider font-bold">Physical</span>
+                                <h4 class="font-bold text-gray-900 mt-3 mb-2">Study Kit</h4>
+                                <p class="text-sm text-gray-700">Packaging grouped by day and color-coded by device (A, B, C), with labels, info cards, stickers and vial labels.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 uppercase tracking-wider font-bold">Print</span>
+                                <h4 class="font-bold text-gray-900 mt-3 mb-2">Tri-fold Overview Guide</h4>
+                                <p class="text-sm text-gray-700">Checklist format with day-based headers, a support line and a QR code to start in MyCap.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-12">
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Box Interior</p>
+                                <img src="images/icup-box-interior.png" alt="Box interior with the What's Inside lid above the Day 1, Day 2 and Day 3 kits" class="rounded-2xl shadow-lg border border-gray-100 max-w-2xl" />
+                            </div>
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Box Lid</p>
+                                <p class="text-sm text-gray-600 mb-4">
+                                    Participants unpacked before they read anything, so the lid became the first
+                                    instruction. It shows <strong>what each kit contains, when to do it and how long it
+                                    takes</strong>.
+                                </p>
+                                <img src="images/icup-box-lid.png" alt="Box lid: What's Inside panel with contents of each day's kit" class="rounded-2xl shadow-lg border border-gray-100" />
+                            </div>
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Kit Info Cards</p>
+                                <p class="text-sm text-gray-600 mb-4">
+                                    A QR code on the front, four numbered steps on the back. <strong>Step 2 on every card
+                                    is "Set phone down,"</strong> straight from the survey finding.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <div class="space-y-3">
+                                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Day 1</p>
+                                        <img src="images/icup-card-day1-front.png" alt="Day 1 card, front" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                        <img src="images/icup-card-day1-back.png" alt="Day 1 card, back" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                    </div>
+                                    <div class="space-y-3">
+                                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Day 2</p>
+                                        <img src="images/icup-card-day2-front.png" alt="Day 2 card, front" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                        <img src="images/icup-card-day2-back.png" alt="Day 2 card, back" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                    </div>
+                                    <div class="space-y-3">
+                                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Collection A</p>
+                                        <img src="images/icup-card-a-front.png" alt="Collection A card, front" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                        <img src="images/icup-card-a-back.png" alt="Collection A card, back" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                    </div>
+                                    <div class="space-y-3">
+                                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Collection B</p>
+                                        <img src="images/icup-card-b-front.png" alt="Collection B card, front" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                        <img src="images/icup-card-b-back.png" alt="Collection B card, back" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                    </div>
+                                    <div class="space-y-3">
+                                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Collection C</p>
+                                        <img src="images/icup-card-c-front.png" alt="Collection C card, front" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                        <img src="images/icup-card-c-back.png" alt="Collection C card, back" class="rounded-xl shadow-md border border-gray-100 hover:shadow-xl transition-shadow" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Kit Labels</p>
+                                <p class="text-sm text-gray-600 mb-4">
+                                    Each kit is labeled by day on the outside, and the Day 3 kits are <strong>color-coded
+                                    A, B and C</strong> so participants never have to guess which device comes next.
+                                    The Day 3 box doubles as the return package.
+                                </p>
+                                <div class="grid grid-cols-3 gap-4 items-start">
+                                    <img src="images/icup-label-day1.png" alt="Day 1 kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                    <img src="images/icup-label-day2.png" alt="Day 2 kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                    <img src="images/icup-label-day3.png" alt="Day 3 kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                    <img src="images/icup-label-a.png" alt="Collection A kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                    <img src="images/icup-label-b.png" alt="Collection B kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                    <img src="images/icup-label-c.png" alt="Collection C kit label" class="rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all" />
+                                </div>
+                            </div>
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">The Complete Print System</p>
+                                <img src="images/icup-print-system.png" alt="Lid panel, tri-fold guide, A/B/C collection cards, device stickers and vial labels" class="rounded-2xl shadow-lg border border-gray-100" />
+                            </div>
+                            <div class="figure">
+                                <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Final Poster</p>
+                                <a href="images/icup-poster.png" target="_blank">
+                                    <img src="images/icup-poster.png" alt="Final poster: A research kit for an awkward experience" class="rounded-2xl shadow-xl hover:shadow-2xl border border-gray-100 max-w-xl" />
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAKEAWAYS -->
+                    <section id="takeaways" class="mb-12">
+                        <h2 class="text-3xl font-bold mb-6">Takeaways</h2>
+                        <ol class="divide-y divide-gray-100 mb-10">
+                            <li class="flex gap-6 py-6">
+                                <span class="text-2xl font-bold text-blue-600 w-8 shrink-0">01</span>
+                                <div>
+                                    <p class="text-lg font-bold text-gray-900 mb-1">Question the brief before answering it.</p>
+                                    <p class="text-gray-700 leading-relaxed">The brief handed us a solution, an app, rather than a problem. I reframed it around the decision Dr. Chandru actually needed to make: <strong>why do participants contaminate samples, and how can she capture that without being in the room?</strong> That reframe is what opened the door to a service solution.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-6 py-6">
+                                <span class="text-2xl font-bold text-blue-600 w-8 shrink-0">02</span>
+                                <div>
+                                    <p class="text-lg font-bold text-gray-900 mb-1">Use research to de-risk decisions, not to confirm them.</p>
+                                    <p class="text-gray-700 leading-relaxed">Before anyone designed a screen, I ran a quick survey to test the riskiest assumption: that people would talk to their phone mid-collection. <strong>Thirteen responses, analyzed in R, invalidated it in under two weeks</strong>, before the team had sunk a quarter into building it.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-6 py-6">
+                                <span class="text-2xl font-bold text-blue-600 w-8 shrink-0">03</span>
+                                <div>
+                                    <p class="text-lg font-bold text-gray-900 mb-1">Navigate ambiguity by reducing it.</p>
+                                    <p class="text-gray-700 leading-relaxed">The sponsor's timeline, IRB status and study design kept shifting. Instead of waiting for certainty, we <strong>scoped to what the study needed no matter what changed</strong>: a reusable survey package and a kit that would work for any device.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-6 py-6">
+                                <span class="text-2xl font-bold text-blue-600 w-8 shrink-0">04</span>
+                                <div>
+                                    <p class="text-lg font-bold text-gray-900 mb-1">Influence without authority.</p>
+                                    <p class="text-gray-700 leading-relaxed">Changing a sponsor's core concept is a stakeholder problem as much as a research one. I <strong>brought evidence and an alternative, not just a no</strong>, and framed the pivot around her goal of reliable data. She approved it the same meeting.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-6 py-6">
+                                <span class="text-2xl font-bold text-blue-600 w-8 shrink-0">05</span>
+                                <div>
+                                    <p class="text-lg font-bold text-gray-900 mb-1">Build research infrastructure that outlasts the project.</p>
+                                    <p class="text-gray-700 leading-relaxed">I steered the team to REDCap/MyCap, the HIPAA-compliant platform the lab already used. <strong>The question sets are modular</strong>, so the lab can reuse them to evaluate its own prototypes after we're gone.</p>
+                                </div>
+                            </li>
+                        </ol>
+                        <div class="impact-card">
+                            <p class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-1">What I'd Measure Next</p>
+                            <p class="text-gray-800">The real test is the study itself. I'd pair each participant's survey ratings with their <strong>lab contamination results by device</strong>, to see whether perceived ease predicts a clean sample. I'd also track <strong>kit completion and on-time return rates</strong> as the service's own success metrics.</p>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <footer class="py-20 bg-gray-50 border-t border-gray-100">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-8">Let's Connect!</h2>
+                <div class="flex justify-center space-x-8 text-sm font-bold uppercase tracking-widest text-gray-500">
+                    <a href="https://www.linkedin.com/in/jessica-applegate-197b6b230/" class="hover:text-black transition-colors">LinkedIn</a>
+                    <a href="mailto:your-email@example.com" class="hover:text-black transition-colors">Email</a>
+                </div>
+                <p class="mt-12 text-gray-400 text-sm">&copy; 2026 Jessica Applegate.</p>
+            </div>
+        </footer>
+    </body>
+</html>
