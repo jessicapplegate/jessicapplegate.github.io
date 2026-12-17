@@ -37,7 +37,23 @@ We reframed the question before designing anything: ***Would people actually tal
 
 ![Who we are: sponsor, participants, our role and how might we](images/icup-slide-who-we-are.png)
 
-* **Secondary research:** A literature review of Peezy and Whiz midstream device trials (including an RCT with n=1,264) showed that device design alone hasn't fixed contamination. **The participant experience is the missing data.**
+### Literature Review
+
+We reviewed five studies of midstream urine collection devices, from a large randomized trial to a manufacturer case study. **The evidence was mixed, and the strongest study found no benefit.**
+
+| Study | Design | What we learned |
+|---|---|---|
+| Hayward et al., *BJGP* 2022 | Single-blind RCT, n=1,264 women | Contamination was nearly identical across Peezy (26.5%), Whiz (28.2%) and standard instructions (29%). **Neither device reduced contamination**, and Peezy failed in 25% of uses. |
+| Glogowska et al., *BJGP* 2023 | Qualitative interviews, n=29 women aged 20–88 | Women liked the devices, but **needed clear instructions** and most didn't know contamination was a problem. Devices were harder to use with limited mobility, higher weight or low vision. |
+| Collier et al., *JCP* 2013 | Non-randomized comparison, 420 renal transplant patients vs. 424 controls | Peezy samples showed **more** contamination markers than the standard method, not fewer. |
+| Pilot cohort (NIH manuscript) | Three-arm pilot, n=62 | Peezy samples had lower bacterial counts, but the study **excluded women with recurrent UTIs**, the population our sponsor studies. |
+| NIHR / Forte Medical case study | Manufacturer usability study, n=17 | Reported about a 15% drop in contamination, but from a small, manufacturer-led study. |
+
+**What this meant for us:**
+* **Device design alone hasn't solved contamination.** Better hardware wasn't enough.
+* **Instructions and usability kept coming up** as the weak points, especially for people with limited mobility or low vision.
+* **Little research captured how people actually use these devices at home.** That participant experience is the gap our sponsor's study fills.
+
 * **Benchmarking:** We audited instructions for use (IFUs) from at-home COVID, STI, Cologuard and UTI test kits, plus FDA and HE75 human factors guidance.
 * **Constraints:** IRB and HIPAA requirements, the sponsor's fixed 3-round study protocol, and a 4-hour sample viability window.
 * **Jobs to be done:** We framed needs for two groups: **patients**, who want to give a sample with dignity and without mess, and the **care team**, who need a clean midstream sample on the first try.
