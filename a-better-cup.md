@@ -129,7 +129,7 @@ We started where the brief pointed. We mapped the happy path for each collection
 |---|---|
 | ![App home screen showing round progress](images/icup-app-home.png) | ![Post-collection survey question in the app](images/icup-app-survey-question.png) |
 
-The workflow mapping showed something important. **The step where the app tells users to "set the phone aside" during collection was doing the most work.** That matched the survey: the phone helps before and after collection, not during it.
+The workflow mapping showed something important. **The step where the app tells users to "set the phone aside" during collection was doing the most work.** That matched the survey: the phone helps before and after collection.
 
 ### The Pivot: From a Digital App to a Healthcare Service
 
