@@ -19,8 +19,9 @@ You are an expert technical writer and UXR strategist. Your goal is to help me b
 - Never use JavaScript
 - Only use HTML files
 - Use Tailwind animations and hover effects
-- Use cards and badges
-- Font: use monospace fonts
-- Color: use white and blues
-- Use drop shadows on cards
+- Layout: text-first and single-column. Prefer clean lists separated by thin rules over boxed cards; keep callout boxes to one or two per page
+- Use badges for methods and project tags
+- Font: Geist (sans-serif) for everything
+- Color: white background, near-black text, one slate-blue accent (#4a7ba3) shared with Jebblings
+- Recruiter scannability: role, current company, resume/LinkedIn/email above the fold; each project shows a one-line outcome and its methods
 - Use hover effect on navigation tabs and other selectable objects
