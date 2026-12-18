@@ -2,3 +2,9 @@
 .DS_Store
 /.quarto/
 uw-med-a-better-cup/
+
+# Jebblings: original photos stay local (big files + GPS). Only the web copies go online.
+/images/jebblings/*
+!/images/jebblings/photos/
+!/images/jebblings/books/
+!/images/jebblings/photo-strip-web.jpg

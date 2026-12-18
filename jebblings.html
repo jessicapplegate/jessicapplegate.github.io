@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JEBBLINGS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --paper: #ffffff;
+            --ink: #0a0a0a;
+            --grey: #c9c9c9;
+            --blue: #4a7ba3;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Geist", system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: var(--blue); color: #fff; }
+
+        a { color: var(--ink); text-decoration: none; }
+        a:hover { color: var(--blue); }
+
+        .display { font-family: "Geist", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.025em; }
+
+        /* strip on the left, full height; everything else on the right */
+        .wrap {
+            min-height: 100vh;
+            padding: 1.5rem 2.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+        .strip {
+            position: sticky;
+            top: 1.5rem;
+            height: calc(100vh - 3rem);
+            width: auto;
+            display: block;
+        }
+        .right { min-width: 0; }
+
+        /* ---------- masthead ---------- */
+        .masthead {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 2rem;
+            border-bottom: 3px solid var(--ink);
+            padding-bottom: 0.6rem;
+        }
+        .masthead h1 {
+            font-size: 2.6rem;
+            line-height: 1;
+            margin: 0;
+        }
+        .masthead h1 span { color: var(--blue); }
+        .masthead .intro { flex: 1; margin: 0; color: #444; }
+        .masthead .back { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; border-bottom: 2px solid var(--blue); white-space: nowrap; }
+
+        /* ---------- giant word tabs (radio buttons, no JavaScript) ---------- */
+        .tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 1.6rem;
+            padding: 0.9rem 0 0.6rem;
+            border-bottom: 1px solid var(--ink);
+        }
+        .tab-bar label {
+            cursor: pointer;
+            font-family: "Geist", system-ui, sans-serif;
+            font-weight: 500;
+            font-size: 1.15rem;
+            line-height: 1;
+            color: var(--grey);
+            transition: color 0.15s, transform 0.15s;
+        }
+        .tab-bar label:hover { color: var(--ink); transform: translateY(-2px); }
+        .tab-bar label sup {
+            font-family: "Geist", system-ui, sans-serif;
+            font-size: 0.7rem;
+            vertical-align: top;
+            margin-left: 0.15rem;
+        }
+
+        #t-writing:checked ~ .tab-bar label[for="t-writing"],
+        #t-books:checked   ~ .tab-bar label[for="t-books"],
+        #t-coffee:checked  ~ .tab-bar label[for="t-coffee"],
+        #t-tv:checked      ~ .tab-bar label[for="t-tv"],
+        #t-tools:checked   ~ .tab-bar label[for="t-tools"],
+        #t-photos:checked  ~ .tab-bar label[for="t-photos"],
+        #t-what:checked    ~ .tab-bar label[for="t-what"] {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--blue);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 5px;
+        }
+        .tabs > input:focus-visible ~ .tab-bar { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+        .content { padding-top: 1.5rem; }
+
+        .panel { display: none; }
+        #t-writing:checked ~ .content .p-writing,
+        #t-books:checked   ~ .content .p-books,
+        #t-coffee:checked  ~ .content .p-coffee,
+        #t-tv:checked      ~ .content .p-tv,
+        #t-tools:checked   ~ .content .p-tools,
+        #t-what:checked    ~ .content .p-what,
+        #t-photos:checked  ~ .content .p-photos { display: block; animation: slide 0.25s ease; }
+        @keyframes slide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+        /* numbered rows with dotted leaders */
+        ol.rows {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: row;
+            columns: 2 22rem;
+            column-gap: 3rem;
+        }
+        ol.rows li {
+            counter-increment: row;
+            break-inside: avoid;
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            padding: 0.7rem 0;
+            border-top: 1px solid var(--ink);
+            transition: padding 0.15s, color 0.15s;
+        }
+        ol.rows li::before {
+            content: counter(row, decimal-leading-zero);
+            font-family: "Geist", system-ui, sans-serif; font-weight: 500;
+            font-size: 1.6rem;
+            line-height: 1;
+            color: var(--blue);
+            min-width: 2.2rem;
+        }
+        ol.rows li:hover { padding-left: 0.5rem; }
+        ol.rows .title { font-size: 1rem; font-weight: 500; }
+        ol.rows .fill { flex: 1; border-bottom: 1px dotted #999; transform: translateY(-0.3rem); }
+        ol.rows .meta { color: #666; white-space: nowrap; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .photos img, .photos .empty {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.25s;
+        }
+        .photos img:hover { filter: none; }
+        .photos .empty {
+            border: 1px dashed #999;
+            display: grid;
+            place-items: center;
+            color: #999;
+            filter: none;
+        }
+
+        /* ---------- coffee map (CSS only) ---------- */
+        .cm {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+        .usmap { width: 100%; height: auto; overflow: visible; }
+        .usmap .rest path { fill: #eef1f6; stroke: #fff; stroke-width: 1; }
+        .usmap .st path {
+            fill: var(--c);
+            stroke: #fff;
+            stroke-width: 1.5;
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.25s cubic-bezier(.3,1.6,.5,1), filter 0.2s;
+            cursor: pointer;
+        }
+        .usmap .st:hover path, .usmap .st:focus path {
+            transform: scale(1.12) rotate(-2deg);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+        }
+        .usmap .st:focus { outline: none; }
+        /* bring the hovered state above its neighbours */
+        .usmap .hot { isolation: isolate; }
+        .pins { pointer-events: none; }
+        .pin .dot { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+        .pin .ring { fill: none; stroke: var(--c); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .cm:has(.st-wa:hover) .pin-wa .ring, .cm:has(.st-ca:hover) .pin-ca .ring,
+        .cm:has(.st-ga:hover) .pin-ga .ring, .cm:has(.st-va:hover) .pin-va .ring,
+        .cm:has(.st-me:hover) .pin-me .ring { animation: ping 1s ease-out infinite; }
+        @keyframes ping { from { opacity: 1; transform: scale(0.6); } to { opacity: 0; transform: scale(2.2); } }
+
+        .cards { position: relative; min-height: 24rem; }
+        .hint, .card {
+            position: absolute;
+            inset: 0 0 auto 0;
+            transition: opacity 0.2s 0.9s, transform 0.2s 0.9s, visibility 0s 1.1s;
+        }
+        .hint {
+            font-family: "Geist", system-ui, sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            line-height: 1.1;
+            color: var(--grey);
+            top: 6rem;
+        }
+        .card {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px) rotate(-1deg);
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 6px 6px 0 var(--c);
+            padding: 1.1rem 1.25rem 1.25rem;
+        }
+        .cardhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+        .sname { font-size: 1.5rem; line-height: 1; color: var(--c); }
+        .count {
+            font-family: "Geist", system-ui, sans-serif; font-weight: 500;
+            background: var(--c);
+            color: #fff;
+            border-radius: 99px;
+            min-width: 2rem;
+            height: 2rem;
+            display: grid;
+            place-items: center;
+            padding: 0 0.5rem;
+        }
+        .lived { margin: 0.1rem 0 0.2rem; font-size: 0.8rem; color: #555; border-left: 3px solid var(--c); padding-left: 0.6rem; }
+        .roaster { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.8rem 0 0.4rem; }
+        .rname { font-weight: 500; }
+        .city { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .chip {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.65rem;
+            border: 1.5px solid var(--c);
+            border-radius: 99px;
+            transition: background 0.15s, color 0.15s, transform 0.15s;
+        }
+        .chip:hover { background: var(--c); color: #fff; transform: translateY(-2px) rotate(-1deg); }
+
+        /* any state hovered: hide the hint and other cards right away */
+        .cm:has(.st:hover) .hint, .cm:has(.card:target) .hint, .cm:has(.card:hover) .hint {
+            opacity: 0; visibility: hidden; transition: none;
+        }
+        .cm:has(.st:hover) .card:not(:hover) { opacity: 0; visibility: hidden; transition: none; }
+        /* show: pinned (clicked), being read, or its state is hovered */
+        .card:target, .card:hover,
+        .cm:has(.st-wa:hover) .card.c-wa, .cm:has(.st-ca:hover) .card.c-ca,
+        .cm:has(.st-ga:hover) .card.c-ga, .cm:has(.st-va:hover) .card.c-va,
+        .cm:has(.st-me:hover) .card.c-me {
+            opacity: 1; visibility: visible; transform: none; z-index: 2;
+            transition: opacity 0.2s, transform 0.25s cubic-bezier(.3,1.6,.5,1), visibility 0s;
+        }
+        .cm:has(.st:hover) .card:target:not(:hover) { opacity: 0; visibility: hidden; transition: none; }
+        .cm:has(.st-wa:hover) .card.c-wa:target, .cm:has(.st-ca:hover) .card.c-ca:target,
+        .cm:has(.st-ga:hover) .card.c-ga:target, .cm:has(.st-va:hover) .card.c-va:target,
+        .cm:has(.st-me:hover) .card.c-me:target { opacity: 1; visibility: visible; }
+
+        /* ---------- tv ---------- */
+        .yearhead { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 1rem; }
+        .yr { font-size: 3rem; line-height: 1; }
+        .yrnote { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; color: #777; }
+        .chans {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            grid-template-areas: "apple hbo netflix" "apple hulu netflix" "britbox peacock netflix";
+            grid-template-rows: auto auto 1fr;
+            gap: 1.1rem;
+            align-items: start;
+        }
+        .ch-apple { grid-area: apple; } .ch-hbo { grid-area: hbo; }
+        .ch-netflix { grid-area: netflix; } .ch-hulu { grid-area: hulu; } .ch-peacock { grid-area: peacock; } .ch-britbox { grid-area: britbox; }
+        .flag { width: 1.5rem; height: 1rem; border: 1.5px solid #fff; border-radius: 2px; flex: none;
+            background: linear-gradient(#c8102e, #c8102e) center / 100% 28% no-repeat, linear-gradient(#c8102e, #c8102e) center / 22% 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 46% no-repeat, linear-gradient(#fff, #fff) center / 38% 100% no-repeat, #012169;
+            transition: transform 0.3s; }
+        .chan:hover .flag { transform: rotate(-10deg) scale(1.1); }
+        .dots { display: flex; gap: 3px; }
+        .dots i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1.5px solid var(--ink); transition: transform 0.25s; }
+        .dots i:nth-child(1) { background: #ef4444; } .dots i:nth-child(2) { background: #f97316; } .dots i:nth-child(3) { background: #fff; }
+        .dots i:nth-child(4) { background: #22c55e; } .dots i:nth-child(5) { background: #3b82f6; } .dots i:nth-child(6) { background: #a855f7; }
+        .chan:hover .dots i { transform: translateY(-3px); } .chan:hover .dots i:nth-child(even) { transform: translateY(3px); }
+        .shows .heart { color: #ef4444; display: inline-block; animation: beat 1.4s ease-in-out infinite; }
+        .shows li:hover .heart { color: inherit; }
+        @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.3); } 40% { transform: scale(0.95); } }
+        .shows small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; margin-left: 0.2rem; }
+        .chan {
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 5px 5px 0 var(--c);
+            transform: rotate(-0.6deg);
+            transition: transform 0.25s cubic-bezier(.3,1.6,.5,1), box-shadow 0.2s;
+        }
+        .chan:nth-child(even) { transform: rotate(0.6deg); }
+        .chan:hover { transform: rotate(0) translateY(-3px); box-shadow: 8px 8px 0 var(--c); }
+        .chanhead {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--c);
+            color: var(--f);
+            padding: 0.6rem 0.9rem;
+            border-bottom: 2px solid var(--ink);
+        }
+        .chanhead .logo { width: 1.6rem; height: 1.6rem; flex: none; transition: transform 0.3s; }
+        .chan:hover .logo { transform: rotate(-8deg) scale(1.1); }
+        /* logos that already spell the name: make them bigger and hide the repeated text */
+        .ch-apple .logo, .ch-hbo .logo, .ch-hulu .logo { width: 2.6rem; height: 2.6rem; margin: -0.5rem 0; }
+        .ch-apple .chname, .ch-hbo .chname, .ch-hulu .chname { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        .chname { font-weight: 500; font-size: 1rem; line-height: 1; }
+        .chcount {
+            margin-left: auto;
+            font-family: "Geist", system-ui, sans-serif; font-weight: 500;
+            background: var(--f);
+            color: var(--c);
+            border-radius: 99px;
+            min-width: 1.7rem;
+            height: 1.7rem;
+            display: grid;
+            place-items: center;
+            padding: 0 0.45rem;
+            font-size: 0.9rem;
+        }
+        .shows { list-style: none; margin: 0; padding: 0.8rem 0.9rem 0.9rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .shows li {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            padding: 0.25rem 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            transition: background 0.15s, color 0.15s, transform 0.15s;
+            cursor: default;
+        }
+        .shows li:hover { background: var(--c); color: var(--f); border-color: var(--c); transform: translateY(-2px) rotate(-1.5deg); }
+
+        @media (max-width: 1100px) {
+            .chans { grid-template-columns: 1fr 1fr; grid-template-areas: "netflix netflix" "apple hbo" "apple hulu" "britbox peacock"; }
+        }
+        @media (max-width: 600px) {
+            .chans { grid-template-columns: 1fr; grid-template-areas: "netflix" "apple" "hbo" "hulu" "peacock" "britbox"; }
+        }
+
+        /* ---------- photos: a slowly turning, levitating orb of photos ---------- */
+        .orb {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+        .stage {
+            --size: min(26rem, calc(100vh - 20rem), 30vw);
+            --r: calc(var(--size) / 2);
+            position: relative;
+            height: calc(var(--size) + 5rem);
+            display: grid;
+            place-items: center;
+            perspective: 1400px;
+            background: radial-gradient(closest-side, rgba(74, 123, 163, 0.08), transparent);
+        }
+        .float { animation: levitate 6s ease-in-out infinite; transform-style: preserve-3d; }
+        @keyframes levitate { 0%, 100% { translate: 0 -10px; } 50% { translate: 0 10px; } }
+        .tilt { transform: rotateX(-14deg) rotateZ(6deg); transform-style: preserve-3d; }
+        .sphere {
+            position: relative;
+            width: var(--size);
+            aspect-ratio: 1;
+            transform-style: preserve-3d;
+            animation: turn 60s linear infinite;
+        }
+        @keyframes turn { to { transform: rotateY(360deg); } }
+        .orb:has(.tile:hover) .sphere, .orb:has(.tile:hover) .float { animation-play-state: paused; }
+
+        .sphere .ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(74, 123, 163, 0.4);
+        }
+        .sphere .r1 { transform: rotateX(90deg); }
+        .sphere .r2 { transform: rotateY(60deg); }
+        .sphere .r3 { transform: rotateY(-60deg); }
+
+        .tile {
+            --s: 1;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 3.4rem;
+            height: 3.4rem;
+            margin: -1.7rem 0 0 -1.7rem;
+            border-radius: 50%;
+            background: #ddd center / cover;
+            filter: grayscale(1) contrast(1.05);
+            box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.25);
+            backface-visibility: hidden;
+            transform: rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--r)) scale(var(--s));
+            transition: filter 0.3s, box-shadow 0.3s, --s 0.3s;
+        }
+        .tile:hover, .tile:focus { --s: 1.35; filter: none; box-shadow: 0 0 0 2px var(--ink), 0 10px 24px rgba(0, 0, 0, 0.25); outline: none; }
+        @property --s { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+        .shadow {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 50%;
+            width: calc(var(--size) * 0.55);
+            height: 1.2rem;
+            margin-left: calc(var(--size) * -0.275);
+            border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(0, 0, 0, 0.18), transparent);
+            animation: shadow 6s ease-in-out infinite;
+        }
+        @keyframes shadow { 0%, 100% { transform: scale(0.85); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 1; } }
+
+        .viewer { position: relative; height: min(32rem, calc(100vh - 16rem)); }
+        .vhint, .pic { position: absolute; inset: 0; margin: auto; transition: opacity 0.4s 0.6s, transform 0.5s 0.6s, visibility 0s 1s; }
+        .vhint {
+            height: fit-content;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.75rem;
+            line-height: 1.8;
+            max-width: 22rem;
+            color: #999;
+        }
+        .pic {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.97);
+        }
+        .orb:has(.tile:hover) .vhint, .orb:has(.pic:target) .vhint { opacity: 0; visibility: hidden; transition: none; }
+        .orb:has(.tile:hover) .pic { opacity: 0; visibility: hidden; transition: none; }
+        .pic:target,
+        .orb:has(.t01:hover) #p01,
+        .orb:has(.t02:hover) #p02,
+        .orb:has(.t03:hover) #p03,
+        .orb:has(.t04:hover) #p04,
+        .orb:has(.t05:hover) #p05,
+        .orb:has(.t06:hover) #p06,
+        .orb:has(.t07:hover) #p07,
+        .orb:has(.t08:hover) #p08,
+        .orb:has(.t09:hover) #p09,
+        .orb:has(.t10:hover) #p10,
+        .orb:has(.t11:hover) #p11,
+        .orb:has(.t12:hover) #p12,
+        .orb:has(.t13:hover) #p13,
+        .orb:has(.t14:hover) #p14,
+        .orb:has(.t15:hover) #p15,
+        .orb:has(.t16:hover) #p16,
+        .orb:has(.t17:hover) #p17,
+        .orb:has(.t18:hover) #p18,
+        .orb:has(.t19:hover) #p19,
+        .orb:has(.t20:hover) #p20,
+        .orb:has(.t21:hover) #p21,
+        .orb:has(.t22:hover) #p22,
+        .orb:has(.t23:hover) #p23,
+        .orb:has(.t24:hover) #p24,
+        .orb:has(.t25:hover) #p25,
+        .orb:has(.t26:hover) #p26,
+        .orb:has(.t27:hover) #p27,
+        .orb:has(.t28:hover) #p28,
+        .orb:has(.t29:hover) #p29,
+        .orb:has(.t30:hover) #p30,
+        .orb:has(.t31:hover) #p31,
+        .orb:has(.t32:hover) #p32,
+        .orb:has(.t33:hover) #p33,
+        .orb:has(.t34:hover) #p34,
+        .orb:has(.t35:hover) #p35,
+        .orb:has(.t36:hover) #p36,
+        .orb:has(.t37:hover) #p37,
+        .orb:has(.t38:hover) #p38,
+        .orb:has(.t39:hover) #p39,
+        .orb:has(.t40:hover) #p40,
+        .orb:has(.t41:hover) #p41,
+        .orb:has(.t42:hover) #p42,
+        .orb:has(.t43:hover) #p43,
+        .orb:has(.t44:hover) #p44,
+        .orb:has(.t45:hover) #p45,
+        .orb:has(.t46:hover) #p46,
+        .orb:has(.t47:hover) #p47,
+        .orb:has(.t48:hover) #p48,
+        .orb:has(.t49:hover) #p49,
+        .orb:has(.t50:hover) #p50,
+        .orb:has(.t51:hover) #p51,
+        .orb:has(.t52:hover) #p52,
+        .orb:has(.t53:hover) #p53,
+        .orb:has(.t54:hover) #p54,
+        .orb:has(.t55:hover) #p55,
+        .orb:has(.t56:hover) #p56,
+        .orb:has(.t57:hover) #p57,
+        .orb:has(.t58:hover) #p58,
+        .orb:has(.t59:hover) #p59,
+        .orb:has(.t60:hover) #p60,
+        .orb:has(.t61:hover) #p61,
+        .orb:has(.t62:hover) #p62,
+        .orb:has(.t63:hover) #p63,
+        .orb:has(.t64:hover) #p64,
+        .orb:has(.t65:hover) #p65,
+        .orb:has(.t66:hover) #p66,
+        .orb:has(.t67:hover) #p67,
+        .orb:has(.t68:hover) #p68,
+        .orb:has(.t69:hover) #p69,
+        .orb:has(.t70:hover) #p70,
+        .orb:has(.t71:hover) #p71,
+        .orb:has(.t72:hover) #p72,
+        .orb:has(.t73:hover) #p73,
+        .orb:has(.t74:hover) #p74,
+        .orb:has(.t75:hover) #p75,
+        .orb:has(.t76:hover) #p76,
+        .orb:has(.t77:hover) #p77,
+        .orb:has(.t78:hover) #p78,
+        .orb:has(.t79:hover) #p79,
+        .orb:has(.t80:hover) #p80,
+        .orb:has(.t81:hover) #p81 {
+            opacity: 1; visibility: visible; transform: none;
+            transition: opacity 0.35s, transform 0.5s ease, visibility 0s;
+        }
+
+        @media (max-width: 860px) {
+            .orb { grid-template-columns: 1fr; }
+            .viewer { height: 22rem; }
+        }
+
+        @media (max-width: 860px) {
+            .cm { grid-template-columns: 1fr; }
+            .cards { min-height: 18rem; }
+            .hint { top: 0; font-size: 1.4rem; }
+        }
+
+        /* ---------- books: a little shelf of covers ---------- */
+        .shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; max-width: 62rem; align-items: start; padding-top: 0.5rem; }
+        .bk { margin: 0; }
+        .bk-cover { aspect-ratio: 2 / 3; border-radius: 4px 10px 10px 4px; overflow: hidden; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
+        .bk-cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent); z-index: 1; }
+        .bk-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .bk:hover .bk-cover { transform: translateY(-8px) rotate(-2deg); box-shadow: 12px 14px 0 var(--blue); }
+        .bk figcaption { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.15rem; }
+        .bk-t { font-weight: 500; font-size: 0.95rem; line-height: 1.25; }
+        .bk-a { font-size: 0.8rem; color: #888; }
+        .gr { margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; padding-top: 1rem; border-top: 1px solid #e5e5e5; max-width: 62rem; }
+        .gr a { font-weight: 500; border-bottom: 2px solid var(--blue); }
+        .gr i { font-style: normal; color: var(--blue); }
+        .gr span { font-size: 0.85rem; color: #888; }
+        @media (max-width: 1000px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        /* ---------- tools: coming soon ---------- */
+        .soon { padding-top: 4rem; max-width: 40rem; }
+        @keyframes blink { 50% { opacity: 0.2; } }
+        .soon-big { font-size: 4.5rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+        .soon-big::after { content: "_"; color: var(--blue); animation: blink 1s steps(1) infinite; }
+        .soon-note { font-size: 1.1rem; line-height: 1.5; color: #555; margin: 1rem 0 0; border-left: 3px solid var(--blue); padding-left: 1rem; }
+
+        /* ---------- writing: two substacks ---------- */
+        .w-pubs { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; max-width: 64rem; }
+        .w-name { display: inline-block; font-size: 1.6rem; font-weight: 500; letter-spacing: -0.025em; }
+        .w-name i { font-style: normal; font-size: 1rem; color: var(--blue); }
+        .w-about { margin: 0.3rem 0 1.1rem; color: #777; font-size: 0.9rem; }
+        .w-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+        .w-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.55rem 0; border-bottom: 1px solid #ececec; }
+        .w-list a { font-size: 0.95rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.15s, padding 0.15s; }
+        .w-list a:hover { padding-left: 0.35rem; }
+        .w-list span { font-size: 0.75rem; color: #aaa; white-space: nowrap; }
+        @media (max-width: 1000px) { .w-pubs { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+        /* ---------- what is a jebbling: a (slightly ironic) dictionary page ---------- */
+        .dict { width: min(52rem, 100%); padding-top: 0.5rem; }
+        .wall { columns: 2; column-gap: 2rem; column-rule: 1px solid #e5e5e5; }
+        .wall .entry.dim { break-inside: avoid; margin-bottom: 0.45rem; line-height: 1.45; font-size: 0.78rem; }
+        .entry { margin: 0 0 0.7rem; line-height: 1.55; }
+        .entry .pr { font-style: normal; color: #888; margin: 0 0.25rem; }
+        .entry .ps { color: var(--blue); margin-right: 0.35rem; }
+        .entry.dim { color: #9a9a9a; font-size: 0.85rem; }
+        .entry.dim b { color: #6f6f6f; font-weight: 500; }
+        .entry.dim .ps { color: #9a9a9a; }
+        .entry.star {
+            column-span: all;
+            margin: 0.9rem 0 1rem;
+            padding: 1rem 1.4rem 1.2rem;
+            background: #fff;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 8px 8px 0 var(--blue);
+        }
+        .star .hw { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+        .star mark {
+            font-family: "Geist", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.03em;
+            font-size: 3.4rem; line-height: 0.95; color: var(--ink);
+            background: linear-gradient(transparent 55%, rgba(74, 123, 163, 0.3) 55%, rgba(74, 123, 163, 0.3) 88%, transparent 88%);
+            padding: 0 0.15em;
+        }
+        .star .pr { font-size: 1rem; }
+        .star .ps { font-size: 1rem; }
+        .star p { margin: 0.7rem 0 0; font-size: 1.05rem; }
+        .star .n {
+            display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: 0.5rem;
+            border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.75rem;
+        }
+        .star .lab { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--blue); margin-right: 0.6rem; }
+        .star .ex { font-style: italic; }
+        .dict .signoff { font-size: 1.4rem; line-height: 1; margin: 1.6rem 0 0; color: var(--blue); text-align: center; }
+        @media (max-width: 860px) {
+            .star mark { font-size: 3.2rem; }
+            .wall { columns: 1; }
+        }
+
+        @media (max-width: 860px) {
+            .wrap { grid-template-columns: 1fr; padding: 1.25rem; }
+            .strip { position: static; height: auto; width: 10rem; }
+            .masthead { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <img class="strip" src="images/jebblings/photo-strip-web.jpg" alt="Photo booth strip of Jess, three frames" />
+
+        <div class="right tabs">
+        <!-- Tabs: each radio button controls one panel. No JavaScript. -->
+        <input type="radio" name="tab" id="t-writing" />
+        <input type="radio" name="tab" id="t-books" />
+        <input type="radio" name="tab" id="t-coffee" />
+        <input type="radio" name="tab" id="t-tv" />
+        <input type="radio" name="tab" id="t-tools" />
+        <input type="radio" name="tab" id="t-photos" />
+        <input type="radio" name="tab" id="t-what" checked />
+
+        <header class="masthead">
+            <h1 class="display">Jebblings<span>.</span></h1>
+            <p class="intro">things i do, think, say, and see.</p>
+            <a class="back" href="https://www.jessicapplegate.com/" title="my serious ux research portfolio">click here to be bored &rarr;</a>
+        </header>
+
+        <nav class="tab-bar" aria-label="Sections">
+            <label for="t-what">what?</label>
+            <label for="t-writing">writing<sup>16</sup></label>
+            <label for="t-books">books<sup>6</sup></label>
+            <label for="t-coffee">coffee<sup>31</sup></label>
+            <label for="t-tv">tv<sup>54</sup></label>
+            <label for="t-tools">tools<sup>soon</sup></label>
+            <label for="t-photos">photos<sup>81</sup></label>
+        </nav>
+
+        <div class="content">
+            <main>
+                <section class="panel p-writing">
+                    <div class="w-pubs">
+                        <article class="w-pub">
+                            <a class="w-name" href="https://jessicaisnotfunny.substack.com/" target="_blank" rel="noopener">jessica is NOT funny <i>&nearr;</i></a>
+                            <p class="w-about">satire and headline jokes.</p>
+                            <ul class="w-list">
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/news-headlines-5d5" target="_blank" rel="noopener">News Headlines: week of Nov 30</a><span>dec 2</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/news-headlines" target="_blank" rel="noopener">News Headlines: Thanksgiving</a><span>dec 2</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/20-year-olds-first-time-at-the-grocery" target="_blank" rel="noopener">20 Year Olds First Time at the Grocery without Mom</a><span>nov 21</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/adult-man-relearns-alphabet-for-2nd" target="_blank" rel="noopener">Adult Man Relearns Alphabet for Second time</a><span>nov 11</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/jokes-week-of-nov-9th" target="_blank" rel="noopener">Jokes, week of nov 9th</a><span>nov 11</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/some-headline-jokes-this-week-43c" target="_blank" rel="noopener">Some Headline Jokes this week: Oct 19</a><span>oct 21</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/im-an-idiot" target="_blank" rel="noopener">if i&rsquo;m an idiot, then why am i laughing?</a><span>oct 14</span></li>
+                            <li><a href="https://jessicaisnotfunny.substack.com/p/some-headline-jokes-this-week" target="_blank" rel="noopener">Some Headline Jokes this week: Oct 11</a><span>oct 14</span></li>
+                            </ul>
+                        </article>
+                        <article class="w-pub">
+                            <a class="w-name" href="https://coolgirlscanbecorporatetoo.substack.com/" target="_blank" rel="noopener">jessica writes <i>&nearr;</i></a>
+                            <p class="w-about">a creative space that often hosts personal essays.</p>
+                            <ul class="w-list">
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/the-neighbors" target="_blank" rel="noopener">The Neighbors</a><span>dec 11</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/a-prompt-a-day-tool-that-works" target="_blank" rel="noopener">A Prompt a Day Tool that works</a><span>dec 11</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/no-one-reads-non-fiction-my-butt" target="_blank" rel="noopener">No one reads non-fiction, my butt</a><span>dec 3</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/an-unfinished-coastal-gothic-piece" target="_blank" rel="noopener">an unfinished coastal gothic piece</a><span>nov 24</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/more-people-should-know-that-ux-is" target="_blank" rel="noopener">More people should know that UX is Economics</a><span>nov 2</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/terminally-online-and-temporarily" target="_blank" rel="noopener">Terminally Online and Temporarily Stupid</a><span>oct 12</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/inspired-by-terry-tempest-williams" target="_blank" rel="noopener" title="Inspired by Terry Tempest Williams: A shorter version by me, why I write">Inspired by Terry Tempest Williams: A shorter version by me, why I write</a><span>oct 9</span></li>
+                            <li><a href="https://coolgirlscanbecorporatetoo.substack.com/p/wait-you-do-what-for-work" target="_blank" rel="noopener">Wait&hellip; you do what for work?</a><span>feb 24</span></li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="panel p-books">
+                    <div class="year">
+                        <div class="yearhead"><span class="display yr">2026</span><span class="yrnote">books i remember enjoying this year.</span></div>
+                    </div>
+                    <div class="shelf">
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/an-unexpected-life.jpg" alt="Cover of An Unexpected Life by Gloria Steinem" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">An Unexpected Life</span><span class="bk-a">Gloria Steinem</span></figcaption>
+                        </figure>
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/misbehaving.jpg" alt="Cover of Misbehaving by Richard H. Thaler" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">Misbehaving</span><span class="bk-a">Richard H. Thaler</span></figcaption>
+                        </figure>
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/under-the-banner-of-heaven.jpg" alt="Cover of Under the Banner of Heaven by Jon Krakauer" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">Under the Banner of Heaven</span><span class="bk-a">Jon Krakauer</span></figcaption>
+                        </figure>
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/sin-and-syntax.jpg" alt="Cover of Sin and Syntax by Constance Hale" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">Sin and Syntax</span><span class="bk-a">Constance Hale</span></figcaption>
+                        </figure>
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/the-power-of-habit.jpg" alt="Cover of The Power of Habit by Charles Duhigg" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">The Power of Habit</span><span class="bk-a">Charles Duhigg</span></figcaption>
+                        </figure>
+                        <figure class="bk">
+                            <div class="bk-cover"><img src="images/jebblings/books/nothing-to-envy.jpg" alt="Cover of Nothing to Envy by Barbara Demick" loading="lazy" /></div>
+                            <figcaption><span class="bk-t">Nothing to Envy: Ordinary Lives in North Korea</span><span class="bk-a">Barbara Demick</span></figcaption>
+                        </figure>
+                    </div>
+                    <p class="gr"><a href="https://www.goodreads.com/user/show/194524561-jessica" target="_blank" rel="noopener">see more on my goodreads <i>&nearr;</i></a><span>disclaimer: i don&rsquo;t always log my books. oops! i&rsquo;m fallible!</span></p>
+                </section>
+
+                <section class="panel p-coffee">
+                    <div class="cm">
+                        <svg class="usmap" viewBox="10 0 935 590" role="img" aria-label="Map of the US with Washington, California, Georgia, Virginia and Maine highlighted">
+                            <g class="rest"><path d="m 643,467.4 .4,-7.3 -.9,-1.2 -1.7,-.7 -2.5,-2.8 .5,-2.9 48.8,-5.1 -.7,-2.2 -1.5,-1.5 -.5,-1.4 .6,-6.3 -2.4,-5.7 .5,-2.6 .3,-3.7 2.2,-3.8 -.2,-1.1 -1.7,-1 v -3.2 l -1.8,-1.9 -2.9,-6.1 -12.9,-45.8 -45.7,4 1.3,2 -1.3,67 4.4,33.2 .9,-.5 1.3,.1 .6,.4 .8,-.1 2,-3.8 v -2.3 l 1.1,-1.1 1.4,.5 3.4,6.4 v .9 l -3.3,2.2 3.5,-.4 4.9,-1.6 z"/><path d="m 139.6,387.6 3,-2.2 .8,-2.4 -1,-1.6 -1.8,-.2 -1.1,-1.6 1.1,-6.9 1.6,-.3 2.4,-3.2 1.6,-7 2.4,-3.6 4.8,-1.7 1.3,-1.3 -.4,-1.9 -2.3,-2.5 -1.2,-5.8 -1.4,-1.8 -1.3,-3.4 .9,-2.1 1.4,-3 .5,-2.9 -.5,-4.9 1,-13.6 3.5,-.6 3.7,1.4 1.2,2.7 h 2 l 2.4,-2.9 3.4,-17.5 46.2,8.2 40,6 -17.4,124.1 -37.3,-5.4 -64.2,-37.5 .5,-2.9 2,-1.8 z"/><path d="m 584.2,367 .9,-2.2 1.2,.5 .7,-1 -.8,-.7 .3,-1.5 -1.1,-.9 .6,-1 -.1,-1.5 -1.1,-.1 .8,-.8 1.3,.8 .3,-1.4 -.4,-1.1 .1,-.7 2,.6 -.4,-1.5 1.6,-1.3 -.5,-.9 -1.1,.1 -.6,-.9 .9,-.9 1.6,-.2 .5,-.8 1.4,-.2 -.1,-.8 -.9,-.9 v -.5 h 1.5 l .4,-.7 -1.4,-1 -.1,-.6 -11.2,.8 2.8,-5.1 1.7,-1.5 v -2.2 l -1.6,-2.5 -39.8,2 -39.1,.7 4.1,24.4 -.7,39 2.6,2.3 2.8,-1.3 3.2,.8 .2,11.9 52.3,-1.3 1.2,-1.5 .5,-3 -1.5,-2.3 -.5,-2.2 .9,-.7 v -.8 l -1.7,-1.1 -.1,-.7 1.6,-.9 -1.2,-1.1 1.7,-7.1 3.4,-1.6 v -.8 l -1.1,-1.4 2.9,-5.4 h 1.9 l 1.5,-1.2 -.3,-5.2 3.1,-4.5 1.8,-.6 -.5,-3.1 z"/><path d="m 374.6,323.3 -16.5,-1 -51.7,-4.8 -52.6,-6.5 11.5,-88.3 44.9,5.7 37.5,3.4 33.1,2.4 -1.4,22.1 z"/><path d="m 873.5,178.9 .4,-1.1 -3.2,-12.3 -.1,-.3 -14.9,3.4 v .7 l -.9,.3 -.5,-.7 -10.5,2.4 2.8,16.3 1.8,1.5 -3.5,3.4 1.7,2.2 5.4,-4.5 1.7,-1.3 h .8 l 2.4,-3.1 1.4,.1 2.9,-1.1 h 2.1 l 5.3,-2.7 2.8,-.9 1,-1 1.5,.5 z"/><path d="m 822.2,226.6 -1.6,.3 -1.5,1.1 -1.2,2.1 7.6,27.1 10.9,-2.3 -2.2,-7.6 -1.1,.5 -3.3,-2.6 -.5,-1.7 -1.8,-1 -.2,-3.7 -2.1,-2.2 -1.1,-.8 -1.2,-1.1 -.4,-3.2 .3,-2.1 1,-2.2 z"/><path d="m 751.7,445.1 -4,-.7 -1.7,-.9 -2.2,1.4 v 2.5 l 1.4,2.1 -.5,4.3 -2.1,.6 -1,-1.1 -.6,-3.2 -50.1,3.3 -3.3,-6 -48.8,5.1 -.5,2.9 2.5,2.8 1.7,.7 .9,1.2 -.4,7.3 -1.1,.6 .5,.4 1,-.3 .7,-.8 10.5,-2.7 9.2,-.5 8.1,1.9 8.5,5 2.4,.8 2.2,2 -.1,2.7 h 2.4 l 1.9,-1 2.5,.1 2,-.8 2.9,-2 3.1,-2.9 1.1,-.4 .6,.5 h 1.4 l .5,-.8 -.5,-1.2 -.6,-.6 .2,-.8 2,-1.1 5,-.4 .8,1 1,.1 2.3,1 3,1.8 1.2,1.7 1.1,1.2 2.8,1.4 v 2.4 l 2.8,1.9 1,.1 1.6,1.4 .7,1.6 1,.2 .8,2.1 .7,.6 1,-1.1 2.9,.1 .5,1.4 1.1,.9 v 1.3 l 2.9,2.2 .2,9.6 -1.8,5.8 1,1.2 -.2,3.4 -.8,1.4 .7,1.2 2.3,2.3 .3,1.5 .8,1 -.4,-1.9 1.3,-.6 .8,-3.6 -3,-1.2 .1,-.6 2.6,-.4 .9,2.6 1.1,.6 .1,-2 1.1,.3 .6,.8 -.1,.7 -2.9,4.2 -.2,1.1 -1.7,1.9 v 1.1 l 3.7,3.8 5.3,7.9 1.8,2.1 v 1.8 l 2.8,4.6 2.3,.6 .7,-1.2 -2.1,.3 -3,-4.5 .2,-1.4 1.5,-.8 v -1.5 l -.6,-1.3 .9,-.9 .4,.9 .7,.5 v 4 l -1.2,-.6 -.8,.9 1.4,1.6 1,2.6 1.2,-.6 2.3,1.2 2.1,2.2 1.6,5.1 3.1,4.8 .8,-1.3 2.8,-.5 3.2,1.3 .3,1.7 3.3,3.8 .1,1.1 2.2,2.7 -.7,.5 v 2.7 l 2.7,1.4 h 1.5 l 2.7,-1.8 1.5,.3 1.1,.4 2.3,-1.7 .2,-.7 1.2,.3 2.4,-1.7 1.3,-2.3 -.7,-3.2 -.2,-1.3 1.1,-4 .6,-.2 .6,1.6 .8,-1.8 -.8,-7.2 -.4,-10.5 -1,-6.8 -.7,-1.7 -6.6,-11.1 -5.2,-9.1 -2.2,-3.3 -1.3,-3.6 -.2,-3.4 .9,-.3 v -.9 l -1.1,-2.2 -4,-4 -7.6,-9.7 -5.7,-10.4 -4.3,-10.7 -.6,-3.7 -1.2,-1 -.5,-3.8 z m 9.2,134.5 1.7,-.1 -.7,-1 z m 7.3,-1.1 v -.7 l 1.6,-.2 3.7,-3.3 1.5,-.6 2.4,-.9 .3,1.3 1.7,.8 -2.6,1.2 h -2.4 l -3.9,2.5 z m 17.2,-7.6 -3,1.4 -1,1.3 1.1,.1 z m 3.8,-2.9 -1.1,.3 -1.4,2 1.1,-.2 1.5,-1.6 z m 8.3,-15.7 -1.7,5.6 -.8,1 -1,2.6 -1.2,1.6 -.7,1.7 -1.9,2.2 v .9 l 2.7,-2.8 2.4,-3.5 .6,-2 2.1,-4.9 z"/><path d="m 165.3,183.1 -24.4,-5.4 8.5,-37.3 2.9,-5.8 .4,-2.1 .8,-.9 -.9,-2 -2.9,-1.2 .2,-4.2 4,-5.8 2.5,-.8 1.6,-2.3 -.1,-1.6 1.8,-1.6 3.2,-5.5 4.2,-4.8 -.5,-3.2 -3.5,-3.1 -1.6,-3.6 1.1,-4.3 -.7,-4 12.7,-56.1 14.2,3 -4.8,22 3.7,7.4 -1.6,4.8 3.6,4.8 1.9,.7 3.9,8.3 v 2.1 l 2.3,3 h .9 l 1.4,2.1 h 3.2 v 1.6 l -7.1,17 -.5,4.1 1.4,.5 1.6,2.6 2.8,-1.4 3.6,-2.4 1.9,1.9 .5,2.5 -.5,3.2 2.5,9.7 2.6,3.5 2.3,1.4 .4,3 v 4.1 l 2.3,2.3 1.6,-2.3 6.9,1.6 2.1,-1.2 9,1.7 2.8,-3.3 1.8,-.6 1.2,1.8 1.6,4.1 .9,.1 -8.5,54.8 -47.9,-8.2 z"/><path d="m 623.5,265.9 -1,5.2 v 2 l 2.4,3.5 v .7 l -.3,.9 .9,1.9 -.3,2.4 -1.6,1.8 -1.3,4.2 -3.8,5.3 -.1,7 h -1 l .9,1.9 v .9 l -2.2,2.7 .1,1.1 1.5,2.2 -.1,.9 -3.7,.6 -.6,1.2 -1.2,-.6 -1,.5 -.4,3.3 1.7,1.8 -.4,2.4 -1.5,.3 -6.9,-3 -4,3.7 .3,1.8 h -2.8 l -1.4,-1.5 -1.8,-3.8 v -1.9 l .8,-.6 .1,-1.3 -1.7,-1.9 -.9,-2.5 -2.7,-4.1 -4.8,-1.3 -7.4,-7.1 -.4,-2.4 2.8,-7.6 -.4,-1.9 1.2,-1.1 v -1.3 l -2.8,-1.5 -3,-.7 -3.4,1.2 -1.3,-2.3 .6,-1.9 -.7,-2.4 -8.6,-8.4 -2.2,-1.5 -2.5,-5.9 -1.2,-5.4 1.4,-3.7 .7,-.7 .1,-2.3 -.7,-.9 1,-1.5 1.8,-.6 .9,-.3 1,-1.2 v -2.4 l 1.7,-2.4 .5,-.5 .1,-3.5 -.9,-1.4 -1,-.3 -1.1,-1.6 1,-4 3,-.8 h 2.4 l 4.2,-1.8 1.7,-2.2 .1,-2.4 1.1,-1.3 1.3,-3.2 -.1,-2.6 -2.8,-3.5 h -1.2 l -.9,-1.1 .2,-1.6 -1.7,-1.7 -2.5,-1.3 .5,-.6 45.9,-2.8 .1,4.6 3.4,4.6 1.2,4.1 1.6,3.2 z"/><path d="m 629.2,214.8 -5.1,2.3 -4.7,-1.4 4.1,50.2 -1,5.2 v 2 l 2.4,3.5 v .7 l -.3,.9 .9,1.9 -.3,2.4 -1.6,1.8 -1.3,4.2 -3.8,5.3 -.1,7 h -1 l .9,1.9 1.1,.8 .6,-1 -.7,-1.7 4.6,-.5 .2,1.2 1.1,.2 .4,-.9 -.6,-1.3 .3,-.8 1.3,.8 1.7,-.4 1.7,.6 3.4,2.1 1.8,-2.8 3.5,-2.2 3,3.3 1.6,-2.1 .3,-2.7 3.8,-2.3 .2,1.3 1.9,1.2 3,-.2 1.2,-.7 .1,-3.4 2.5,-3.7 4.6,-4.4 -.1,-1.7 1.2,-3.8 2.2,1 6.7,-4.5 -.4,-1.7 -1.5,-2.1 1,-1.9 -6.6,-57.2 -.1,-1.4 -32.4,3.4 z"/><path d="m 556.9,183 2.1,1.6 .6,1.1 -1.6,3.3 -.1,2.5 2,5.5 2.7,1.5 3.3,.7 1.3,2.8 -.5,.6 2.5,1.3 1.7,1.7 -.2,1.6 .9,1.1 h 1.2 l 2.8,3.5 .1,2.6 -1.3,3.2 -1.1,1.3 -.1,2.4 -1.7,2.2 -4.2,1.8 h -2.4 l -3,.8 -1,4 1.1,1.6 1,.3 .9,1.4 -.1,3.5 -.5,.5 -1.7,2.4 v 2.4 l -1,1.2 -.9,.3 -1.8,.6 -1,1.5 .7,.9 -.1,2.3 -.7,.7 -1.5,-.8 -1.1,-1.1 -.6,-1.6 -1.7,-1.3 -14.3,.8 -27.2,1.2 -25.9,-.1 -1.8,-4.4 .7,-2.2 -.8,-3.3 .2,-2.9 -1.3,-.7 -.4,-6.1 -2.8,-5 -.2,-3.7 -2.2,-4.3 -1.3,-3.7 v -1.4 l -.6,-1.7 v -2.3 l -.5,-.9 -.7,-1.7 -.3,-1.3 -1.3,-1.2 1,-4.3 1.7,-5.1 -.7,-2 -1.3,-.4 -.4,-1.6 1,-.5 .1,-1.1 -1.3,-1.5 .1,-1.6 2.2,.1 h 28.2 l 36.3,-.9 18.6,-.7 z"/><path d="m 459.1,259.5 -43.7,-1.2 -36,-2 -4.8,67 67.7,2.9 62,.1 -.5,-48.1 -3.2,-.7 -2.6,-4.7 -2.5,-2.5 .5,-2.3 2.7,-2.6 .1,-1.2 -1.5,-2.1 -.9,1 -2,-.6 -2.9,-3 z"/><path d="m 692.1,322.5 -20.5,1.4 -5.2,.8 -17.4,1 -2.6,.8 -22.6,2 -.7,-.6 h -3.7 l 1.2,3.2 -.6,.9 -23.3,1.5 1,-2.7 1.4,.9 .7,-.4 1.2,-4.1 -1,-1 1,-2 .2,-.9 -1.3,-.8 -.3,-1.8 4,-3.7 6.9,3 1.5,-.3 .4,-2.4 -1.7,-1.8 .4,-3.3 1,-.5 1.2,.6 .6,-1.2 3.7,-.6 .1,-.9 -1.5,-2.2 -.1,-1.1 2.2,-2.7 0,-.9 1.1,.8 .6,-1 -.7,-1.7 4.6,-.5 .2,1.2 1.1,.2 .4,-.9 -.6,-1.3 .3,-.8 1.3,.8 1.7,-.4 1.7,.6 3.4,2.1 1.8,-2.8 3.5,-2.2 3,3.3 1.6,-2.1 .3,-2.7 3.8,-2.3 .2,1.3 1.9,1.2 3,-.2 1.2,-.7 .1,-3.4 2.5,-3.7 4.6,-4.4 -.1,-1.7 1.2,-3.8 2.2,1 6.7,-4.5 -.4,-1.7 -1.5,-2.1 1,-1.9 1.3,.5 2.2,.1 1.9,-.8 2.9,1.2 2.2,3.4 v 1 l 4.1,.7 2.3,-.2 1.9,2.1 2.2,.2 v -1 l 1.9,-.8 3,.8 1.2,.8 1.3,-.7 h .9 l .6,-1.7 3.4,-1.8 .5,.8 .8,2.9 3.5,1.4 1.2,2.1 -.1,1.1 .6,1 -.6,3.6 1.9,1.6 .8,1.1 1,.6 -.1,.9 4.4,5.6 h 1.4 l 1.5,1.8 1.2,.3 1.4,-.1 -4.9,6.6 -2.9,1 -3,3 -.4,2.2 -2.1,1.3 -.1,1.7 -1.4,1.4 -1.8,.5 -.5,1.9 -1,.4 -6.9,4.2 z m -98,11.3 -.7,-.7 .2,-1 h 1.1 l .7,.7 -.3,1 z"/><path d="m 602.5,472.8 -1.2,-1.8 .3,-1.3 -4.8,-6.8 .9,-4.6 1,-1.4 .1,-1.4 -36,2 1.7,-11.9 2.4,-4.8 6,-8.4 -1.8,-2.5 h 2 v -3.3 l -2.4,-2.5 .5,-1.7 -1.2,-1 -1.6,-7.1 .6,-1.4 -52.3,1.3 .5,19.9 .7,3.4 2.6,2.8 .7,5.4 3.8,4.6 .8,4.3 h 1 l -.1,7.3 -3.3,6.4 1.3,2.3 -1.3,1.5 .7,3 -.1,4.3 -2.2,3.5 -.1,.8 -1.7,1.2 1,1.8 1.2,1.1 1.6,-1.3 5.3,-.9 6.1,-.1 9.6,3.8 8,1 1.5,-1.4 1.8,-.2 4.8,2.2 1.6,-.4 1.1,-1.5 -4.2,-1.8 -2.2,1 -1.1,-.2 -1.4,-2 3.3,-2.2 1.6,-.1 v 1.7 l 1.5,-.1 3.4,-.3 .4,2.3 1.1,.4 .6,1.9 4.8,1 1.7,1.6 v .7 h -1.2 l -1.5,1.7 1.7,1.2 5.4,1 2.7,2.8 4.4,-1 -3.7,.2 -.1,-.6 2.8,-.7 .2,-1.8 1.2,-.3 v -1.4 l 1.1,.1 v 1.6 l 2.5,.1 .8,-1.9 .9,.3 .2,2.5 1.2,.2 -1.8,2 2.6,-.9 2,-1.1 2.9,-3.3 h -.7 l -1.3,1.2 -.4,-.1 -.5,-.8 .9,-1.2 v -2.3 l 1.1,-.8 .7,.7 1,-.8 1,-.1 .6,1.3 -.6,1.9 h 2.4 l 5.1,1.7 .5,1.3 1.6,1.4 2.8,.1 1.3,.7 1.8,-1 .9,-1.7 v -1.7 h -1.4 l -1.2,-1.4 -1.1,-1.1 -3.2,-.9 -2.6,.2 -4.2,-2.4 v -2.3 l 1.3,-1 2.4,.6 -3.1,-1.6 .2,-.8 h 3.6 l 2.6,-3.5 -2.6,-1.8 .8,-1.5 -1.2,-.8 h -.8 l -2,2.1 v 2.1 l -.6,.7 -1.1,-.1 -1.6,-1.4 h -1.3 v -1.5 l .6,-.7 .8,.7 1.7,-1.6 .7,-1.6 .8,-.3 z m -10.3,-2.7 1.9,1 .8,1.1 2.5,.1 1.5,.8 .2,1.4 -.4,.6 -.9,-1.5 -1.4,1.2 -.9,1.4 -2.8,.8 -1.6,.1 -3.7,-1 .1,-1.7 2,-2 1.1,-2.4 z m -4.7,1.2 v 1.1 l -1.8,2 h -1.2 v -2.2 l 1.6,-1.5 z"/><path d="m 822.9,269.3 0,-1.7 h -.8 l 0,1.8 z m 11.8,-3.9 1.2,-2.2 .1,-2.5 -.6,-.6 -.7,.9 -.2,2.1 -.8,1.4 -.3,1.1 -4.6,1.6 -.7,.8 -1.3,.2 -.4,.9 -1.3,.6 -.3,-2.5 .4,-.7 -.8,-.5 .2,-1.5 -1.6,1 v -2 l 1.2,-.3 -1.9,-.4 -.7,-.8 .4,-1.3 -.8,-.6 -.7,1.6 .5,.8 -.7,.6 -1.1,.5 -2,-1 -.2,-1.2 -1,-1.1 -1.4,-1.7 1.5,-.8 -1,-.6 v -.9 l .6,-1 1.7,-.3 -1.4,-.6 -.1,-.7 -1.3,-.1 -.4,1.1 -.6,.3 .1,-3.4 1,-1 .8,.7 .1,-1.6 -1,-.9 -.9,1.1 -1,1.4 -.6,-1 .2,-2.4 .9,-1 .9,.9 1.2,-.7 -.4,-1.7 -1,1 -.9,-2.1 -.2,-1.7 1.1,-2.4 1.1,-1.4 1.4,-.2 -.5,-.8 .5,-.6 -.3,-.7 .2,-2.1 -1.5,.4 -.8,1.1 1,1.3 -2.6,3.6 -.9,-.4 -.7,.9 -.6,2.2 -1.8,.5 1.3,.6 1.3,1.3 -.2,.7 .9,1.2 -1.1,1 .5,.3 -.5,1.3 v 2.1 l -.5,1.3 .9,1.1 .7,3.4 1.3,1.4 1.6,1.4 .4,2.8 1.6,2 .4,1.4 v 1 h -.7 l -1.5,-1.2 -.4,.2 -1.2,-.2 -1.7,-1.4 -1.4,-.3 -1,.5 -1.2,-.3 -.4,.2 -1.7,-.8 -1,-1 -1,-1.3 -.6,-.2 -.8,.7 -1.6,1.3 -1.1,-.8 -.4,-2.3 .8,-2.1 -.3,-.5 .3,-.4 -.7,-1 1,-.1 1,-.9 .4,-1.8 1.7,-2.6 -2.6,-1.8 -1,1.7 -.6,-.6 h -1 l -.6,-.1 -.4,-.4 .1,-.5 -1.7,-.6 -.8,.3 -1.2,-.1 -.7,-.7 -.5,-.2 -.2,-.7 .6,-.8 v -.9 l -1.2,-.2 -1,-.9 -.9,.1 -1.6,-.3 -.9,-.4 .2,-1.6 -1,-.5 -.2,-.7 h -.7 l -.8,-1.2 .2,-1 -2.6,.4 -2.2,-1.6 -1.4,.3 -.9,1.4 h -1.3 l -1.7,2.9 -3.3,.4 -1.9,-1 -2.6,3.8 -2.2,-.3 -3.1,3.9 -.9,1.6 -1.8,1.6 -1.7,-11.4 60.5,-11.8 7.6,27.1 10.9,-2.3 0,5.3 -.1,3.1 -1,1.8 z m -13.4,-1.8 -1.3,.9 .8,1.8 1.7,.8 -.4,-1.6 z"/><path d="m 899.9,174.2 h 3.4 l .9,-.6 .1,-1.3 -1.9,-1.8 .4,1 -1.5,1.5 h -2.3 l .1,.8 z m -9,1.8 -1.2,-.6 1,-.8 .6,-2.1 1.2,-1 .8,-.2 .6,.9 1.1,.2 .6,-.6 .5,1.9 -1.3,.3 -2.8,.7 z m -34.9,-23.4 18.4,-3.8 1,-1.5 .3,-1.7 1.9,-.6 .5,-1.1 1.7,-1.1 1.3,.3 1.7,3.3 1,.4 1.1,-1.3 .8,1.3 v 1.1 l -3,2.4 .2,.8 -.9,1 .4,.8 -1.3,.3 .9,1.2 -.8,.7 .6,1 .9,-.2 .3,-.8 1.1,.6 h 1.8 l 2.5,2.6 .2,2.6 1.8,.1 .8,1.1 .6,2 1,.7 h 1.9 l 1.9,-.1 .8,-.9 1.6,-1.2 1.1,-.3 -1.2,-2.1 -.3,.9 -1.5,-3.6 h -.8 l -.4,.9 -1.2,-1 1.3,-1.1 1.8,.4 2.3,2.1 1.3,2.7 1.2,3.3 -1,2.8 v -1.8 l -.7,-1 -3.5,2.3 -.9,-.3 -1.6,1 -.1,1.2 -2.2,1.2 -2,2.1 -2,1.9 h -1.2 l 3.3,-3.3 .5,-1.9 -.5,-.6 -.3,-1.3 -.9,-.1 -.1,1.3 -1,1.2 h -1.2 l -.3,1.1 .4,1.2 -1.2,1.1 -1.1,-.2 -.4,1 -1.4,-3 -1.3,-1.1 -2.6,-1.3 -.6,-2.2 h -.8 l -.7,-2.6 -6.5,2 -.1,-.3 -14.9,3.4 v .7 l -.9,.3 -.5,-.7 -10.5,2.4 -.7,-1 .5,-15 z"/><path d="m 663.3,209.8 .1,1.4 21.4,-3.5 .5,-1.2 3.9,-5.9 v -4.3 l .8,-2.1 2.2,-.8 2,-7.8 1,-.5 1,.6 -.2,.6 -1.1,.8 .3,.9 .8,.4 1.9,-1.4 .4,-9.8 -1.6,-2.3 -1.2,-3.7 v -2.5 l -2.3,-4.4 v -1.8 l -1.2,-3.3 -2.3,-3 -2.9,-1 -4.8,3 -2.5,4.6 -.2,.9 -3,3.5 -1.5,-.2 -2.9,-2.8 -.1,-3.4 1.5,-1.9 2,-.2 1.2,-1.7 .2,-4 .8,-.8 1.1,-.1 .9,-1.7 -.2,-9.6 -.3,-1.3 -1.2,-1.2 -1.7,-1 -.1,-1.8 .7,-.6 1.8,.8 -.3,-1.7 -1.9,-2.7 -.7,-1.6 -1.1,-1.1 h -2.2 l -8.1,-2.9 -1.4,-1.7 -3.1,-.3 -1.2,.3 -4.4,-2.3 h -1.4 l .5,1 -2.7,-.1 .1,.6 .6,.6 -2.5,2.1 .1,1.8 1.5,2.3 1.5,.2 v .6 l -1.5,.5 -2.1,-.1 -2.8,2.5 .1,2.5 .4,5.8 -2.2,3.4 .8,-4.5 -.8,-.6 -.9,5.3 -1,-2.3 .5,-2.3 -.5,-1 .6,-1.3 -.6,-1.1 1,-1 v -1.2 l -1.3,.6 -1.3,3.1 -.7,.7 -1.3,2.4 -1.7,-.2 -.1,1.2 h -1.6 l .2,1.5 .2,2 -3,1.2 .1,1.3 1,1.7 -.1,5.2 -1.3,4.4 -1.7,2.5 1.2,1.4 .8,3.5 -1,2.5 -.2,2.1 1.7,3.4 2.5,4.9 1.2,1.9 1.6,6.9 -.1,8.8 -.9,3.9 -2,3.2 -.9,3.7 -2,3 -1.2,1 z m -95.8,-96.8 3,3.8 17,3.8 1.4,1 4,.8 .7,.5 2.8,-.2 4.9,.8 1.4,1.5 -1,1 .8,.8 3.8,.7 1.2,1.2 .1,4.4 -1.3,2.8 2,.1 1,-.8 .9,.8 -1.1,3.1 1,1.6 1.2,.3 .8,-1.8 2.9,-4.6 1.6,-6 2.3,-2 -.5,-1.6 .5,-.9 1,1.6 -.3,2.2 2.9,-2.2 .2,-2.3 2.1,.6 .8,-1.6 .7,.6 -.7,1.5 -1,.5 -1,2 1.4,1.8 1.1,-.5 -.5,-.7 1,-1.5 1.9,-1.7 h .8 l .2,-2.6 2,-1.8 7.9,-.5 1.9,-3.1 3.8,-.3 3.8,1.2 4.2,2.7 .7,-.2 -.2,-3.5 .7,-.2 4.5,1.1 1.5,-.2 2.9,-.7 1.7,.4 1.8,.1 v -1.1 l -.7,-.9 -1.5,-.2 -1.1,-.8 .5,-1.4 -.8,-.3 -2.6,.1 -.1,-1 1.1,-.8 .6,.8 .5,-1.8 -.7,-.7 .7,-.2 -1.4,-1.3 .3,-1.3 .1,-1.9 h -1.3 l -1.5,1 -1.9,.1 -.5,1.8 -1.9,.2 -.3,-1.2 -2.2,.1 -1,1.2 -.7,-.1 -.2,-.8 -2.6,.4 -.1,-4.8 1,-2 -.7,-.1 -1.8,1.1 h -2.2 l -3.8,2.7 -6.2,.3 -4.1,.8 -1.9,1.5 -1.4,1.3 -2.5,1.7 -.3,.8 -.6,-1.7 -1.3,-.6 v .6 l .7,.7 v 1.3 l -1.5,-.6 h -.6 l -.3,1.2 -2,-1.9 -1.3,-.2 -1.3,1.5 -3.2,-.1 -.5,-1.4 -2,-1.9 -1.3,-1.6 v -.7 l -1.1,-1.4 -2.6,-1.2 -3.3,-.1 -1.1,-.9 h -1.4 l -.7,.4 -2.2,2.2 -.7,1.1 -1,-.7 .2,-1 .8,-2.1 3.2,-5 .8,-.2 1.7,-1.9 .7,-1.6 3,-.6 .8,-.6 -.1,-1 -.5,-.5 -4.5,.2 -2,.5 -2.6,1.2 -1.2,1.2 -1.7,2.2 -1.8,1 -3.3,3.4 -.4,1.6 -7.4,4.6 -4,.5 -1.8,.4 -2.3,3 -1.8,.7 -4.4,2.3 z m 100.7,3.8 3.8,.1 .6,-.5 -.2,-2 -1.7,-1.8 -1.9,.1 -.1,.5 1.1,.4 -1.6,.8 -.3,1 -.6,-.6 -.4,.8 z m -75.1,-41.9 -2.3,.2 -2.7,1.9 -7.1,5.3 .8,1 1.8,.3 2.8,-2 -1.1,-.5 2.3,-1.6 h 1 l 3,-1.9 -.1,-.9 z m 41.1,62.8 v 1 l 2.1,1.6 -.2,-2.4 z m -.7,2.8 1.1,.1 v .9 h -1 z m 21.4,-21.3 v .9 l .8,-.2 v -.5 z m 4.7,3.1 -.1,-1.1 -1.6,-.2 -.6,-.4 h -.9 l -.4,.3 .9,.4 1.1,1.1 z m -18,1.2 -.1,1.1 -.3,.7 .2,2.2 .4,.3 .7,.1 .5,-.9 .1,-1.6 -.3,-.6 -.1,-1.1 z"/><path d="m 464.7,68.6 -1.1,2.8 .8,1.4 -.3,5.1 -.5,1.1 2.7,9.1 1.3,2.5 .7,14 1,2.7 -.4,5.8 2.9,7.4 .3,5.8 -.1,2.1 -.1,2.2 -.9,2 -3.1,1.9 -.3,1.2 1.7,2.5 .4,1.8 2.6,.6 1.5,1.9 -.2,39.5 h 28.2 l 36.3,-.9 18.6,-.7 -1.1,-4.5 -.2,-3 -2.2,-3 -2.8,-.7 -5.2,-3.6 -.6,-3.3 -6.3,-3.1 -.2,-1.3 h -3.3 l -2.2,-2.6 -2,-1.3 .7,-5.1 -.9,-1.6 .5,-5.4 1,-1.8 -.3,-2.7 -1.2,-1.3 -1.8,-.3 v -1.7 l 2.8,-5.8 5.9,-3.9 -.4,-13 .9,.4 .6,-.5 .1,-1.1 .9,-.6 1.4,1.2 .7,-.1 v 0 l -1.2,-2.2 4.3,-3.1 3.1,-3.7 1.6,-.8 4.7,-5.9 6.3,-5.8 3.9,-2.1 6.3,-2.7 7.6,-4.5 -.6,-.4 -3.7,.7 -2.8,.1 -1,-1.6 -1.4,-.9 -9.8,1.2 -1,-2.8 -1.6,-.1 -1.7,.8 -3.7,3.1 h -4.1 l -2.1,-1 -.3,-1.7 -3.9,-.8 -.6,-1.6 -.7,-1.3 -1,.9 -2.6,.1 -9.9,-5.5 h -2.9 l -.8,-.7 -3.1,1.3 -.8,1.3 -3.3,.8 -1.3,-.2 v -1.7 l -.7,-.9 h -5.9 l -.4,-1.4 h -2.6 l -1.1,.4 -2.4,-1.7 .3,-1.4 -.6,-2.4 -.7,-1.1 -.2,-3 -1,-3.1 -2.1,-1.6 h -2.9 l .1,8 -30.9,-.4 z"/><path d="m 623.8,468.6 -5,.1 -2.4,-1.5 -7.9,2.5 -.9,-.7 -.5,.2 -.1,1.6 -.6,.1 -2.6,2.7 -.7,-.1 -.6,-.7 -1.2,-1.8 .3,-1.3 -4.8,-6.8 .9,-4.6 1,-1.4 .1,-1.4 -36,2 1.7,-11.9 2.4,-4.8 6,-8.4 -1.8,-2.5 h 2 v -3.3 l -2.4,-2.5 .5,-1.7 -1.2,-1 -1.6,-7.1 .6,-1.4 1.2,-1.5 .5,-3 -1.5,-2.3 -.5,-2.2 .9,-.7 v -.8 l -1.7,-1.1 -.1,-.7 1.6,-.9 -1.2,-1.1 1.7,-7.1 3.4,-1.6 v -.8 l -1.1,-1.4 2.9,-5.4 h 1.9 l 1.5,-1.2 -.3,-5.2 3.1,-4.5 1.8,-.6 -.5,-3.1 38.3,-2.6 1.3,2 -1.3,67 4.4,33.2 z"/><path d="m 555.3,248.9 -1.1,-1.1 -.6,-1.6 -1.7,-1.3 -14.3,.8 -27.2,1.2 -25.9,-.1 1.3,1.3 -.3,1.4 2.1,3.7 3.9,6.3 2.9,3 2,.6 .9,-1 1.5,2.1 -.1,1.2 -2.7,2.6 -.5,2.3 2.5,2.5 2.6,4.7 3.2,.7 .5,48.1 .2,10.8 39.1,-.7 39.8,-2 1.6,2.5 v 2.2 l -1.7,1.5 -2.8,5.1 11.2,-.8 1,-2 1.2,-.5 v -.7 l -1.2,-1.1 -.6,-1 1.7,.2 .8,-.7 -1.4,-1.5 1.4,-.5 .1,-1 -.6,-1 v -1.3 l -.7,-.7 .2,-1 h 1.1 l .7,.7 -.3,1 .8,.7 .8,-1 1,-2.7 1.4,.9 .7,-.4 1.2,-4.1 -1,-1 1,-2 .2,-.9 -1.3,-.8 h -2.8 l -1.4,-1.5 -1.8,-3.8 v -1.9 l .8,-.6 .1,-1.3 -1.7,-1.9 -.9,-2.5 -2.7,-4.1 -4.8,-1.3 -7.4,-7.1 -.4,-2.4 2.8,-7.6 -.4,-1.9 1.2,-1.1 v -1.3 l -2.8,-1.5 -3,-.7 -3.4,1.2 -1.3,-2.3 .6,-1.9 -.7,-2.4 -8.6,-8.4 -2.2,-1.5 -2.5,-5.9 -1.2,-5.4 1.4,-3.7 z"/><path d="m 247,130.5 57.3,7.9 51,5.3 2,-20.7 5.2,-66.7 -53.5,-5.6 -54.3,-7.7 -65.9,-12.5 -4.8,22 3.7,7.4 -1.6,4.8 3.6,4.8 1.9,.7 3.9,8.3 v 2.1 l 2.3,3 h .9 l 1.4,2.1 h 3.2 v 1.6 l -7.1,17 -.5,4.1 1.4,.5 1.6,2.6 2.8,-1.4 3.6,-2.4 1.9,1.9 .5,2.5 -.5,3.2 2.5,9.7 2.6,3.5 2.3,1.4 .4,3 v 4.1 l 2.3,2.3 1.6,-2.3 6.9,1.6 2.1,-1.2 9,1.7 2.8,-3.3 1.8,-.6 1.2,1.8 1.6,4.1 .9,.1 z"/><path d="m 402.5,191.1 38,1.6 3.4,3.2 1.7,.2 2.1,2 1.8,-.1 1.8,-2 1.5,.6 1,-.7 .7,.5 .9,-.4 .7,.4 .9,-.4 1,.5 1.4,-.6 2,.6 .6,1.1 6.1,2.2 1.2,1.3 .9,2.6 1.8,.7 1.5,-.2 .5,.9 v 2.3 l .6,1.7 v 1.4 l 1.3,3.7 2.2,4.3 .2,3.7 2.8,5 .4,6.1 1.3,.7 -.2,2.9 .8,3.3 -.7,2.2 1.8,4.4 1.3,1.3 -.3,1.4 2.1,3.7 3.9,6.3 h -32.4 l -43.7,-1.2 -36,-2 1.4,-22.1 -33.1,-2.4 3.7,-44.2 z"/><path d="m 167.6,296.8 -3.4,17.5 -2.4,2.9 h -2 l -1.2,-2.7 -3.7,-1.4 -3.5,.6 -1,13.6 .5,4.9 -.5,2.9 -1.4,3 -70.4,-105 -1.1,-3.5 16.4,-63.1 47,11.2 24.4,5.4 23.3,4.7 z"/><path d="m 862.6,93.6 -1.3,.1 -1,-1.1 -1.9,1.4 -.5,6.1 1.2,2.3 -1.1,3.5 2.1,2.8 -.4,1.7 .1,1.3 -1.1,2.1 -1.4,.4 -.6,1.3 -2.1,1 -.7,1.5 1.4,3.4 -.5,2.5 .5,1.5 -1,1.9 .4,1.9 -1.3,1.9 .2,2.2 -.7,1.1 .7,4.5 .7,1.5 -.5,2.6 .9,1.8 -.2,2.5 -.5,1.3 -.1,1.4 2.1,2.6 18.4,-3.8 1,-1.5 .3,-1.7 1.9,-.6 .5,-1.1 1.7,-1.1 1.3,.3 .8,-4.8 -2.3,-1.4 -.8,-2.2 -3.2,-2 -.6,-4 -11.9,-36.8 z"/><path d="m 842.5,195.4 -14.6,-4.9 -1.8,2.5 .1,2.2 -3,5.4 1.5,1.8 -.7,2 -1,1 .5,3.6 2.7,.9 1,2.8 2.1,1.1 4.2,3.2 -3.3,2.6 -1.6,2.3 -1.8,3 -1.6,.6 -1.4,1.7 -1,2.2 -.3,2.1 .8,.9 .4,2.3 1.2,.6 2.4,1.5 1.8,.8 1.6,.8 .1,1.1 .8,.1 1.1,-1.2 .8,.4 2.1,.2 -.2,2.9 .2,2.5 1.8,-.7 1.5,-3.9 1.6,-4.8 2.9,-2.8 .6,-3.5 -.6,-1.2 1.7,-2.9 v -1.2 l -.7,-1.1 1.2,-2.7 -.3,-3.6 -.6,-8.2 -1.2,-1.4 v 1.4 l .5,.6 h -1.1 l -.6,-.4 -1.3,-.2 -.9,.6 -1.2,-1.6 .7,-1.7 v -1 l 1.7,-.7 .8,-2.1 z"/><path d="m 357.5,332.9 h -.8 l -7.9,99.3 -31.8,-2.6 -34.4,-3.6 -.3,3 2,2.2 -30.8,-4.1 -1.4,10.2 -15.7,-2.2 17.4,-124.1 52.6,6.5 51.7,4.8 z"/><path d="m 872.9,181.6 -1.3,.1 -.5,1 z m -30.6,22.7 .7,.6 1.3,-.3 1.1,.3 .9,-1.3 h 1.9 l 2.4,-.9 5.1,-2.1 -.5,-.5 -1.9,.8 -2,.9 .2,-.8 2.6,-1.1 .8,-1 1.2,.1 4.1,-2.3 v .7 l -4.2,3 4.5,-2.8 1.7,-2.2 1.5,-.1 4.5,-3.1 3.2,-3.1 3,-2.3 1,-1.2 -1.7,-.1 -1,1.2 -.2,.7 -.9,.7 -.8,-1.1 -1.7,1 -.1,.9 -.9,-.2 .5,-.9 -1.2,-.7 -.6,.9 .9,.3 .2,.5 -.3,.5 -1.4,2.6 h -1.9 l .9,-1.8 .9,-.6 .3,-1.7 1.4,-1.6 .9,-.8 1.5,-.7 -1.2,-.2 -.7,.9 h -.7 l -1.1,.8 -.2,1 -2.2,2.1 -.4,.9 -1.4,.9 -7.7,1.9 .2,.9 -.9,.7 -2,.3 -1,-.6 -.2,1.1 -1.1,-.4 .1,1 -1.2,-.1 -1.2,.5 -.2,1.1 h -1 l .2,1 h -.7 l .2,1 -1.8,.4 -1.5,2.3 z m -.8,-.4 -1.6,.4 v 1 l -.7,1.6 .6,.7 2.4,-2.3 -.1,-.9 z m -10.1,-95.2 -.6,1.9 1.4,.9 -.4,1.5 .5,3.2 2.2,2.3 -.4,2.2 .6,2 -.4,1 -.3,3.8 3.1,6.7 -.8,1.8 .9,2.2 .9,-1.6 1.9,1.5 3,14.2 -.5,2 1.1,1 -.5,15 .7,1 2.8,16.3 1.8,1.5 -3.5,3.4 1.7,2.2 -1.3,3.3 -1.5,1.7 -1.5,2.3 -.2,-.7 .4,-5.9 -14.6,-4.9 -1.6,-1.1 -1.9,.3 -3,-2.2 -3,-5.8 h -2 l -.4,-1.5 -1.7,-1.1 -70.5,13.9 -.8,-6 4.3,-3.9 .6,-1.7 3.9,-2.5 .6,-2.4 2.3,-2 .8,-1.1 -1.7,-3.3 -1.7,-.5 -1.8,-3 -.2,-3.2 7.6,-3.9 8.2,-1.6 h 4.4 l 3.2,1.6 .9,-.1 1.8,-1.6 3.4,-.7 h 3 l 2.6,-1.3 2.5,-2.6 2.4,-3.1 1.9,-.4 1.1,-.5 .4,-3.2 -1.4,-2.7 -1.2,-.7 2,-1.3 -.1,-1.8 h -1.5 l -2.3,-1.4 -.1,-3.1 6.2,-6.1 .7,-2.4 3.7,-6.3 5.9,-6.4 2.1,-1.7 2.5,.1 20.6,-5.2 z"/><path d="m 829,300.1 -29.1,6.1 -39.4,7.3 -29.4,3.5 v 5.2 l -1.5,-.1 -1.4,1.2 -2.4,5.2 -2.6,-1.1 -3.5,2.5 -.7,2.1 -1.5,1.2 -.8,-.8 -.1,-1.5 -.8,-.2 -4,3.3 -.6,3.4 -4.7,2.4 -.5,1.2 -3.2,2.6 -3.6,.5 -4.6,3 -.8,4.1 -1.3,.9 -1.5,-.1 -1.4,1.3 -.1,4.9 21.4,-3 4.4,-1.9 1.3,-.1 7.3,-4.3 23.2,-2.2 .4,.5 -.2,1.4 .7,.3 1.2,-1.5 3.3,3 .1,2.6 19.7,-2.8 24.5,17.1 4,-2.2 3,-.7 h 1.7 l 1.1,1.1 .8,-2 .6,-5 1.7,-3.9 5.4,-6.1 4.1,-3.5 5.4,-2.3 2.5,-.4 1.3,.4 .7,1.1 3.3,-6.6 3.3,-5.3 -.7,-.3 -4.4,6.8 -.5,-.8 2,-2.2 -.4,-1.5 -2,-.5 1,1.3 -1.2,.1 -1.2,-1.8 -1.2,2 -1.6,.2 1,-2.7 .7,-1.7 -.2,-2.9 -2.2,-.1 .9,-.9 1.1,.3 2.7,.1 .8,-.5 h 2.3 l 2,-1.9 .2,-3.2 1.3,-1.4 1.2,-.2 1.3,-1 -.5,-3.7 -2.2,-3.8 -2.7,-.2 -.9,1.6 -.5,-1 -2.7,.2 -1.2,.4 -1.9,1.2 -.3,-.4 h -.9 l -1.8,1.2 -2.6,.5 v -1.3 l .8,-1 1,.7 h 1 l 1.7,-2.1 3.7,-1.7 2,-2.2 h 2.4 l .8,1.3 1.7,.8 -.5,-1.5 -.3,-1.6 -2.8,-3.1 -.3,-1.4 -.4,1 -.9,-1.3 z m 7,31 2.7,-2.5 4.6,-3.3 v -3.7 l -.4,-3.1 -1.7,-4.2 1.5,1.4 1,3.2 .4,7.6 -1.7,.4 -3.1,2.4 -3.2,3.2 z m 1.9,-19.3 -.9,-.2 v 1 l 2.5,2.2 -.2,-1.4 z m 2.9,2.1 -1.4,-2.8 -2.2,-3.4 -2.4,-3 -2.2,-4.3 -.8,-.7 2.2,4.3 .3,1.3 3.4,5.5 1.8,2.1 z"/><path d="m 464.7,68.6 -1.1,2.8 .8,1.4 -.3,5.1 -.5,1.1 2.7,9.1 1.3,2.5 .7,14 1,2.7 -.4,5.8 2.9,7.4 .3,5.8 -.1,2.1 -29.5,-.4 -46,-2.1 -39.2,-2.9 5.2,-66.7 44.5,3.4 55.3,1.6 z"/><path d="m 685.7,208.8 1.9,-.4 3,1.3 2.1,.6 .7,.9 h 1 l 1,-1.5 1.3,.8 h 1.5 l -.1,1 -3.1,.5 -2,1.1 1.9,.8 1.6,-1.5 2.4,-.4 2.2,1.5 1.5,-.1 2.5,-1.7 3.6,-2.1 5.2,-.3 4.9,-5.9 3.8,-3.1 9.3,-5.1 4.9,29.9 -2.2,1.2 1.4,2.1 -.1,2.2 .6,2 -1.1,3.4 -.1,5.4 -1,3.6 .5,1.1 -.4,2.2 -1.1,.5 -2,3.3 -1.8,2 h -.6 l -1.8,1.7 -1.3,-1.2 -1.5,1.8 -.3,1.2 h -1.3 l -1.3,2.2 .1,2.1 -1,.5 1.4,1.1 v 1.9 l -1,.2 -.7,.8 -1,.5 -.6,-2.1 -1.6,-.5 -1,2.3 -.3,2.2 -1.1,1.3 1.3,3.6 -1.5,.8 -.4,3.5 h -1.5 l -3.2,1.4 -1.2,-2.1 -3.5,-1.4 -.8,-2.9 -.5,-.8 -3.4,1.8 -.6,1.7 h -.9 l -1.3,.7 -1.2,-.8 -3,-.8 -1.9,.8 v 1 l -2.2,-.2 -1.9,-2.1 -2.3,.2 -4.1,-.7 v -1 l -2.2,-3.4 -2.9,-1.2 -1.9,.8 -2.2,-.1 -1.3,-.5 -6.6,-57.2 21.4,-3.5 z"/><path d="m 501.5,398.6 -4.6,-3.8 -2.2,-.9 -.5,1.6 -5.1,.3 -.6,-1.5 -5,2.5 -1.6,-.7 -3.7,.3 -.6,1.7 -3.6,.9 -1.3,-1.2 -1.2,.1 -2,-1.8 -2.1,.7 -2,-.5 -1.8,-2 -2.5,4.2 -1.2,.8 -1,-1.8 .3,-2 -1.2,-.7 -2.3,2.5 -1.7,-1.2 -.1,-1.5 -1.3,.5 -2.6,-1.7 -3,2.6 -2.3,-1.1 .7,-2.1 -2.3,.1 -1.9,-3 -3.5,-1.1 -2,2.3 -2.3,-2.2 -1.4,.4 -2,.1 -3.5,-1.9 -2.3,.1 -1.2,-.7 -.5,-2.9 -2.3,-1.7 -1.1,1.5 -1.4,-1 -1.2,-.4 -1.1,1 -1.5,-.3 -2.5,-3 -2.7,-1.3 1.4,-42.7 -52.6,-3.2 .6,-10.6 16.5,1 67.7,2.9 62,.1 .2,10.8 4.1,24.4 -.7,39 z"/><path d="m 93.9,166.5 47,11.2 8.5,-37.3 2.9,-5.8 .4,-2.1 .8,-.9 -.9,-2 -2.9,-1.2 .2,-4.2 4,-5.8 2.5,-.8 1.6,-2.3 -.1,-1.6 1.8,-1.6 3.2,-5.5 4.2,-4.8 -.5,-3.2 -3.5,-3.1 -1.6,-3.6 -30.3,-7.3 -2.8,1 -5.4,-.9 -1.8,-.9 -1.5,1.2 -3.3,-.4 -4.5,.5 -.9,.7 -4.2,-.4 -.8,-1.6 -1.2,-.2 -4.4,1.3 -1.6,-1.1 -2.2,.8 -.2,-1.8 -2.3,-1.2 -1.5,-.2 -1,-1.1 -3,.3 -1.2,-.8 h -1.2 l -1.2,.9 -5.5,.7 -6.6,-4.2 1.1,-5.6 -.4,-4.1 -3.2,-3.7 -3.7,.1 -.4,-1.1 .4,-1.2 -.7,-.8 -1,.1 -1.1,1.3 -1.5,-.2 -.5,-1.1 -1,-.1 -.7,.6 -2,-1.9 v 4.3 l -1.3,1.3 -1.1,3.5 -.1,2.3 -4.5,12.3 -13.2,31.3 -3.2,4.6 -1.6,-.1 .1,2.1 -5.2,7.1 -.3,3.3 1,1.3 .1,2.4 -1.2,1.1 -1.2,3 .1,5.7 1.2,2.9 z"/><path d="m 826.3,189.4 -1.9,.3 -3,-2.2 -3,-5.8 h -2 l -.4,-1.5 -1.7,-1.1 -70.5,13.9 -.8,-6 -4.2,3.4 -.9,.1 -2.7,3 -3.3,1.7 4.9,29.9 3.2,19.7 17.4,-2.9 60.5,-11.8 1.2,-2.1 1.5,-1.1 1.6,-.3 1.6,.6 1.4,-1.7 1.6,-.6 1.8,-3 1.6,-2.3 3.3,-2.6 -4.2,-3.2 -2.1,-1.1 -1,-2.8 -2.7,-.9 -.5,-3.6 1,-1 .7,-2 -1.5,-1.8 3,-5.4 -.1,-2.2 1.8,-2.5 z"/><path d="m 883.2,170.7 -1.3,-1.1 -2.6,-1.3 -.6,-2.2 h -.8 l -.7,-2.6 -6.5,2 3.2,12.3 -.4,1.1 .4,1.8 5.6,-3.6 .1,-3 -.8,-.8 .4,-.6 -.1,-1.3 -.9,-.7 1.2,-.4 -.9,-1.6 1.8,.7 .3,1.4 .7,1.2 -1.4,-.8 1.1,1.7 -.3,1.2 -.6,-1.1 v 2.5 l .6,-.9 .4,.9 1.3,-1.5 -.2,-2.5 1.4,3.1 1,-.9 z m -4.7,12.2 h .9 l .5,-.6 -.8,-1.3 -.7,.7 z"/><path d="m 772.3,350.2 -19.7,2.8 -.1,-2.6 -3.3,-3 -1.2,1.5 -.7,-.3 .2,-1.4 -.4,-.5 -23.2,2.2 -7.3,4.3 -1.3,.1 -4.4,1.9 -.1,1.9 -1.9,1 -1.4,3.2 .2,1.3 6.1,3.8 2.6,-.3 3.1,4 .4,1.7 4.2,5.1 2.6,1.7 1.4,.2 2.2,1.6 1.1,2.2 2,1.6 1.8,.5 2.7,2.7 .1,1.4 2.6,2.8 5,2.3 3.6,6.7 .3,2.7 3.9,2.1 2.5,4.8 .8,3.1 4.2,.4 .8,-1.5 h .6 l 1.8,-1.5 .5,-2 3.2,-2.1 .3,-2.4 -1.2,-.9 .8,-.7 .8,.4 1.3,-.4 1.8,-2.1 3.8,-1.8 1.6,-2.4 .1,-.7 4.8,-4.4 -.1,-.5 -.9,-.8 1.1,-1.5 h .8 l .4,.5 .7,-.8 h 1.3 l .6,-1.5 2.3,-2.1 -.3,-5.4 .8,-2.3 3.6,-6.2 2.4,-2.2 2.2,-1.1 z"/><path d="m 396.5,125.9 46,2.1 29.5,.4 -.1,2.2 -.9,2 -3.1,1.9 -.3,1.2 1.7,2.5 .4,1.8 2.6,.6 1.5,1.9 -.2,39.5 -2.2,-.1 -.1,1.6 1.3,1.5 -.1,1.1 -1,.5 .4,1.6 1.3,.4 .7,2 -1.7,5.1 -1,4.3 1.3,1.2 .3,1.3 .7,1.7 -1.5,.2 -1.8,-.7 -.9,-2.6 -1.2,-1.3 -6.1,-2.2 -.6,-1.1 -2,-.6 -1.4,.6 -1,-.5 -.9,.4 -.7,-.4 -.9,.4 -.7,-.5 -1,.7 -1.5,-.6 -1.8,2 -1.8,.1 -2.1,-2 -1.7,-.2 -3.4,-3.2 -38,-1.6 -51.1,-3.5 3.9,-43.9 2,-20.7 z"/><path d="m 620.9,365.1 45.7,-4 22.9,-2.9 .1,-4.9 1.4,-1.3 1.5,.1 1.3,-.9 .8,-4.1 4.6,-3 3.6,-.5 3.2,-2.6 .5,-1.2 4.7,-2.4 .6,-3.4 4,-3.3 .8,.2 .1,1.5 .8,.8 1.5,-1.2 .7,-2.1 3.5,-2.5 2.6,1.1 2.4,-5.2 1.4,-1.2 1.5,.1 0,-5.2 .3,-.7 -4.6,.5 -.2,1 -28.9,3.3 -5.6,1.4 -20.5,1.4 -5.2,.8 -17.4,1 -2.6,.8 -22.6,2 -.7,-.6 h -3.7 l 1.2,3.2 -.6,.9 -23.3,1.5 -.8,1 -.8,-.7 h -1 v 1.3 l .6,1 -.1,1 -1.4,.5 1.4,1.5 -.8,.7 -1.7,-.2 .6,1 1.2,1.1 v .7 l -1.2,.5 -1,2 .1,.6 1.4,1 -.4,.7 h -1.5 v .5 l .9,.9 .1,.8 -1.4,.2 -.5,.8 -1.6,.2 -.9,.9 .6,.9 1.1,-.1 .5,.9 -1.6,1.3 .4,1.5 -2,-.6 -.1,.7 .4,1.1 -.3,1.4 -1.3,-.8 -.8,.8 1.1,.1 .1,1.5 -.6,1 1.1,.9 -.3,1.5 .8,.7 -.7,1 -1.2,-.5 -.9,2.2 -1.6,.7 z"/><path d="m 282.3,429 .3,-3 34.4,3.6 31.8,2.6 7.9,-99.3 .8,0 52.6,3.2 -1.4,42.7 2.7,1.3 2.5,3 1.5,.3 1.1,-1 1.2,.4 1.4,1 1.1,-1.5 2.3,1.7 .5,2.9 1.2,.7 2.3,-.1 3.5,1.9 2,-.1 1.4,-.4 2.3,2.2 2,-2.3 3.5,1.1 1.9,3 2.3,-.1 -.7,2.1 2.3,1.1 3,-2.6 2.6,1.7 1.3,-.5 .1,1.5 1.7,1.2 2.3,-2.5 1.2,.7 -.3,2 1,1.8 1.2,-.8 2.5,-4.2 1.8,2 2,.5 2.1,-.7 2,1.8 1.2,-.1 1.3,1.2 3.6,-.9 .6,-1.7 3.7,-.3 1.6,.7 5,-2.5 .6,1.5 5.1,-.3 .5,-1.6 2.2,.9 4.6,3.8 6.4,1.9 2.6,2.3 2.8,-1.3 3.2,.8 .2,11.9 .5,19.9 .7,3.4 2.6,2.8 .7,5.4 3.8,4.6 .8,4.3 h 1 l -.1,7.3 -3.3,6.4 1.3,2.3 -1.3,1.5 .7,3 -.1,4.3 -2.2,3.5 -.1,.8 -1.7,1.2 1,1.8 1.2,1.1 -3.5,.3 -8.4,3.9 -3.5,1.4 -1.8,1.8 -.7,-.5 2.1,-2.3 1.8,-.7 .5,-.9 -2.9,-.1 -.7,-.8 .8,-2 -.9,-1.8 h -.6 l -2.4,1.3 -1.9,2.6 .3,1.7 3.3,3.4 1.3,.3 v .8 l -2.3,1.6 -4.9,4 -4,3.9 -3.2,1.4 -5,3 -3.7,2 -4.5,1.9 -4.1,2.5 3.2,-3 v -1.1 l .6,-.8 -.2,-1.8 -1.5,-.1 -1.1,1.5 -2.6,1.3 -1.8,-1.2 -.3,-1.7 h -1.5 l .8,2.2 1.4,.7 1.2,.9 1.8,1.6 -.7,.8 -3.9,1.7 -1.7,.1 -1.2,-1.2 -.5,2.1 .5,1.1 -2.7,2 -1.5,.2 -.8,.7 -.4,1.7 -1.8,3.3 -1.6,.7 -1.6,-.6 -1.8,1.1 .3,1.4 1.3,.8 1,.8 -1.8,3.5 -.3,2.8 -1,1.7 -1.4,1 -2.9,.4 1.8,.6 1.9,-.6 -.4,3.2 -1.1,-.1 .2,1.2 .3,1.4 -1.3,.9 v 3.1 l 1.6,1.4 .6,3.1 -.4,2.2 -1,.4 .4,1.5 1.1,.4 .8,1.7 v 2.6 l 1.1,2.1 2.2,2.6 -.1,.7 -2.2,-.2 -1.6,1.4 .2,1.4 -.9,-.3 -1.4,-.2 -3.4,-3.7 -2.3,-.6 h -7.1 l -2.8,-.8 -3.6,-3 -1.7,-1 -2.1,.1 -3.2,-2.6 -5.4,-1.6 v -1.3 l -1.4,-1.8 -.9,-4.7 -1.1,-1.7 -1.7,-1.4 v -1.6 l -1.4,-.6 .6,-2.6 -.3,-2.2 -1.3,-1.4 .7,-3 -.8,-3.2 -1.7,-1.4 h -1.1 l -4,-3.5 .1,-1.9 -.8,-1.7 -.8,-.2 -.9,-2.4 -2,-1.6 -2.9,-2.5 -.2,-2.1 -1,-.7 .2,-1.6 .5,-.7 -1.4,-1.5 .1,-.7 -2,-2.2 .1,-2.1 -2.7,-4.9 -.1,-1.7 -1.8,-3.1 -5.1,-4.8 v -1.1 l -3.3,-1.7 -.1,-1.8 -1.2,-.4 v -.7 l -.8,-.2 -2.1,-2.8 h -.8 l -.7,-.6 -1.3,1.1 h -2.2 l -2.6,-1.1 h -4.6 l -4.2,-2.1 -1.3,1.9 -2.2,-.6 -3.3,1.2 -1.7,2.8 -2,3.2 -1.1,4.4 -1.4,1.2 -1.1,.1 -.9,1.6 -1.3,.6 -.1,1.8 -2.9,.1 -1.8,-1.5 h -1 l -2,-2.9 -3.6,-.5 -1.7,-2.3 -1.3,-.2 -2.1,-.8 -3.4,-3.4 .2,-.8 -1.6,-1.2 -1,-.1 -3.4,-3.1 -.1,-2 -2.3,-4 .2,-1.6 -.7,-1.3 .8,-1.5 -.1,-2.4 -2.6,-4.1 -.6,-4.2 -1.6,-1.6 v -1 l -1.2,-.2 -.7,-1.1 -2.4,-1.7 -.9,-.1 -1.9,-1.6 v -1.1 l -2.9,-1.8 -.6,-2.1 -2.6,-2.3 -3.2,-4.4 -3,-1.3 -2.1,-1.8 .2,-1.2 -1.3,-1.4 -1.7,-3.7 -2.4,-1 z m 174.9,138.3 .8,.1 -.6,-4.8 -3.5,-12.3 -.2,-8.1 4.9,-10.5 6.1,-8.2 7.2,-5.1 v -.7 h -.8 l -2.6,1 -3.6,2.3 -.7,1.5 -8.2,11.6 -2.8,7.9 v 8.8 l 3.6,12 z"/><path d="m 233.2,217.9 3.3,-21.9 -47.9,-8.2 -21,109 46.2,8.2 40,6 11.5,-88.3 z"/><path d="m 859.1,102.4 -1.1,3.5 2.1,2.8 -.4,1.7 .1,1.3 -1.1,2.1 -1.4,.4 -.6,1.3 -2.1,1 -.7,1.5 1.4,3.4 -.5,2.5 .5,1.5 -1,1.9 .4,1.9 -1.3,1.9 .2,2.2 -.7,1.1 .7,4.5 .7,1.5 -.5,2.6 .9,1.8 -.2,2.5 -.5,1.3 -.1,1.4 2.1,2.6 -12.4,2.7 -1.1,-1 .5,-2 -3,-14.2 -1.9,-1.5 -.9,1.6 -.9,-2.2 .8,-1.8 -3.1,-6.7 .3,-3.8 .4,-1 -.6,-2 .4,-2.2 -2.2,-2.3 -.5,-3.2 .4,-1.5 -1.4,-.9 .6,-1.9 -.8,-1.7 27.3,-6.9 z"/><path d="m 723.4,297.5 -.8,1.2 1.5,.7 .1,1.5 4.4,2.3 2.3,-.1 1.9,-1.8 .8,-1.7 3,1.8 5.5,-2.4 .5,-.9 -.8,-.5 .6,-1.4 1.5,1 4.3,-3.1 .7,1.1 2.3,-2 -.1,-1.4 1.5,-1.9 -1.5,-1.2 1,-3.3 3.7,-6.3 -.4,-1.9 2.1,-2.2 -.4,-1.5 1.4,-1.7 .1,-4.7 2.3,.7 1.3,1.9 2.8,.5 1.3,-1.6 2.3,-8.5 2.4,1.1 1,-2.5 .9,-.8 1.4,-1.8 .9,-.8 .5,-2.1 1.2,-.8 -.1,-2.9 .8,-2.3 -.9,-1.6 .2,-.9 10,5.2 .5,-2.3 .4,-1.6 .4,-.7 -.9,-.4 .2,-1.6 -1,-.5 -.2,-.7 h -.7 l -.8,-1.2 .2,-1 -2.6,.4 -2.2,-1.6 -1.4,.3 -.9,1.4 h -1.3 l -1.7,2.9 -3.3,.4 -1.9,-1 -2.6,3.8 -2.2,-.3 -3.1,3.9 -.9,1.6 -1.8,1.6 -1.7,-11.4 -17.4,2.9 -3.2,-19.7 -2.2,1.2 1.4,2.1 -.1,2.2 .6,2 -1.1,3.4 -.1,5.4 -1,3.6 .5,1.1 -.4,2.2 -1.1,.5 -2,3.3 -1.8,2 h -.6 l -1.8,1.7 -1.3,-1.2 -1.5,1.8 -.3,1.2 h -1.3 l -1.3,2.2 .1,2.1 -1,.5 1.4,1.1 v 1.9 l -1,.2 -.7,.8 -1,.5 -.6,-2.1 -1.6,-.5 -1,2.3 -.3,2.2 -1.1,1.3 1.3,3.6 -1.5,.8 -.4,3.5 h -1.5 l -3.2,1.4 -.1,1.1 .6,1 -.6,3.6 1.9,1.6 .8,1.1 1,.6 -.1,.9 4.4,5.6 h 1.4 l 1.5,1.8 1.2,.3 1.4,-.1 z"/><path d="m 611,144 -2.9,.8 .2,2.3 -2.4,3.4 -.2,3.1 .6,.7 .8,-.7 .5,-1.6 2,-1.1 1.6,-4.2 3.5,-1.1 .8,-3.3 .7,-.9 .4,-2.1 1.8,-1.1 v -1.5 l 1,-.9 1.4,.1 v 2 l -1,.1 .5,1.2 -.7,2.2 -.6,.1 -1.2,4.5 -.7,.5 -2.8,7.2 -.3,4.2 .6,2 .1,1.3 -2.4,1.9 .3,1.9 -.9,3.1 .3,1.6 .4,3.7 -1.1,4.1 -1.5,5 1,1.5 -.3,.3 .8,1.7 -.5,1.1 1.1,.9 v 2.7 l 1.3,1.5 -.4,3 .3,4 -45.9,2.8 -1.3,-2.8 -3.3,-.7 -2.7,-1.5 -2,-5.5 .1,-2.5 1.6,-3.3 -.6,-1.1 -2.1,-1.6 -.2,-2.6 -1.1,-4.5 -.2,-3 -2.2,-3 -2.8,-.7 -5.2,-3.6 -.6,-3.3 -6.3,-3.1 -.2,-1.3 h -3.3 l -2.2,-2.6 -2,-1.3 .7,-5.1 -.9,-1.6 .5,-5.4 1,-1.8 -.3,-2.7 -1.2,-1.3 -1.8,-.3 v -1.7 l 2.8,-5.8 5.9,-3.9 -.4,-13 .9,.4 .6,-.5 .1,-1.1 .9,-.6 1.4,1.2 .7,-.1 h 2.6 l 6.8,-2.6 .3,-1 h 1.2 l .7,-1.2 .4,.8 1.8,-.9 1.8,-1.7 .3,.5 1,-1 2.2,1.6 -.8,1.6 -1.2,1.4 .5,1.5 -1.4,1.6 .4,.9 2.3,-1.1 v -1.4 l 3.3,1.9 1.9,.7 1.9,.7 3,3.8 17,3.8 1.4,1 4,.8 .7,.5 2.8,-.2 4.9,.8 1.4,1.5 -1,1 .8,.8 3.8,.7 1.2,1.2 .1,4.4 -1.3,2.8 2,.1 1,-.8 .9,.8 -1.1,3.1 1,1.6 1.2,.3 z m -49.5,-37.3 -.5,.1 -1.5,1.6 .2,.5 1.5,-.6 v -.6 l .9,-.3 z m 1.6,-1.1 -1,.3 -.2,.7 .9,-.1 z m -1.3,-1.6 -.2,.9 h 1.7 l .6,-.4 .1,-1 z m 2.8,-3 -.3,1.9 1.2,-.5 .1,-1.4 z m 58.3,31.9 -2,.3 -.4,1.3 1.3,1.7 z"/><path d="m 355.3,143.7 -51,-5.3 -57.3,-7.9 -2,10.7 -8.5,54.8 -3.3,21.9 32.1,4.8 44.9,5.7 37.5,3.4 3.7,-44.2 z"/><path d="m 803.5,252 -2.6,-1.8 -1,1.7 .5,.4 .4,.1 .6,.5 .3,.7 -.1,.5 .2,.5 z"/></g>
+                            <g class="hot"><a class="st st-wa" href="#c-wa" style="--c:#3b82f6" aria-label="Washington: 13 coffees"><path d="m 161.9,83.6 .7,4 -1.1,4.3 -30.3,-7.3 -2.8,1 -5.4,-.9 -1.8,-.9 -1.5,1.2 -3.3,-.4 -4.5,.5 -.9,.7 -4.2,-.4 -.8,-1.6 -1.2,-.2 -4.4,1.3 -1.6,-1.1 -2.2,.8 -.2,-1.8 -2.3,-1.2 -1.5,-.2 -1,-1.1 -3,.3 -1.2,-.8 h -1.2 l -1.2,.9 -5.5,.7 -6.6,-4.2 1.1,-5.6 -.4,-4.1 -3.2,-3.7 -3.7,.1 -.4,-1.1 .4,-1.2 -.7,-.8 -1,.1 -2.1,-1.5 -1.2,.4 -2,-.1 -.7,-1.5 -1.6,-.3 2.5,-7.5 -.7,6 .5,.5 v -2 l .8,-.2 1.1,2.3 -.5,-2.2 1.2,-4.2 1.8,.4 -1.1,-2 -1,.3 -1.5,-.4 .2,-4.2 .2,1.5 .9,.5 .6,-1.6 h 3.2 l -2.2,-1.2 -1.7,-1.9 -1.4,1.6 1.2,-3.1 -.3,-4.6 -.2,-3.6 .9,-6.1 -.5,-2 -1.4,-2.1 .1,-4 .4,-2.7 2,-2.3 -.7,-1.4 .2,-.6 .9,.1 7.8,7.6 4.7,1.9 5.1,2.5 3.2,-.1 .2,3 1,-1.6 h .7 l .6,2.7 .5,-2.6 1.4,-.2 .5,.7 -1.1,.6 .1,1.6 .7,-1.5 h 1.1 l -.4,2.6 -1.1,-.8 .4,1.4 -.1,1.5 -.8,.7 -2.5,2.9 1.2,-3.4 -1.6,.4 -.4,2.1 -3.8,2.8 -.4,1 -2.1,2.2 -.1,1 h 2.2 l 2.4,-.2 .5,-.9 -3.9,.5 v -.6 l 2.6,-2.8 1.8,-.8 1.9,-.2 1,-1.6 3,-2.3 v -1.4 h 1.1 l .1,4 h -1.5 l -.6,.8 -1.1,-.9 .3,1.1 v 1.7 l -.7,.7 -.3,-1.6 -.8,.8 .7,.6 -.9,1.1 h 1.3 l .7,-.5 .1,2 -1,1.9 -.9,1 -.1,1.8 -1,-.2 -.2,-1.4 .9,-1.1 -.8,-.5 -.8,.7 -.7,2.2 -.8,.9 -.1,-2 .8,-1.1 -.2,-1.1 -1.2,1.2 .1,2.2 -.6,.4 -2.1,-.4 -1.3,1.2 2.2,-.6 -.2,2.2 1,-1.8 .4,1.4 .5,-1 .7,1.8 h .7 l .7,-.8 .6,-.1 2,-1.9 .2,-1.2 .8,.6 .3,.9 .7,-.3 .1,-1.2 h 1.3 l .2,-2.9 -.1,-2.7 .9,.3 -.7,-2.1 1.4,-.8 .2,-2.4 2.3,-2.2 1,.1 .3,-1.4 -1.2,-1.4 -.1,-3.5 -.8,.9 .7,2.9 -.6,.1 -.6,-1.9 -.6,-.5 .3,-2.3 1.8,-.1 .3,.7 .3,-1.6 -1.6,-1.7 -.6,-1.6 -.2,2 .9,1.1 -.7,.4 -1,-.8 -1.8,1.3 1.5,.5 .2,2.4 -.3,1.8 .9,-1.3 1.4,2.3 -.4,1.9 h -1.5 v -1.2 l -1.5,-1.2 .5,-3 -1.9,-2.6 2.7,-3 .6,-4.1 h .9 l 1.4,3.2 v -2.6 l 1.2,.3 v -3.3 l -.9,-.8 -1.2,2.5 -1,-3 1.3,-.1 -1.5,-4.9 1.9,-.6 25.4,7.5 31.7,8 23.6,5.5 z m -78.7,-39.4 h .5 l .1,.8 -.5,.3 .1,.6 -.7,.4 -.2,-.9 .5,-.4 z m 5,-4.3 -1.2,1.9 -.1,.8 .4,.2 .5,-.6 1.1,.1 z m -.4,-21.6 .5,.6 1.3,-.3 .2,-1 1.2,-1.8 -1,-.4 -.7,1.6 -.1,-1.6 -1.1,.2 -.7,1.4 z m 3.2,-5.5 .7,1.5 -.9,.2 -.8,.4 -.2,-2.4 z m -2.7,-1.6 -1.1,-.2 .5,1.4 z m -1,2.5 .8,.4 -.4,1.1 1.7,-.5 -.2,-2.2 -.9,-.2 z m -2.7,-.4 .3,2.7 1.6,1.3 .6,-1.9 -1.1,-2.2 z m 1.9,-1.1 -1.1,-1 -.9,.1 1.8,1.5 z m 3.2,-7 h -1.2 v .8 l 1.2,.6 z m -.9,32.5 .4,-2.7 h -1.1 l -.2,1.9 z"/></a><a class="st st-ca" href="#c-ca" style="--c:#f97316" aria-label="California: 6 coffees"><path d="m 69.4,365.6 3.4,5.2 -1.4,.1 -1.8,-1.9 z m 1.9,-9.8 1.8,4.1 2.6,1 .7,-.6 -1.3,-2.5 -2.6,-2.4 z m -19.9,-19 v 2.4 l 2,1.2 4.4,-.2 1,-1 -3.1,-.2 z m -5.9,.1 3.3,.5 1.4,2.2 h -3.8 z m 47.9,45.5 -1,-3 .2,-3 -.4,-7.9 -1.8,-4.8 -1.2,-1.4 -.6,-1.5 -7,-8.6 -3.6,.1 -2,-1.9 1.1,-1.8 -.7,-3.7 -2.2,-1.2 -3.9,-.6 -2.8,-1.3 -1.5,-1.9 -4.5,-6.6 -2.7,-2.2 -3.7,-.5 -3.1,-2.3 -4.7,-1.5 -2.8,-.3 -2.5,-2.5 .2,-2.8 .8,-4.8 1.8,-5.1 -1.4,-1.6 -4,-9.4 -2.7,-3.7 -.4,-3 -1.6,-2.3 .2,-2.5 -2,-5 -2.9,-2.7 .6,-7.1 2.4,-.8 1.8,-3.1 -.4,-3.2 -1,-.9 h -2.5 l -2.5,-3.3 -1.5,-3.5 v -7.5 l 1.2,-4.2 .2,-2.1 2.5,.2 -.1,1.6 -.8,.7 v 2.5 l 3.7,3.2 v -4.7 l -1.4,-3.4 .5,-1.1 -1,-1.7 2.8,-1.5 -1.9,-3 -1.4,.5 -1.5,3.8 .5,1.3 -.8,1 -.9,-.1 -5.4,-6.1 .7,-5.6 -1.1,-3.9 -6.5,-12.8 .8,-10.7 2.3,-3.6 .2,-6.4 -5.5,-11.1 .3,-5.2 6.9,-7.5 1.7,-2.4 -.1,-1.4 4,-9.2 .1,-8.4 .9,-2.5 66.1,18.6 -16.4,63.1 1.1,3.5 70.4,105 -.9,2.1 1.3,3.4 1.4,1.8 1.2,5.8 2.3,2.5 .4,1.9 -1.3,1.3 -4.8,1.7 -2.4,3.6 -1.6,7 -2.4,3.2 -1.6,.3 -1.1,6.9 1.1,1.6 1.8,.2 1,1.6 -.8,2.4 -3,2.2 -2.2,-.1 z"/></a><a class="st st-ga" href="#c-ga" style="--c:#ec4899" aria-label="Georgia: 6 coffees"><path d="m 761.8,414.1 v 1.4 l -4.2,6.2 -1.2,.2 1.5,.5 v 2 l -.9,1.1 -.6,6 -2.3,6.2 .5,2 .7,5.1 -3.6,.3 -4,-.7 -1.7,-.9 -2.2,1.4 v 2.5 l 1.4,2.1 -.5,4.3 -2.1,.6 -1,-1.1 -.6,-3.2 -50.1,3.3 -3.3,-6 -.7,-2.2 -1.5,-1.5 -.5,-1.4 .6,-6.3 -2.4,-5.7 .5,-2.6 .3,-3.7 2.2,-3.8 -.2,-1.1 -1.7,-1 v -3.2 l -1.8,-1.9 -2.9,-6.1 -12.9,-45.8 22.9,-2.9 21.4,-3 -.1,1.9 -1.9,1 -1.4,3.2 .2,1.3 6.1,3.8 2.6,-.3 3.1,4 .4,1.7 4.2,5.1 2.6,1.7 1.4,.2 2.2,1.6 1.1,2.2 2,1.6 1.8,.5 2.7,2.7 .1,1.4 2.6,2.8 5,2.3 3.6,6.7 .3,2.7 3.9,2.1 2.5,4.8 .8,3.1 4.2,.4 z"/></a><a class="st st-va" href="#c-va" style="--c:#10b981" aria-label="Virginia: 4 coffees"><path d="m 834.7,265.4 -1.1,2.8 .5,1.1 .4,-1.1 .8,-3.1 z m -34.6,-7 -.7,-1 1,-.1 1,-.9 .4,-1.8 -.2,-.5 .1,-.5 -.3,-.7 -.6,-.5 -.4,-.1 -.5,-.4 -.6,-.6 h -1 l -.6,-.1 -.4,-.4 .1,-.5 -1.7,-.6 -.8,.3 -1.2,-.1 -.7,-.7 -.5,-.2 -.2,-.7 .6,-.8 v -.9 l -1.2,-.2 -1,-.9 -.9,.1 -1.6,-.3 -.4,.7 -.4,1.6 -.5,2.3 -10,-5.2 -.2,.9 .9,1.6 -.8,2.3 .1,2.9 -1.2,.8 -.5,2.1 -.9,.8 -1.4,1.8 -.9,.8 -1,2.5 -2.4,-1.1 -2.3,8.5 -1.3,1.6 -2.8,-.5 -1.3,-1.9 -2.3,-.7 -.1,4.7 -1.4,1.7 .4,1.5 -2.1,2.2 .4,1.9 -3.7,6.3 -1,3.3 1.5,1.2 -1.5,1.9 .1,1.4 -2.3,2 -.7,-1.1 -4.3,3.1 -1.5,-1 -.6,1.4 .8,.5 -.5,.9 -5.5,2.4 -3,-1.8 -.8,1.7 -1.9,1.8 -2.3,.1 -4.4,-2.3 -.1,-1.5 -1.5,-.7 .8,-1.2 -.7,-.6 -4.9,6.6 -2.9,1 -3,3 -.4,2.2 -2.1,1.3 -.1,1.7 -1.4,1.4 -1.8,.5 -.5,1.9 -1,.4 -6.9,4.2 28.9,-3.3 .2,-1 4.6,-.5 -.3,.7 29.4,-3.5 39.4,-7.3 29.1,-6.1 -.6,-1.2 .4,-.1 .9,.9 -.1,-1.4 -.3,-1.9 1.6,1.2 .9,2.1 v -1.3 l -3.4,-5.5 v -1.2 l -.7,-.8 -1.3,.7 .5,1.4 h -.8 l -.4,-1 -.6,.9 -.9,-1.1 -2.1,-.1 -.2,.7 1.5,2.1 -1.4,-.7 -.5,-1 -.4,.8 -.8,.1 -1.5,1.7 .3,-1.6 v -1.4 l -1.5,-.7 -1.8,-.5 -.2,-1.7 -.6,-1.3 -.6,1.1 -1.7,-1 -2,.3 .2,-.9 1.5,-.2 .9,.5 1.7,-.8 .9,.4 .5,1 v .7 l 1.9,.4 .3,.9 .9,.4 .9,1.2 1.4,-1.6 h .6 l -.1,-2.1 -1.3,1 -.6,-.9 1.5,-.2 -1.2,-.9 -1.2,.6 -.1,-1.7 -1.7,.2 -2.2,-1.1 -1.8,-2.2 3.6,2.2 .9,.3 1.7,-.8 -1.7,-.9 .6,-.6 -1,-.5 .8,-.2 -.3,-.9 1.1,.9 .4,-.8 .4,1.3 1.2,.8 .6,-.5 -.5,-.6 -.1,-2.5 -1.1,-.1 -1.6,-.8 .9,-1.1 -2,-.1 -.4,-.5 -1.4,.6 -1.4,-.8 -.5,-1.2 -2.1,-1.2 -2.1,-1.8 -2.2,-1.9 3,1.3 .9,1.2 2.1,.7 2.3,2.5 .2,-1.7 .6,1.3 2.3,.5 v -4 l -.8,-1.1 1.1,.4 .1,-1.6 -3.1,-1.4 -1.6,-.2 -1.3,-.2 .3,-1.2 -1.5,-.3 -.1,-.6 h -1.8 l -.2,.8 -.7,-1 h -2.7 l -1,-.4 -.2,-1 -1.2,-.6 -.4,-1.5 -.6,-.4 -.7,1.1 -.9,.2 -.9,.7 h -1.5 l -.9,-1.3 .4,-3.1 .5,-2.4 .6,.5 z m 21.9,11.6 .9,-.1 0,-.6 -.8,.1 z m 7.5,14.2 -1,2.7 1.2,-1.3 z m -1.8,-15.3 .7,.3 -.2,1.9 -.5,-.5 -1.3,1 1,.4 -1.8,4.4 .1,8.1 1.9,3.1 .5,-1.5 .4,-2.7 -.3,-2.3 .7,-.9 -.2,-1.4 1.2,-.6 -.6,-.5 .5,-.7 .8,1.1 -.2,1.1 -.4,3.9 1.1,-2.2 .4,-3.1 .1,-3 -.3,-2 .6,-2.3 1.1,-1.8 .1,-2.2 .3,-.9 -4.6,1.6 -.7,.8 z"/></a><a class="st st-me" href="#c-me" style="--c:#8b5cf6" aria-label="Maine: 2 coffees"><path d="m 875,128.7 .6,4 3.2,2 .8,2.2 2.3,1.4 1.4,-.3 1,-3 -.8,-2.9 1.6,-.9 .5,-2.8 -.6,-1.3 3.3,-1.9 -2.2,-2.3 .9,-2.4 1.4,-2.2 .5,3.2 1.6,-2 1.3,.9 1.2,-.8 v -1.7 l 3.2,-1.3 .3,-2.9 2.5,-.2 2.7,-3.7 v -.7 l -.9,-.5 -.1,-3.3 .6,-1.1 .2,1.6 1,-.5 -.2,-3.2 -.9,.3 -.1,1.2 -1.2,-1.4 .9,-1.4 .6,.1 1.1,-.4 .5,2.8 2,-.3 2.9,.7 v -1 l -1.1,-1.2 1.3,.1 .1,-2.3 .6,.8 .3,1.9 2.1,1.5 .2,-1 .9,-.2 -.3,-.8 .8,-.6 -.1,-1.6 -1.6,-.2 -2,.7 1.4,-1.6 .7,-.8 1.3,-.2 .4,1.3 1.7,1.6 .4,-2.1 2.3,-1.2 -.9,-1.3 .1,-1.7 1.1,.5 h .7 l 1.7,-1.4 .4,-2.3 2.2,.3 .1,-.7 .2,-1.6 .5,1.4 1.5,-1 2.3,-4.1 -.1,-2.2 -1.4,-2 -3,-3.2 h -1.9 l -.8,2.2 -2.9,-3 .3,-.8 v -1.5 l -1.6,-4.5 -.8,-.2 -.7,.4 h -4.8 l -.3,-3.6 -8.1,-26 -7.3,-3.7 -2.9,-.1 -6.7,6.6 -2.7,-1 -1,-3.9 h -2.7 l -6.9,19.5 .7,6.2 -1.7,2.4 -.4,4.6 1.3,3.7 .8,.2 v 1.6 l -1.6,4.5 -1.5,1.4 -1.3,2.2 -.4,7.8 -2.4,-1 -1.5,.4 z m 34.6,-24.7 -1,.8 v 1.3 l .7,-.8 .9,.8 .4,-.5 1.1,.2 -1,-.8 .4,-.8 z m -1.7,2.6 -1,1.1 .5,.4 -.1,1 h 1.1 v -1.8 z m -3,-1.6 .9,1.3 1,.5 .3,-1 v -1.8 l -1.3,-.7 -.4,1.2 z m -1,5 -1.7,-1.7 1.6,-2.4 .8,.3 .2,1.1 1,.8 v 1.1 l -1,1 z"/></a></g>
+                            <g class="pins"><g class="pin pin-wa" style="--c:#3b82f6"><circle class="ring" cx="98" cy="38" r="9"/><circle class="dot" cx="98" cy="38" r="5"/></g><g class="pin pin-ca" style="--c:#f97316"><circle class="ring" cx="42" cy="232" r="9"/><circle class="dot" cx="42" cy="232" r="5"/></g><g class="pin pin-ca" style="--c:#f97316"><circle class="ring" cx="52" cy="258" r="9"/><circle class="dot" cx="52" cy="258" r="5"/></g><g class="pin pin-ga" style="--c:#ec4899"><circle class="ring" cx="690" cy="384" r="9"/><circle class="dot" cx="690" cy="384" r="5"/></g><g class="pin pin-va" style="--c:#10b981"><circle class="ring" cx="780" cy="284" r="9"/><circle class="dot" cx="780" cy="284" r="5"/></g><g class="pin pin-me" style="--c:#8b5cf6"><circle class="ring" cx="880" cy="118" r="9"/><circle class="dot" cx="880" cy="118" r="5"/></g></g>
+                        </svg>
+                        <div class="cards">
+                        <div class="hint">check out coffee my husband makes me in the morning</div>
+                        <div class="card c-wa" id="c-wa" style="--c:#3b82f6">
+                            <div class="cardhead"><span class="sname display">Washington</span><span class="count">13</span></div>
+                            <p class="lived">Moved here in 2024 for grad school at UW! Got married in WA in 2025 and flew from here to Europe for my first time.</p>
+                            <div class="roaster"><span class="rname">Kuma Coffee</span><span class="city">Seattle</span></div>
+                            <div class="chips"><a class="chip" href="https://www.kumacoffee.com/products/coffee-fresh-crop-blend-balanced" target="_blank" rel="noopener">Classic</a><a class="chip" href="https://www.kumacoffee.com/products/guatemala-hunapu-duenas-new" target="_blank" rel="noopener">Guatemala Hunapu</a></div>
+                            <div class="roaster"><span class="rname">Caffe Vita</span><span class="city">Seattle</span></div>
+                            <div class="chips"><a class="chip" href="https://www.caffevita.com/products/caffe-del-sol" target="_blank" rel="noopener">Caffe Del Sol</a><a class="chip" href="https://www.caffevita.com/products/organic-espresso" target="_blank" rel="noopener">Organic Fiore Espresso</a><a class="chip" href="https://www.caffevita.com/products/holiday-blend" target="_blank" rel="noopener">Holiday Blend</a><a class="chip" href="https://www.caffevita.com/products/caffe-luna" target="_blank" rel="noopener">Caffe Luna</a><a class="chip" href="https://www.caffevita.com/products/norwester-blend" target="_blank" rel="noopener">Nor'Wester</a><a class="chip" href="https://www.caffevita.com/products/theo-blend" target="_blank" rel="noopener">Theo Blend</a></div>
+                            <div class="roaster"><span class="rname">Herkimer Coffee</span><span class="city">Seattle</span></div>
+                            <div class="chips"><a class="chip" href="https://herkimercoffee.com/products/espresso-blend" target="_blank" rel="noopener">Espresso Blend</a><a class="chip" href="https://herkimercoffee.com/products/ethiopia" target="_blank" rel="noopener">Ethiopia, Yirgacheffe</a></div>
+                            <div class="roaster"><span class="rname">Victrola Coffee</span><span class="city">Seattle</span></div>
+                            <div class="chips"><a class="chip" href="https://www.victrolacoffee.com/products/empire-blend" target="_blank" rel="noopener">Empire Blend</a><a class="chip" href="https://www.victrolacoffee.com/products/holiday-blend-2022" target="_blank" rel="noopener">Holiday Blend</a><a class="chip" href="https://www.victrolacoffee.com/products/streamline-espresso-blend" target="_blank" rel="noopener">Streamline Espresso Blend</a></div>
+                        </div>
+                        <div class="card c-ca" id="c-ca" style="--c:#f97316">
+                            <div class="cardhead"><span class="sname display">California</span><span class="count">6</span></div>
+                            <p class="lived">Josiah grew up in California and we have a lot of family and friends here. Near and dear to our hearts!</p>
+                            <div class="roaster"><span class="rname">Equator Coffees</span><span class="city">San Rafael</span></div>
+                            <div class="chips"><a class="chip" href="https://www.equatorcoffees.com/products/jaguar-espresso" target="_blank" rel="noopener">Jaguar Espresso</a><a class="chip" href="https://www.equatorcoffees.com/products/tigerwalk-espresso" target="_blank" rel="noopener">Tigerwalk Espresso</a><a class="chip" href="https://www.equatorcoffees.com/products/dipsea-espresso" target="_blank" rel="noopener">Dipsea Espresso</a><a class="chip" href="https://www.equatorcoffees.com/products/equator-blend" target="_blank" rel="noopener">Equator Blend</a></div>
+                            <div class="roaster"><span class="rname">Verve Coffee Roasters</span><span class="city">Santa Cruz</span></div>
+                            <div class="chips"><a class="chip" href="https://www.vervecoffee.com/products/sermon" target="_blank" rel="noopener">Sermon</a><a class="chip" href="https://www.vervecoffee.com/products/aster" target="_blank" rel="noopener">Aster</a></div>
+                        </div>
+                        <div class="card c-ga" id="c-ga" style="--c:#ec4899">
+                            <div class="cardhead"><span class="sname display">Georgia</span><span class="count">6</span></div>
+                            <p class="lived">I was raised in Georgia and moved back after living in Maine during the pandemic to finish my degree at Georgia State University. Closed out working in restaurants at Michelin Star joints here, oh la la.</p>
+                            <div class="roaster"><span class="rname">Chrome Yellow</span><span class="city">Atlanta</span></div>
+                            <div class="chips"><a class="chip" href="https://chrome-yellow.com/products/huxley" target="_blank" rel="noopener">Huxley</a><a class="chip" href="https://chrome-yellow.com/products/counter-point-blend" target="_blank" rel="noopener">Counter Point</a></div>
+                            <div class="roaster"><span class="rname">Bellwood Coffee</span><span class="city">Atlanta</span></div>
+                            <div class="chips"><a class="chip" href="https://bellwoodcoffee.com/products/kick-the-can" target="_blank" rel="noopener">Kick the Can</a><a class="chip" href="https://bellwoodcoffee.com/products/reservoir" target="_blank" rel="noopener">Reservoir</a></div>
+                            <div class="roaster"><span class="rname">Perc Coffee</span><span class="city">Atlanta</span></div>
+                            <div class="chips"><a class="chip" href="https://perccoffee.com/products/perc-up" target="_blank" rel="noopener">Perc Up</a><a class="chip" href="https://perccoffee.com/products/old-skool" target="_blank" rel="noopener">Old Skool</a></div>
+                        </div>
+                        <div class="card c-va" id="c-va" style="--c:#10b981">
+                            <div class="cardhead"><span class="sname display">Virginia</span><span class="count">4</span></div>
+                            <p class="lived">Lived in VA briefly on my way back to GA during the pandemic. Richmond was an 8-month pit stop on my way back closer to the Peach State.</p>
+                            <div class="roaster"><span class="rname">Blanchard's Coffee</span><span class="city">Richmond</span></div>
+                            <div class="chips"><a class="chip" href="https://blanchardscoffee.com/products/blackdog" target="_blank" rel="noopener">Black Dog</a><a class="chip" href="https://blanchardscoffee.com/products/rosedale" target="_blank" rel="noopener">Rosedale Espresso</a><a class="chip" href="https://blanchardscoffee.com/products/handshake" target="_blank" rel="noopener">Handshake</a><a class="chip" href="https://blanchardscoffee.com/products/beartrapespresso" target="_blank" rel="noopener">Beartrap Espresso</a></div>
+                        </div>
+                        <div class="card c-me" id="c-me" style="--c:#8b5cf6">
+                            <div class="cardhead"><span class="sname display">Maine</span><span class="count">2</span></div>
+                            <p class="lived">Moved here on a whim with my best friend in 2020. Met my now-husband on Tinder and fell in love with New England in the short time I lived there.</p>
+                            <div class="roaster"><span class="rname">Tandem Coffee</span><span class="city">Portland</span></div>
+                            <div class="chips"><a class="chip" href="https://www.tandemcoffee.com/products/time-temp-espresso" target="_blank" rel="noopener">Time &amp; Temperature</a></div>
+                            <div class="roaster"><span class="rname">Bard Coffee</span><span class="city">Portland</span></div>
+                            <div class="chips"><a class="chip" href="https://www.bardcoffee.com/products/high-tide" target="_blank" rel="noopener">High Tide</a></div>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel p-tv">
+                    <!-- TV: one .year block per year. Add a show by adding an <li>. -->
+                    <div class="year">
+                        <div class="yearhead"><span class="display yr">2026</span><span class="yrnote">54 shows</span></div>
+                        <div class="chans">
+                            <div class="chan ch-apple" style="--c:#111111;--f:#fff">
+                                <div class="chanhead"><svg class="logo" aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.57 17.735h-1.815l-3.34-9.203h1.633l2.02 5.987c.075.231.273.9.586 2.012l.297-.997.33-1.006 2.094-6.004H24zm-5.344-.066a5.76 5.76 0 0 1-1.55.207c-1.23 0-1.84-.693-1.84-2.087V9.646h-1.063V8.532h1.121V7.081l1.476-.602v2.062h1.707v1.113H13.38v5.805c0 .446.074.75.214.932.14.182.396.264.75.264.207 0 .495-.041.883-.115zm-7.29-5.343c.017 1.764 1.55 2.358 1.567 2.366-.017.042-.248.842-.808 1.658-.487.71-.99 1.418-1.79 1.435-.783.016-1.03-.462-1.93-.462-.89 0-1.17.445-1.913.478-.758.025-1.344-.775-1.838-1.484-.998-1.451-1.765-4.098-.734-5.88.51-.89 1.426-1.451 2.416-1.46.75-.016 1.468.512 1.93.512.461 0 1.327-.627 2.234-.536.38.016 1.452.157 2.136 1.154-.058.033-1.278.743-1.27 2.219M6.468 7.988c.404-.495.685-1.18.61-1.864-.585.025-1.294.388-1.723.883-.38.437-.71 1.138-.619 1.806.652.05 1.328-.338 1.732-.825Z"/></svg><span class="chname">Apple TV</span><span class="chcount">10</span></div>
+                                <ul class="shows"><li>Widow's Bay</li><li>Slow Horses</li><li>Margo's Got Money Problems</li><li>Sugar</li><li>Mayday</li><li>Ted Lasso</li><li>Silo</li><li>Bad Monkey</li><li>Stick</li><li>For All Mankind</li></ul>
+                            </div>
+                            <div class="chan ch-hbo" style="--c:#6d28d9;--f:#fff">
+                                <div class="chanhead"><svg class="logo" aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.042 16.896H4.414v-3.754H2.708v3.754H.01L0 7.22h2.708v3.6h1.706v-3.6h2.628zm12.043.046C21.795 16.94 24 14.689 24 11.978a4.89 4.89 0 0 0-4.915-4.92c-2.707-.002-4.09 1.991-4.432 2.795.003-1.207-1.187-2.632-2.58-2.634H7.59v9.674l4.181.001c1.686 0 2.886-1.46 2.888-2.713.385.788 1.72 2.762 4.427 2.76zm-7.665-3.936c.387 0 .692.382.692.817 0 .435-.305.817-.692.817h-1.33v-1.634zm.005-3.633c.387 0 .692.382.692.817 0 .436-.305.818-.692.818h-1.33V9.373zm1.77 2.607c.305-.039.813-.387.992-.61-.063.276-.068 1.074.006 1.35-.204-.314-.688-.701-.998-.74zm3.43 0a2.462 2.462 0 1 1 4.924 0 2.462 2.462 0 0 1-4.925 0zm2.462 1.936a1.936 1.936 0 1 0 0-3.872 1.936 1.936 0 0 0 0 3.872Z"/></svg><span class="chname">HBO</span><span class="chcount">2</span></div>
+                                <ul class="shows"><li>A Knight of the Seven Kingdoms</li><li>Hacks</li></ul>
+                            </div>
+                            <div class="chan ch-netflix" style="--c:#e50914;--f:#fff">
+                                <div class="chanhead"><svg class="logo" aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m5.398 0 8.348 23.602c2.346.059 4.856.398 4.856.398L10.113 0H5.398zm8.489 0v9.172l4.715 13.33V0h-4.715zM5.398 1.5V24c1.873-.225 2.81-.312 4.715-.398V14.83L5.398 1.5z"/></svg><span class="chname">Netflix</span><span class="chcount">32</span></div>
+                                <ul class="shows"><li>How to Get to Heaven from Belfast</li><li>Dept. Q</li><li>Black Doves</li><li>Tires</li><li>Lorne</li><li>Seven Dials</li><li>Marty, Life Is Short</li><li>A Futile and Stupid Gesture</li><li>SCTV: The Greatest Show You've Never Heard Of</li><li>Who Is Martin Mull?</li><li>Operation Mincemeat</li><li>Three Identical Strangers</li><li>His &amp; Hers</li><li>Cover-Up</li><li>Queen of Chess</li><li>American Conspiracy: The Octopus Murders</li><li>Frankenstein</li><li>This Is a Gardening Show</li><li>Knock Down the House</li><li>Pretend It's a City</li><li>Joan Didion: The Center Will Not Hold</li><li>Unabomber: In His Own Words</li><li>Mob War: Philadelphia vs. the Mafia</li><li>Murder in Monaco</li><li>The New Yorker at 100</li><li>Cunk on Earth</li><li>Cunk on Life</li><li>Death by Lightning</li><li>The Bombing of Pan Am 103</li><li>Toxic Town</li><li>Apple Cider Vinegar</li><li>The Altruists</li></ul>
+                            </div>
+                            <div class="chan ch-hulu" style="--c:#1ce783;--f:#0a0a0a">
+                                <div class="chanhead"><svg class="logo" aria-hidden="true" fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.707 15.957h1.912V8.043h-1.912zm-3.357-2.256a.517.517 0 01-.512.511H9.727a.517.517 0 01-.512-.511v-3.19H7.303v3.345c0 1.368.879 2.09 2.168 2.09h1.868c1.189 0 1.912-.856 1.912-2.09V10.51h-1.912c.01 0 .01 3.09.01 3.19zm10.75-3.19v3.19a.517.517 0 01-.512.511h-1.112a.517.517 0 01-.511-.511v-3.19h-1.912v3.345c0 1.368.878 2.09 2.167 2.09h1.868c1.19 0 1.912-.856 1.912-2.09V10.51zm-18.32 0H2.557c-.434 0-.645.11-.645.11V8.044H0v7.903h1.9v-3.179c0-.278.234-.511.512-.511h1.112c.278 0 .511.233.511.511v3.19h1.912v-3.446c0-1.445-.967-2-2.167-2Z"/></svg><span class="chname">Hulu</span><span class="chcount">2</span></div>
+                                <ul class="shows"><li>Furious</li><li>Phony</li></ul>
+                            </div>
+                            <div class="chan ch-peacock" style="--c:#ffc400;--f:#0a0a0a">
+                                <div class="chanhead"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="chname">Peacock</span><span class="chcount">5</span></div>
+                                <ul class="shows"><li>The Celebrity Traitors UK</li><li>The Traitors UK</li><li>Mrs. Davis</li><li>Monty Python's Life of Brian</li><li class="fav">New Girl <span class="heart" aria-label="all-time favorite">&#9829;</span></li></ul>
+                            </div>
+                            <div class="chan ch-britbox" style="--c:#1e2a78;--f:#fff">
+                                <div class="chanhead"><span class="flag" aria-hidden="true"></span><span class="chname">BritBox</span><span class="chcount">3</span></div>
+                                <ul class="shows"><li>Ludwig</li><li>Death Valley</li><li>Agatha Christie's Tommy &amp; Tuppence</li></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel p-tools">
+                    <div class="soon">
+                        <p class="soon-big">coming soon</p>
+                        <p class="soon-note">using ricochet to host my prompt a day tool and other things i&rsquo;ve vibe coded!</p>
+                    </div>
+                </section>
+
+                <!-- PHOTOS: add more <img> tags; put files in images/jebblings/ -->
+                <section class="panel p-what">
+                    <div class="dict">
+                        <div class="wall">
+                        <div class="entry dim"><b>jav&middot;e&middot;lin</b> <i class="ps">n.</i> a light spear thrown in a competitive sport or as a weapon.</div><div class="entry dim"><b>jaw</b> <i class="ps">n.</i> each of the upper and lower bony structures that form the framework of the mouth.</div><div class="entry dim"><b>jaw&middot;break&middot;er</b> <i class="ps">n.</i> a large, hard, round candy.</div><div class="entry dim"><b>jay</b> <i class="ps">n.</i> a noisy, often brightly colored bird of the crow family.</div><div class="entry dim"><b>jay&middot;walk</b> <i class="ps">v.</i> to cross a street without regard for traffic.</div><div class="entry dim"><b>jazz</b> <i class="ps">n.</i> music of African American origin marked by improvisation and syncopated rhythms.</div><div class="entry dim"><b>jeal&middot;ous</b> <i class="ps">adj.</i> feeling resentment toward someone because of their success or advantages.</div><div class="entry dim"><b>jeans</b> <i class="ps">n. pl.</i> hard-wearing trousers made of denim.</div>
+                        <div class="entry star">
+                            <div class="hw"><mark>jeb&middot;blings</mark> <i class="pr">/ˈjeb-liŋz/</i> <i class="ps">noun</i></div>
+                            <p class="def"><span class="n">1</span> any silly little song I sing in freestyle mode.</p>
+                            <p class="ety"><span class="lab">origin</span> derived from <b>Jeb</b> which is the nickname I&rsquo;ve been given by my husband.</p>
+                            <p class="ex"><span class="lab">usage</span> &ldquo;Did another jebblings about wishbone soup today.&rdquo;</p>
+                        </div>
+                        <div class="entry dim"><b>jeep</b> <i class="ps">n.</i> a small, sturdy motor vehicle with four-wheel drive.</div><div class="entry dim"><b>jeer</b> <i class="ps">v.</i> to make rude and mocking remarks.</div><div class="entry dim"><b>jeez</b> <i class="ps">interj.</i> used to express surprise or annoyance.</div><div class="entry dim"><b>je&middot;june</b> <i class="ps">adj.</i> naive and simplistic; dull.</div><div class="entry dim"><b>jel&middot;ly</b> <i class="ps">n.</i> a sweet, clear spread made from fruit juice and sugar.</div><div class="entry dim"><b>jel&middot;ly&middot;fish</b> <i class="ps">n.</i> a free-swimming sea animal with a soft, bell-shaped body and stinging tentacles.</div><div class="entry dim"><b>jeop&middot;ar&middot;dy</b> <i class="ps">n.</i> danger of loss, harm, or failure.</div><div class="entry dim"><b>jer&middot;sey</b> <i class="ps">n.</i> a knitted garment worn over the upper body.</div>
+                        </div>
+                        <p class="signoff display">Everyone can do a jebblings, not just Jeb</p>
+                    </div>
+                </section>
+
+                <section class="panel p-photos">
+                    <!-- PHOTOS: files live in images/jebblings/photos/. Each photo = one .tile + one .pic + one line in the CSS hover list. -->
+                    <div class="orb">
+                        <div class="stage">
+                            <div class="float">
+                                <div class="tilt">
+                                    <div class="sphere">
+                                        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><a class="tile t04" href="#p04" style="--lon:0.0deg;--lat:81.0deg;background-image:url(images/jebblings/photos/04.jpg)" aria-label="A train station with a glass roof"></a><a class="tile t57" href="#p57" style="--lon:137.5deg;--lat:74.4deg;background-image:url(images/jebblings/photos/57.jpg)" aria-label="Pink and yellow roses"></a><a class="tile t23" href="#p23" style="--lon:275.0deg;--lat:69.8deg;background-image:url(images/jebblings/photos/23.jpg)" aria-label="A white dress and a black suit, walking"></a><a class="tile t27" href="#p27" style="--lon:52.5deg;--lat:66.0deg;background-image:url(images/jebblings/photos/27.jpg)" aria-label="Big Ben under a blue sky"></a><a class="tile t40" href="#p40" style="--lon:190.0deg;--lat:62.7deg;background-image:url(images/jebblings/photos/40.jpg)" aria-label="A huge stone building along a river"></a><a class="tile t36" href="#p36" style="--lon:327.5deg;--lat:59.8deg;background-image:url(images/jebblings/photos/36.jpg)" aria-label="A tortoiseshell cat wearing a baseball cap"></a><a class="tile t45" href="#p45" style="--lon:105.0deg;--lat:57.1deg;background-image:url(images/jebblings/photos/45.jpg)" aria-label="A city street seen from above"></a><a class="tile t47" href="#p47" style="--lon:242.6deg;--lat:54.6deg;background-image:url(images/jebblings/photos/47.jpg)" aria-label="A maypole in an alpine-style town"></a><a class="tile t06" href="#p06" style="--lon:20.1deg;--lat:52.2deg;background-image:url(images/jebblings/photos/06.jpg)" aria-label="Jess smiling in sunglasses, dressed up"></a><a class="tile t35" href="#p35" style="--lon:157.6deg;--lat:49.9deg;background-image:url(images/jebblings/photos/35.jpg)" aria-label="Cut lavender on a blue patio table"></a><a class="tile t15" href="#p15" style="--lon:295.1deg;--lat:47.8deg;background-image:url(images/jebblings/photos/15.jpg)" aria-label="A cat lounging in a window hammock"></a><a class="tile t63" href="#p63" style="--lon:72.6deg;--lat:45.7deg;background-image:url(images/jebblings/photos/63.jpg)" aria-label="A retro drive-in sign"></a><a class="tile t53" href="#p53" style="--lon:210.1deg;--lat:43.7deg;background-image:url(images/jebblings/photos/53.jpg)" aria-label="An empty wooden beer hall"></a><a class="tile t67" href="#p67" style="--lon:347.6deg;--lat:41.8deg;background-image:url(images/jebblings/photos/67.jpg)" aria-label="Someone sitting in a pit of orange balls"></a><a class="tile t16" href="#p16" style="--lon:125.1deg;--lat:39.9deg;background-image:url(images/jebblings/photos/16.jpg)" aria-label="A waterfront city at dusk with a Ferris wheel"></a><a class="tile t52" href="#p52" style="--lon:262.6deg;--lat:38.1deg;background-image:url(images/jebblings/photos/52.jpg)" aria-label="An airplane wing above the clouds"></a><a class="tile t08" href="#p08" style="--lon:40.1deg;--lat:36.3deg;background-image:url(images/jebblings/photos/08.jpg)" aria-label="Marble statues in a museum"></a><a class="tile t42" href="#p42" style="--lon:177.6deg;--lat:34.6deg;background-image:url(images/jebblings/photos/42.jpg)" aria-label="A courtyard archway between brick apartments"></a><a class="tile t64" href="#p64" style="--lon:315.1deg;--lat:32.9deg;background-image:url(images/jebblings/photos/64.jpg)" aria-label="A painting of a tiger-rabbit in an ornate frame"></a><a class="tile t46" href="#p46" style="--lon:92.6deg;--lat:31.2deg;background-image:url(images/jebblings/photos/46.jpg)" aria-label="Burgers and fries on a red tray"></a><a class="tile t12" href="#p12" style="--lon:230.2deg;--lat:29.6deg;background-image:url(images/jebblings/photos/12.jpg)" aria-label="A SALMON tile in the sidewalk"></a><a class="tile t19" href="#p19" style="--lon:7.7deg;--lat:28.0deg;background-image:url(images/jebblings/photos/19.jpg)" aria-label="A cobblestone street"></a><a class="tile t13" href="#p13" style="--lon:145.2deg;--lat:26.4deg;background-image:url(images/jebblings/photos/13.jpg)" aria-label="A tortoiseshell cat sticking its tongue out"></a><a class="tile t78" href="#p78" style="--lon:282.7deg;--lat:24.8deg;background-image:url(images/jebblings/photos/78.jpg)" aria-label="A hallway with a checkered floor"></a><a class="tile t44" href="#p44" style="--lon:60.2deg;--lat:23.3deg;background-image:url(images/jebblings/photos/44.jpg)" aria-label="A lakeshore with a skyline in the distance"></a><a class="tile t62" href="#p62" style="--lon:197.7deg;--lat:21.7deg;background-image:url(images/jebblings/photos/62.jpg)" aria-label="Two people smiling at sunset"></a><a class="tile t21" href="#p21" style="--lon:335.2deg;--lat:20.2deg;background-image:url(images/jebblings/photos/21.jpg)" aria-label="A tour boat on a canal"></a><a class="tile t55" href="#p55" style="--lon:112.7deg;--lat:18.7deg;background-image:url(images/jebblings/photos/55.jpg)" aria-label="Tennis courts above the water at sunset"></a><a class="tile t33" href="#p33" style="--lon:250.2deg;--lat:17.2deg;background-image:url(images/jebblings/photos/33.jpg)" aria-label="A pile of British snacks"></a><a class="tile t22" href="#p22" style="--lon:27.7deg;--lat:15.8deg;background-image:url(images/jebblings/photos/22.jpg)" aria-label="A library with tall bookshelves"></a><a class="tile t59" href="#p59" style="--lon:165.2deg;--lat:14.3deg;background-image:url(images/jebblings/photos/59.jpg)" aria-label="A hardware store seen from above"></a><a class="tile t14" href="#p14" style="--lon:302.7deg;--lat:12.8deg;background-image:url(images/jebblings/photos/14.jpg)" aria-label="Mount Rainier"></a><a class="tile t32" href="#p32" style="--lon:80.2deg;--lat:11.4deg;background-image:url(images/jebblings/photos/32.jpg)" aria-label="A narrow street of brick buildings"></a><a class="tile t54" href="#p54" style="--lon:217.8deg;--lat:10.0deg;background-image:url(images/jebblings/photos/54.jpg)" aria-label="A porch with a cat on the steps"></a><a class="tile t66" href="#p66" style="--lon:355.3deg;--lat:8.5deg;background-image:url(images/jebblings/photos/66.jpg)" aria-label="Two dogs at a glass door"></a><a class="tile t07" href="#p07" style="--lon:132.8deg;--lat:7.1deg;background-image:url(images/jebblings/photos/07.jpg)" aria-label="A statue of Churchill"></a><a class="tile t24" href="#p24" style="--lon:270.3deg;--lat:5.7deg;background-image:url(images/jebblings/photos/24.jpg)" aria-label="An ornate church facade"></a><a class="tile t74" href="#p74" style="--lon:47.8deg;--lat:4.2deg;background-image:url(images/jebblings/photos/74.jpg)" aria-label="Blue water through the trees"></a><a class="tile t29" href="#p29" style="--lon:185.3deg;--lat:2.8deg;background-image:url(images/jebblings/photos/29.jpg)" aria-label="A white goat statue on a tall pedestal"></a><a class="tile t37" href="#p37" style="--lon:322.8deg;--lat:1.4deg;background-image:url(images/jebblings/photos/37.jpg)" aria-label="A cluttered vintage shop"></a><a class="tile t26" href="#p26" style="--lon:100.3deg;--lat:0.0deg;background-image:url(images/jebblings/photos/26.jpg)" aria-label="A grand city hall"></a><a class="tile t28" href="#p28" style="--lon:237.8deg;--lat:-1.4deg;background-image:url(images/jebblings/photos/28.jpg)" aria-label="An oyster on a bed of grain"></a><a class="tile t58" href="#p58" style="--lon:15.3deg;--lat:-2.8deg;background-image:url(images/jebblings/photos/58.jpg)" aria-label="Someone cuddling a black-and-white cat"></a><a class="tile t39" href="#p39" style="--lon:152.8deg;--lat:-4.2deg;background-image:url(images/jebblings/photos/39.jpg)" aria-label="Jess holding the tortoiseshell cat"></a><a class="tile t81" href="#p81" style="--lon:290.3deg;--lat:-5.7deg;background-image:url(images/jebblings/photos/81.jpg)" aria-label="A black-and-white photo of a couple facing each other"></a><a class="tile t18" href="#p18" style="--lon:67.8deg;--lat:-7.1deg;background-image:url(images/jebblings/photos/18.jpg)" aria-label="A park hill overlooking a city skyline"></a><a class="tile t73" href="#p73" style="--lon:205.4deg;--lat:-8.5deg;background-image:url(images/jebblings/photos/73.jpg)" aria-label="Wisteria over a walkway"></a><a class="tile t65" href="#p65" style="--lon:342.9deg;--lat:-10.0deg;background-image:url(images/jebblings/photos/65.jpg)" aria-label="A rubber chicken hanging in a garage"></a><a class="tile t03" href="#p03" style="--lon:120.4deg;--lat:-11.4deg;background-image:url(images/jebblings/photos/03.jpg)" aria-label="A tiny bathroom with a small sink"></a><a class="tile t38" href="#p38" style="--lon:257.9deg;--lat:-12.8deg;background-image:url(images/jebblings/photos/38.jpg)" aria-label="Jess smiling on a rooftop patio"></a><a class="tile t49" href="#p49" style="--lon:35.4deg;--lat:-14.3deg;background-image:url(images/jebblings/photos/49.jpg)" aria-label="Two cats lounging, one in a box"></a><a class="tile t11" href="#p11" style="--lon:172.9deg;--lat:-15.8deg;background-image:url(images/jebblings/photos/11.jpg)" aria-label="Jess putting her hair up"></a><a class="tile t05" href="#p05" style="--lon:310.4deg;--lat:-17.2deg;background-image:url(images/jebblings/photos/05.jpg)" aria-label="Cliffs over the ocean"></a><a class="tile t50" href="#p50" style="--lon:87.9deg;--lat:-18.7deg;background-image:url(images/jebblings/photos/50.jpg)" aria-label="A black-and-white cat in a cardboard box"></a><a class="tile t43" href="#p43" style="--lon:225.4deg;--lat:-20.2deg;background-image:url(images/jebblings/photos/43.jpg)" aria-label="A tall stone building in a green park"></a><a class="tile t01" href="#p01" style="--lon:2.9deg;--lat:-21.7deg;background-image:url(images/jebblings/photos/01.jpg)" aria-label="A canal lined with trees"></a><a class="tile t77" href="#p77" style="--lon:140.4deg;--lat:-23.3deg;background-image:url(images/jebblings/photos/77.jpg)" aria-label="A breakfast table with flowers"></a><a class="tile t69" href="#p69" style="--lon:277.9deg;--lat:-24.8deg;background-image:url(images/jebblings/photos/69.jpg)" aria-label="Rubber chickens lined up at a fried chicken counter"></a><a class="tile t71" href="#p71" style="--lon:55.5deg;--lat:-26.4deg;background-image:url(images/jebblings/photos/71.jpg)" aria-label="Jess painting with watercolors"></a><a class="tile t60" href="#p60" style="--lon:193.0deg;--lat:-28.0deg;background-image:url(images/jebblings/photos/60.jpg)" aria-label="Jess sitting on a wall above a city"></a><a class="tile t56" href="#p56" style="--lon:330.5deg;--lat:-29.6deg;background-image:url(images/jebblings/photos/56.jpg)" aria-label="A tortoiseshell cat looking up"></a><a class="tile t10" href="#p10" style="--lon:108.0deg;--lat:-31.2deg;background-image:url(images/jebblings/photos/10.jpg)" aria-label="Pressed flowers in glass frames"></a><a class="tile t41" href="#p41" style="--lon:245.5deg;--lat:-32.9deg;background-image:url(images/jebblings/photos/41.jpg)" aria-label="A fountain and a curved row of columns"></a><a class="tile t79" href="#p79" style="--lon:23.0deg;--lat:-34.6deg;background-image:url(images/jebblings/photos/79.jpg)" aria-label="A red stone church with green spires"></a><a class="tile t20" href="#p20" style="--lon:160.5deg;--lat:-36.3deg;background-image:url(images/jebblings/photos/20.jpg)" aria-label="A city across the water at sunset"></a><a class="tile t51" href="#p51" style="--lon:298.0deg;--lat:-38.1deg;background-image:url(images/jebblings/photos/51.jpg)" aria-label="The Public Market sign at dusk"></a><a class="tile t68" href="#p68" style="--lon:75.5deg;--lat:-39.9deg;background-image:url(images/jebblings/photos/68.jpg)" aria-label="A bare tree against a pink sunset"></a><a class="tile t72" href="#p72" style="--lon:213.0deg;--lat:-41.8deg;background-image:url(images/jebblings/photos/72.jpg)" aria-label="Jess laughing outside a bar"></a><a class="tile t25" href="#p25" style="--lon:350.5deg;--lat:-43.7deg;background-image:url(images/jebblings/photos/25.jpg)" aria-label="A bronze statue in front of a stone castle"></a><a class="tile t30" href="#p30" style="--lon:128.0deg;--lat:-45.7deg;background-image:url(images/jebblings/photos/30.jpg)" aria-label="The Rosetta Stone in a museum case"></a><a class="tile t34" href="#p34" style="--lon:265.5deg;--lat:-47.8deg;background-image:url(images/jebblings/photos/34.jpg)" aria-label="Cherries on a branch"></a><a class="tile t80" href="#p80" style="--lon:43.1deg;--lat:-49.9deg;background-image:url(images/jebblings/photos/80.jpg)" aria-label="Someone standing in an ivy archway"></a><a class="tile t02" href="#p02" style="--lon:180.6deg;--lat:-52.2deg;background-image:url(images/jebblings/photos/02.jpg)" aria-label="A bay window with a couch"></a><a class="tile t09" href="#p09" style="--lon:318.1deg;--lat:-54.6deg;background-image:url(images/jebblings/photos/09.jpg)" aria-label="A domed library ceiling"></a><a class="tile t75" href="#p75" style="--lon:95.6deg;--lat:-57.1deg;background-image:url(images/jebblings/photos/75.jpg)" aria-label="A city across the water under clouds"></a><a class="tile t61" href="#p61" style="--lon:233.1deg;--lat:-59.8deg;background-image:url(images/jebblings/photos/61.jpg)" aria-label="A bowl of rising dough"></a><a class="tile t48" href="#p48" style="--lon:10.6deg;--lat:-62.7deg;background-image:url(images/jebblings/photos/48.jpg)" aria-label="A big white dog and a black dog"></a><a class="tile t17" href="#p17" style="--lon:148.1deg;--lat:-66.0deg;background-image:url(images/jebblings/photos/17.jpg)" aria-label="Two people under an aquarium dome"></a><a class="tile t70" href="#p70" style="--lon:285.6deg;--lat:-69.8deg;background-image:url(images/jebblings/photos/70.jpg)" aria-label="Jess holding a fluffy orange cat"></a><a class="tile t76" href="#p76" style="--lon:63.1deg;--lat:-74.4deg;background-image:url(images/jebblings/photos/76.jpg)" aria-label="Cobblestone steps between buildings"></a><a class="tile t31" href="#p31" style="--lon:200.6deg;--lat:-81.0deg;background-image:url(images/jebblings/photos/31.jpg)" aria-label="A fig pastry in a takeout box"></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shadow"></div>
+                        </div>
+                        <div class="viewer">
+                            <div class="vhint">hover over the orb to see a glimpse at things i've seen!</div><img class="pic" id="p01" src="images/jebblings/photos/01.jpg" alt="A canal lined with trees" loading="lazy" /><img class="pic" id="p02" src="images/jebblings/photos/02.jpg" alt="A bay window with a couch" loading="lazy" /><img class="pic" id="p03" src="images/jebblings/photos/03.jpg" alt="A tiny bathroom with a small sink" loading="lazy" /><img class="pic" id="p04" src="images/jebblings/photos/04.jpg" alt="A train station with a glass roof" loading="lazy" /><img class="pic" id="p05" src="images/jebblings/photos/05.jpg" alt="Cliffs over the ocean" loading="lazy" /><img class="pic" id="p06" src="images/jebblings/photos/06.jpg" alt="Jess smiling in sunglasses, dressed up" loading="lazy" /><img class="pic" id="p07" src="images/jebblings/photos/07.jpg" alt="A statue of Churchill" loading="lazy" /><img class="pic" id="p08" src="images/jebblings/photos/08.jpg" alt="Marble statues in a museum" loading="lazy" /><img class="pic" id="p09" src="images/jebblings/photos/09.jpg" alt="A domed library ceiling" loading="lazy" /><img class="pic" id="p10" src="images/jebblings/photos/10.jpg" alt="Pressed flowers in glass frames" loading="lazy" /><img class="pic" id="p11" src="images/jebblings/photos/11.jpg" alt="Jess putting her hair up" loading="lazy" /><img class="pic" id="p12" src="images/jebblings/photos/12.jpg" alt="A SALMON tile in the sidewalk" loading="lazy" /><img class="pic" id="p13" src="images/jebblings/photos/13.jpg" alt="A tortoiseshell cat sticking its tongue out" loading="lazy" /><img class="pic" id="p14" src="images/jebblings/photos/14.jpg" alt="Mount Rainier" loading="lazy" /><img class="pic" id="p15" src="images/jebblings/photos/15.jpg" alt="A cat lounging in a window hammock" loading="lazy" /><img class="pic" id="p16" src="images/jebblings/photos/16.jpg" alt="A waterfront city at dusk with a Ferris wheel" loading="lazy" /><img class="pic" id="p17" src="images/jebblings/photos/17.jpg" alt="Two people under an aquarium dome" loading="lazy" /><img class="pic" id="p18" src="images/jebblings/photos/18.jpg" alt="A park hill overlooking a city skyline" loading="lazy" /><img class="pic" id="p19" src="images/jebblings/photos/19.jpg" alt="A cobblestone street" loading="lazy" /><img class="pic" id="p20" src="images/jebblings/photos/20.jpg" alt="A city across the water at sunset" loading="lazy" /><img class="pic" id="p21" src="images/jebblings/photos/21.jpg" alt="A tour boat on a canal" loading="lazy" /><img class="pic" id="p22" src="images/jebblings/photos/22.jpg" alt="A library with tall bookshelves" loading="lazy" /><img class="pic" id="p23" src="images/jebblings/photos/23.jpg" alt="A white dress and a black suit, walking" loading="lazy" /><img class="pic" id="p24" src="images/jebblings/photos/24.jpg" alt="An ornate church facade" loading="lazy" /><img class="pic" id="p25" src="images/jebblings/photos/25.jpg" alt="A bronze statue in front of a stone castle" loading="lazy" /><img class="pic" id="p26" src="images/jebblings/photos/26.jpg" alt="A grand city hall" loading="lazy" /><img class="pic" id="p27" src="images/jebblings/photos/27.jpg" alt="Big Ben under a blue sky" loading="lazy" /><img class="pic" id="p28" src="images/jebblings/photos/28.jpg" alt="An oyster on a bed of grain" loading="lazy" /><img class="pic" id="p29" src="images/jebblings/photos/29.jpg" alt="A white goat statue on a tall pedestal" loading="lazy" /><img class="pic" id="p30" src="images/jebblings/photos/30.jpg" alt="The Rosetta Stone in a museum case" loading="lazy" /><img class="pic" id="p31" src="images/jebblings/photos/31.jpg" alt="A fig pastry in a takeout box" loading="lazy" /><img class="pic" id="p32" src="images/jebblings/photos/32.jpg" alt="A narrow street of brick buildings" loading="lazy" /><img class="pic" id="p33" src="images/jebblings/photos/33.jpg" alt="A pile of British snacks" loading="lazy" /><img class="pic" id="p34" src="images/jebblings/photos/34.jpg" alt="Cherries on a branch" loading="lazy" /><img class="pic" id="p35" src="images/jebblings/photos/35.jpg" alt="Cut lavender on a blue patio table" loading="lazy" /><img class="pic" id="p36" src="images/jebblings/photos/36.jpg" alt="A tortoiseshell cat wearing a baseball cap" loading="lazy" /><img class="pic" id="p37" src="images/jebblings/photos/37.jpg" alt="A cluttered vintage shop" loading="lazy" /><img class="pic" id="p38" src="images/jebblings/photos/38.jpg" alt="Jess smiling on a rooftop patio" loading="lazy" /><img class="pic" id="p39" src="images/jebblings/photos/39.jpg" alt="Jess holding the tortoiseshell cat" loading="lazy" /><img class="pic" id="p40" src="images/jebblings/photos/40.jpg" alt="A huge stone building along a river" loading="lazy" /><img class="pic" id="p41" src="images/jebblings/photos/41.jpg" alt="A fountain and a curved row of columns" loading="lazy" /><img class="pic" id="p42" src="images/jebblings/photos/42.jpg" alt="A courtyard archway between brick apartments" loading="lazy" /><img class="pic" id="p43" src="images/jebblings/photos/43.jpg" alt="A tall stone building in a green park" loading="lazy" /><img class="pic" id="p44" src="images/jebblings/photos/44.jpg" alt="A lakeshore with a skyline in the distance" loading="lazy" /><img class="pic" id="p45" src="images/jebblings/photos/45.jpg" alt="A city street seen from above" loading="lazy" /><img class="pic" id="p46" src="images/jebblings/photos/46.jpg" alt="Burgers and fries on a red tray" loading="lazy" /><img class="pic" id="p47" src="images/jebblings/photos/47.jpg" alt="A maypole in an alpine-style town" loading="lazy" /><img class="pic" id="p48" src="images/jebblings/photos/48.jpg" alt="A big white dog and a black dog" loading="lazy" /><img class="pic" id="p49" src="images/jebblings/photos/49.jpg" alt="Two cats lounging, one in a box" loading="lazy" /><img class="pic" id="p50" src="images/jebblings/photos/50.jpg" alt="A black-and-white cat in a cardboard box" loading="lazy" /><img class="pic" id="p51" src="images/jebblings/photos/51.jpg" alt="The Public Market sign at dusk" loading="lazy" /><img class="pic" id="p52" src="images/jebblings/photos/52.jpg" alt="An airplane wing above the clouds" loading="lazy" /><img class="pic" id="p53" src="images/jebblings/photos/53.jpg" alt="An empty wooden beer hall" loading="lazy" /><img class="pic" id="p54" src="images/jebblings/photos/54.jpg" alt="A porch with a cat on the steps" loading="lazy" /><img class="pic" id="p55" src="images/jebblings/photos/55.jpg" alt="Tennis courts above the water at sunset" loading="lazy" /><img class="pic" id="p56" src="images/jebblings/photos/56.jpg" alt="A tortoiseshell cat looking up" loading="lazy" /><img class="pic" id="p57" src="images/jebblings/photos/57.jpg" alt="Pink and yellow roses" loading="lazy" /><img class="pic" id="p58" src="images/jebblings/photos/58.jpg" alt="Someone cuddling a black-and-white cat" loading="lazy" /><img class="pic" id="p59" src="images/jebblings/photos/59.jpg" alt="A hardware store seen from above" loading="lazy" /><img class="pic" id="p60" src="images/jebblings/photos/60.jpg" alt="Jess sitting on a wall above a city" loading="lazy" /><img class="pic" id="p61" src="images/jebblings/photos/61.jpg" alt="A bowl of rising dough" loading="lazy" /><img class="pic" id="p62" src="images/jebblings/photos/62.jpg" alt="Two people smiling at sunset" loading="lazy" /><img class="pic" id="p63" src="images/jebblings/photos/63.jpg" alt="A retro drive-in sign" loading="lazy" /><img class="pic" id="p64" src="images/jebblings/photos/64.jpg" alt="A painting of a tiger-rabbit in an ornate frame" loading="lazy" /><img class="pic" id="p65" src="images/jebblings/photos/65.jpg" alt="A rubber chicken hanging in a garage" loading="lazy" /><img class="pic" id="p66" src="images/jebblings/photos/66.jpg" alt="Two dogs at a glass door" loading="lazy" /><img class="pic" id="p67" src="images/jebblings/photos/67.jpg" alt="Someone sitting in a pit of orange balls" loading="lazy" /><img class="pic" id="p68" src="images/jebblings/photos/68.jpg" alt="A bare tree against a pink sunset" loading="lazy" /><img class="pic" id="p69" src="images/jebblings/photos/69.jpg" alt="Rubber chickens lined up at a fried chicken counter" loading="lazy" /><img class="pic" id="p70" src="images/jebblings/photos/70.jpg" alt="Jess holding a fluffy orange cat" loading="lazy" /><img class="pic" id="p71" src="images/jebblings/photos/71.jpg" alt="Jess painting with watercolors" loading="lazy" /><img class="pic" id="p72" src="images/jebblings/photos/72.jpg" alt="Jess laughing outside a bar" loading="lazy" /><img class="pic" id="p73" src="images/jebblings/photos/73.jpg" alt="Wisteria over a walkway" loading="lazy" /><img class="pic" id="p74" src="images/jebblings/photos/74.jpg" alt="Blue water through the trees" loading="lazy" /><img class="pic" id="p75" src="images/jebblings/photos/75.jpg" alt="A city across the water under clouds" loading="lazy" /><img class="pic" id="p76" src="images/jebblings/photos/76.jpg" alt="Cobblestone steps between buildings" loading="lazy" /><img class="pic" id="p77" src="images/jebblings/photos/77.jpg" alt="A breakfast table with flowers" loading="lazy" /><img class="pic" id="p78" src="images/jebblings/photos/78.jpg" alt="A hallway with a checkered floor" loading="lazy" /><img class="pic" id="p79" src="images/jebblings/photos/79.jpg" alt="A red stone church with green spires" loading="lazy" /><img class="pic" id="p80" src="images/jebblings/photos/80.jpg" alt="Someone standing in an ivy archway" loading="lazy" /><img class="pic" id="p81" src="images/jebblings/photos/81.jpg" alt="A black-and-white photo of a couple facing each other" loading="lazy" />
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        </div>
+    </div>
+</body>
+</html>
