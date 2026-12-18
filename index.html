@@ -5,579 +5,188 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Jessica Applegate | UX Researcher</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
         <style>
-            body {
-                font-family: "Inter", sans-serif;
-                background-color: #ffffff;
-                color: #1a1a1a;
-                -webkit-font-smoothing: antialiased;
-                font-size: 80%; /* Simulate 80% zoom */
-            }
+            :root { --ink: #111; --accent: #4a7ba3; --wash: #f3f6f9; }
+            html { scroll-behavior: smooth; }
+            html, body { overflow-x: clip; }
+            body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+            ::selection { background: var(--accent); color: #fff; }
+            .navlink { color: #6b7280; transition: color 0.15s; }
+            .navlink:hover { color: var(--ink); }
+            .link { border-bottom: 1px solid #d1d5db; transition: color 0.15s, border-color 0.15s; }
+            .link:hover { color: var(--accent); border-color: var(--accent); }
+            .star { color: var(--accent); font-size: 0.85em; margin-left: 0.1em; margin-right: 0.15em; }
+            .based { cursor: default; outline: none; transition: color 0.15s; }
+            .based:hover, .based:focus { color: var(--ink); }
+            .based .star { display: inline-block; transition: transform 0.3s ease; }
+            .based:hover .star, .based:focus .star { transform: rotate(72deg) scale(1.3); }
+            .facts .note { position: absolute; left: calc(1.6rem + 1px); top: calc(100% + 0.6rem); white-space: nowrap; font-size: 0.78rem; color: #fff; background: var(--accent); padding: 0.35rem 0.7rem; border-radius: 8px; box-shadow: 0 8px 20px rgba(74, 123, 163, 0.25); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+            .facts .note::after { content: ""; position: absolute; left: 1rem; bottom: 100%; border: 5px solid transparent; border-bottom-color: var(--accent); }
+            .based:hover .note, .based:focus .note { opacity: 1; transform: none; }
+            .facts > span + span::before { content: ""; display: inline-block; width: 1px; height: 0.8em; background: #d1d5db; margin: 0 0.8rem; vertical-align: -0.05em; }
+            .eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9ca3af; font-weight: 500; }
 
-            nav {
-                backdrop-filter: blur(10px);
-                background-color: rgba(255, 255, 255, 0.8);
-            }
+            /* project cards: the picture is a real artifact from the study */
+            .card .frame { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #ececec; transition: box-shadow 0.3s, transform 0.3s; }
+            .card .frame img { width: 100%; height: 100%; object-fit: contain; padding: 1.25rem; transition: transform 0.6s ease; }
+            .card .frame img.fill { object-fit: cover; padding: 0; }
+            .card:hover .frame { box-shadow: 0 18px 40px rgba(17, 24, 39, 0.1); transform: translateY(-3px); }
+            .card:hover .frame img { transform: scale(1.03); }
+            .card h3 { transition: color 0.15s; }
+            .card:hover h3 { color: var(--accent); }
+            .tag { font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: #6b7280; }
 
-            h1 {
-                letter-spacing: -0.04em;
-                font-weight: 700;
-            }
-
-            /* Framer-style Project Cards */
-            .project-card {
-                transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-                border: 1px solid #f1f1f1;
-            }
-
-            .project-card:hover {
-                transform: translateY(-8px);
-                border-color: #e2e2e2;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-            }
-
-            .card-img-container {
-                aspect-ratio: 16/10;
-                overflow: hidden;
-                background-color: #f7f7f7;
-                border-radius: 12px;
-            }
-
-            .card-img-container img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                transition: transform 0.6s ease;
-            }
-
-            .project-card:hover img {
-                transform: scale(1.03);
-            }
-
-            .tag {
-                background: #f3f4f6;
-                color: #4b5563;
-                padding: 4px 12px;
-                border-radius: 100px;
-                font-size: 0.75rem;
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-            }
-
-            html {
-                scroll-behavior: smooth;
-            }
+            .pull { font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.015em; font-weight: 500; }
+            .pull::before { content: "\201C"; color: var(--accent); }
+            .pull::after { content: "\201D"; color: var(--accent); }
+            details summary { cursor: pointer; list-style: none; font-size: 0.85rem; color: #9ca3af; transition: color 0.15s; }
+            details summary::-webkit-details-marker { display: none; }
+            details summary::after { content: " +"; }
+            details[open] summary::after { content: " \2212"; }
+            details summary:hover { color: var(--accent); }
+            /* your project here: graphic slot + ask, lined up with the project grid */
+            .ask { position: relative; display: block; margin-top: 3.5rem; padding: 2.25rem 0 2.5rem; border-top: 1px solid #111; border-bottom: 1px solid #e5e7eb; }
+            .ask .bat { position: absolute; top: -1px; right: 3rem; width: 4.5rem; mix-blend-mode: multiply; transform-origin: 31% 0; transition: transform 0.7s cubic-bezier(.3,1.6,.5,1); }
+            .ask:hover .bat { transform: rotate(12deg); }
+            .ask .title { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+            .ask .cursor { display: inline-block; width: 0.55em; height: 0.09em; margin-left: 0.08em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+            @keyframes blink { 50% { opacity: 0; } }
+            .ask .hint { font-size: 0.72rem; color: #9ca3af; }
+            .ask .mail { display: inline-block; margin-top: 0.2rem; color: #111; border-bottom: 1px solid #d1d5db; padding-bottom: 0.1rem; transition: color 0.15s, border-color 0.15s; }
+            .ask .mail .arr { display: inline-block; transition: transform 0.2s ease; }
+            .ask:hover .mail { color: var(--accent); border-color: var(--accent); }
+            .ask:hover .mail .arr { transform: translate(2px, -2px); }
+            .hero { isolation: auto; }
+            .tattoo { position: fixed; z-index: -1; left: 50%; top: 50%; transform: translate(-50%, -46%); height: 112vh; opacity: 0.07; mix-blend-mode: multiply; pointer-events: none; user-select: none; }
         </style>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-XBKCQCB5FH');
+        </script>
     </head>
-    <!-- Google tag (gtag.js) -->
-    <script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"
-    ></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag("js", new Date());
-
-        gtag("config", "G-XBKCQCB5FH");
-    </script>
-    <body class="selection:bg-blue-100 selection:text-blue-900">
-        <nav class="fixed top-0 w-full z-50 py-6">
-            <div
-                class="container mx-auto px-6 flex justify-between items-center"
-            >
-                <a href="#" class="text-xl font-bold tracking-tighter"
-                    >Jessica Applegate</a
-                >
-                <div
-                    class="hidden md:flex items-center space-x-10 text-sm font-medium text-gray-500"
-                >
-                    <a
-                        href="#projects"
-                        class="hover:text-black transition-colors"
-                        >Work</a
-                    >
-                    <a
-                        href="about.html"
-                        class="hover:text-black transition-colors"
-                        >About</a
-                    >
-                    <a href="jebblings.html" class="hover:text-black transition-colors">Jebblings</a>
-                    <a
-                        href="https://docs.google.com/document/d/15MfiJ6FZPKg8WslcF1OjXYO_8v2TTUzG/edit"
-                        target="_blank"
-                        class="px-5 py-2.5 bg-black text-white rounded-full hover:bg-gray-800 transition-all"
-                        >Resume</a
-                    >
-                </div>
+    <body>
+        <header class="sticky top-0 z-50 bg-white/90 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between">
+                <a href="/" class="font-semibold tracking-tight">Jessica Applegate</a>
+                <nav class="flex items-center gap-8 text-sm">
+                    <a href="#work" class="navlink">Work</a>
+                    <a href="about.html" class="navlink">About</a>
+                    <a href="jebblings.html" class="navlink">Jebblings</a>
+                    <a href="https://docs.google.com/document/d/15MfiJ6FZPKg8WslcF1OjXYO_8v2TTUzG/edit" target="_blank" rel="noopener" class="px-5 py-2 rounded-full bg-black text-white hover:bg-gray-800 transition-colors">Resume</a>
+                </nav>
             </div>
-        </nav>
+        </header>
 
-        <section class="pt-40 pb-24 md:pt-52 md:pb-32">
-            <div class="container mx-auto px-6">
-                <div
-                    class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center"
-                >
-                    <div class="md:col-span-2">
-                        <h1 class="text-5xl md:text-7xl mb-8 leading-[1.1]">
-                            UX Researcher &
-                            <span class="text-gray-400">Data Enthusiast.</span>
-                        </h1>
-                        <p
-                            class="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-xl"
-                        >
-                            I’m Jess—currently researching at
-                            <span class="text-black font-medium">Paradigm</span
-                            >. I specialize in bridging the gap between human
-                            stories and technical data.
-                        </p>
-                        <div class="mt-12 flex items-center gap-6">
-                            <a
-                                href="https://www.linkedin.com/in/jessica-applegate-197b6b230/"
-                                target="_blank"
-                                class="text-gray-400 hover:text-black transition-colors text-2xl"
-                            >
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <span
-                                class="text-sm text-gray-400 font-medium tracking-widest uppercase"
-                                >Based in Seattle, WA</span
-                            >
+        <main class="max-w-6xl mx-auto px-8">
+            <!-- hero: hey, this is me. everything a recruiter needs, one screen -->
+            <section class="hero relative pt-20 pb-16">
+                <img src="images/ink/vegetable-lamb.jpg" alt="" aria-hidden="true" class="tattoo" />
+                <div class="grid md:grid-cols-12 gap-12 items-center w-full">
+                    <div class="md:col-span-7">
+                        <h1 class="text-5xl md:text-6xl font-medium tracking-tight leading-[1.04]">UX Researcher &amp; <span class="text-gray-400">Data Enthusiast.</span></h1>
+                        <p class="mt-8 text-xl text-gray-600 leading-relaxed max-w-xl">I&rsquo;m Jess&mdash;currently researching at <span class="text-black font-medium">Paradigm</span>. I specialize in bridging the gap between human stories and technical data.</p>
+                        <p class="facts mt-7 text-sm text-gray-500 whitespace-nowrap"><span>Ex-Workiva</span><span>MS, Human-Centered Design &amp; Engineering, UW</span><span class="based relative" tabindex="0">Seattle, WA<sup class="star">*</sup><span class="note" role="tooltip">Open to East Coast or Chicago</span></span></p>
+                        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+                            <a href="https://www.linkedin.com/in/jessica-applegate-197b6b230/" target="_blank" rel="noopener" class="link">LinkedIn &nearr;</a>
+                            <a href="mailto:jessicapplegate@gmail.com" class="link">Email &nearr;</a>
                         </div>
                     </div>
-
-                    <div class="md:col-span-1">
-                        <div class="relative group">
-                            <div
-                                class="absolute -inset-4 bg-gray-50 rounded-3xl scale-95 group-hover:scale-100 transition-transform duration-500"
-                            ></div>
-                            <img
-                                src="images/headshot2026.jpg"
-                                alt="Jessica Applegate"
-                                class="relative rounded-2xl shadow-xl grayscale-[20%] hover:grayscale-0 transition-all duration-500 w-full object-cover aspect-square md:aspect-auto"
-                            />
-                        </div>
+                    <div class="md:col-span-5">
+                        <img src="images/headshot2026.jpg" alt="Jessica Applegate" class="w-full max-w-md ml-auto aspect-[8/7] object-cover rounded-3xl shadow-xl shadow-gray-200/70" />
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section id="projects" class="py-20 border-t border-gray-100">
-            <div class="container mx-auto px-6">
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                >
-                    <a
-                        href="workiva.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img src="images/workiva.png" alt="Workiva" />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                Workiva
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Enterprise UXR</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >AI</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Optimizing AI-powered financial workflows.
-                        </p>
+            <!-- work -->
+            <section id="work" class="pt-4 pb-20 scroll-mt-24">
+                <div class="flex items-baseline justify-between mb-8">
+                    <h2 class="text-2xl font-medium tracking-tight">Selected work</h2>
+                    <p class="eyebrow">6 projects</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                    <a href="a-better-cup.html" class="card group">
+                        <div class="frame"><img src="images/icup-hero.png" alt="UW Medicine study kit" class="fill" /></div>
+                        <p class="tag mt-4">Healthcare UXR &middot; Service design</p>
+                        <h3 class="mt-1.5 text-lg font-medium">UW Medicine</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Pivoting a proposed app into an end-to-end healthcare service for UW Medicine Urology.</p>
                     </a>
-
-                    <a
-                        href="a-better-cup.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img src="images/icup-hero.png" alt="UW Medicine study kit" />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                UW Medicine
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Healthcare UXR</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Service Design</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Pivoting a proposed app into an end-to-end
-                            healthcare service for UW Medicine Urology.
-                        </p>
+                    <a href="workiva.html" class="card group">
+                        <div class="frame"><img src="images/workiva.png" alt="Workiva" class="fill" /></div>
+                        <p class="tag mt-4">Enterprise UXR &middot; AI</p>
+                        <h3 class="mt-1.5 text-lg font-medium">Workiva</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Led research for AI-powered features in documents and spreadsheets.</p>
                     </a>
-
-                    <a
-                        href="equipad.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img src="images/equipad1.jpeg" alt="EquiPad" />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                EquiPad
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >UX Research</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Service Design</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Usability study on a patent-pending period product
-                            dispenser for public restrooms.
-                        </p>
+                    <a href="equipad.html" class="card group">
+                        <div class="frame"><img src="images/equipad1.jpeg" alt="EquiPad" class="fill" /></div>
+                        <p class="tag mt-4">Usability testing &middot; Service design</p>
+                        <h3 class="mt-1.5 text-lg font-medium">EquiPad</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Usability study on a patent-pending period product dispenser for public restrooms.</p>
                     </a>
-
-                    <a
-                        href="ai-health-outcomes.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img
-                                src="images/chlor_us_map.jpeg"
-                                alt="AI Health"
-                            />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                AI & Health
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Data Science</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >AI</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Statistics</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Spatial analysis of AI-healthcare infrastructure and
-                            rural community health.
-                        </p>
+                    <a href="ai-health-outcomes.html" class="card group">
+                        <div class="frame"><img src="images/chlor_us_map.jpeg" alt="AI Health" class="fill" /></div>
+                        <p class="tag mt-4">Data science &middot; Statistics</p>
+                        <h3 class="mt-1.5 text-lg font-medium">AI &amp; Health</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Spatial analysis of AI-healthcare infrastructure and rural community health.</p>
                     </a>
-
-                    <a
-                        href="augmenta.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img src="images/augmenta.png" alt="Augmenta" />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                Augmenta
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >AR/VR Concept</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >UW HCDE</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Voice-activated AR/VR windshield design to reduce
-                            driver cognitive load.
-                        </p>
+                    <a href="augmenta.html" class="card group">
+                        <div class="frame"><img src="images/augmenta.png" alt="Augmenta" class="fill" /></div>
+                        <p class="tag mt-4">AR/VR concept &middot; UW HCDE</p>
+                        <h3 class="mt-1.5 text-lg font-medium">Augmenta</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Voice-activated AR/VR windshield design to reduce driver cognitive load.</p>
                     </a>
-
-                    <a
-                        href="shape-joy.html"
-                        class="project-card group block p-3 rounded-3xl bg-white"
-                    >
-                        <div class="card-img-container mb-4">
-                            <img
-                                src="images/shape-joy-poster.jpeg"
-                                alt="Shape Joy"
-                            />
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                SHAPE JOY
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Behavioral</span
-                                >
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider"
-                                    >Social Science</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            Longitudinal study on empathic joy interventions in
-                            children.
-                        </p>
-                    </a>
-                    <a
-                        href="mailto:jessicapplegate@gmail.com"
-                        class="project-card group block p-3 rounded-3xl bg-white border-dashed border-2 border-gray-200 hover:border-black transition-all"
-                    >
-                        <div
-                            class="card-img-container mb-4 flex items-center justify-center bg-gray-50"
-                        >
-                            <i
-                                class="fa-solid fa-plus text-gray-300 text-3xl group-hover:scale-110 transition-transform duration-500"
-                            ></i>
-                        </div>
-                        <div
-                            class="flex flex-wrap justify-between items-baseline gap-2 mb-2"
-                        >
-                            <h3 class="text-lg font-bold tracking-tight">
-                                Your Project Here
-                            </h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span
-                                    class="tag text-[10px] px-1.5 py-0.5 uppercase tracking-wider bg-blue-50 text-blue-600"
-                                    >Open to Work</span
-                                >
-                            </div>
-                        </div>
-                        <p class="text-gray-500 text-sm leading-relaxed">
-                            My next project could be with you! Let’s collaborate
-                            on something impactful.
-                        </p>
+                    <a href="shape-joy.html" class="card group">
+                        <div class="frame"><img src="images/shape-joy-poster.jpeg" alt="Shape Joy" class="fill" /></div>
+                        <p class="tag mt-4">Behavioral science &middot; Longitudinal</p>
+                        <h3 class="mt-1.5 text-lg font-medium">SHAPE JOY</h3>
+                        <p class="mt-1 text-sm text-gray-600 leading-relaxed">Longitudinal study on empathic joy interventions in children.</p>
                     </a>
                 </div>
-            </div>
-        </section>
+                <a href="mailto:jessicapplegate@gmail.com" class="ask">
+                    <img src="images/ink/bat-hanging.jpg" alt="" aria-hidden="true" class="bat" />
+                    <div>
+                        <p class="title">Your project here<span class="cursor"></span></p>
+                        <p class="mt-2 text-gray-500">My next project could be with you! Let&rsquo;s collaborate on something impactful.</p>
+                        <p class="hint mt-6">click to email me</p>
+                        <span class="mail">jessicapplegate@gmail.com <span class="arr">&nearr;</span></span>
+                    </div>
+                </a>
+            </section>
 
-        <section
-            id="recommendations"
-            class="py-20 bg-gray-50 border-t border-gray-100"
-        >
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl font-bold text-center mb-12">
-                    Recommendations
-                </h2>
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                >
-                    <div class="bg-white p-6 rounded-2xl shadow-sm">
-                        <blockquote class="text-gray-600 italic mb-6 text-md">
-                            "I worked closely with Jessica throughout her
-                            internship on the UXR team at Workiva. From the
-                            start,
-                            <strong
-                                >she consistently showed up thoughtful,
-                                prepared, and ready to contribute.
-                            </strong>
-                            Jessica has a strong growth mindset and was always
-                            eager to learn. She asked sharp questions, came to
-                            the table with ideas, and actively sought feedback
-                            to improve. What stood out most was her
-                            <strong> ability to navigate ambiguity.</strong> She
-                            could be dropped into a new space, quickly get up to
-                            speed, and propose clear, practical next steps. She
-                            executes with a high level of detail and care while
-                            still keeping the broader context in mind. Beyond
-                            her work, she is genuinely loved by the team. She
-                            collaborated easily, got along well with everyone,
-                            and brought a positive energy to the group. I would
-                            strongly recommend Jessica to any team looking for
-                            someone who is curious, reliable, and quick to
-                            grow."
-                        </blockquote>
-                        <div class="flex items-center">
-                            <div
-                                class="w-16 h-16 rounded-full bg-grey-100 flex items-center justify-center mr-4"
-                            >
-                                <div
-                                    class="w-12 h-12 rounded-full overflow-hidden mr-4"
-                                >
-                                    <img
-                                        src="images/max.jpeg"
-                                        alt="Max Wechlser-Azen"
-                                        class="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </div>
-                            <div>
-                                <p class="font-bold text-gray-900">
-                                    Max Wechlser-Azen
-                                </p>
-                                <p class="text-gray-500 text-md">
-                                    Staff User Experience Researcher, Workiva
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-md">
-                        <blockquote class="text-gray-600 italic mb-6 text-md">
-                            "I’ve had the pleasure of working with Jess over the
-                            past year at Workiva, where she’s been a Research
-                            Intern — and to say
-                            <strong>
-                                she performs above her level would be an
-                                understatement.</strong
-                            >
-                            Jess is adept across a wide range of research
-                            methods and brings a level of
-                            <strong>
-                                rigor and thoughtfulness you’d expect from a
-                                much more tenured researcher.</strong
-                            >
-                            She’s fluent in stakeholder management, confidently
-                            partners with cross-functional teams, and has the
-                            judgment to identify, shape, and run studies
-                            independently. She doesn’t wait to be told what to
-                            do — she sees the opportunity, crafts the approach,
-                            and delivers meaningful insights. Beyond her skill
-                            set, Jess is a
-                            <strong>
-                                witty, engaged, and genuinely fun teammate. She
-                                raises the bar while also making the work
-                                enjoyable.</strong
-                            >
-                            I truly enjoy collaborating with her. Jess should be
-                            on anyone’s shortlist when hiring researchers. She’s
-                            an incredibly valuable addition to any team and has
-                            a very bright future ahead of her."
-                        </blockquote>
-                        <div class="flex items-center">
-                            <div
-                                class="w-16 h-16 rounded-full bg-grey-100 flex items-center justify-center mr-4"
-                            >
-                                <div
-                                    class="w-12 h-12 rounded-full overflow-hidden mr-4"
-                                >
-                                    <img
-                                        src="images/molly.jpeg"
-                                        alt="Molly Rempe"
-                                        class="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </div>
-                            <div>
-                                <p class="font-bold text-gray-900">
-                                    Molly Rempe
-                                </p>
-                                <p class="text-gray-500 text-md">
-                                    Senior Staff User Experience Researcher,
-                                    Workiva
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-sm">
-                        <blockquote class="text-gray-600 italic mb-6 text-md">
-                            "During our time together Jessica has proved to be
-                            bright, inquisitive and diligent in her work, except
-                            of course when she was in diapers, or going through
-                            puberty, and then she was a complete nightmare. Her
-                            collaboration and leadership skills are truly
-                            impressive, except when she refused to allow any
-                            visiting child to touch her things, screaming “MINE”
-                            at the top of her lungs. I am happy to report this
-                            habit did abate by the time she was fourteen.
-                            <br /><br />In closing, please hire Jessica if you
-                            need someone to fix the internet, run the company,
-                            or call her mother back—she’s the one. Please hire
-                            her immediately before I order her home to take over
-                            my life, because I miss her so much.
-                            <br /><br />Feel free to call me. I also have baby
-                            pictures."
-                        </blockquote>
-                        <div class="flex items-center">
-                            <div
-                                class="w-12 h-12 rounded-full overflow-hidden bg-purple-100 flex items-center justify-center mr-4"
-                            >
-                                <img
-                                    src="images/mom.jpeg"
-                                    alt="Suzanne Applegate"
-                                    class="w-full h-full object-cover"
-                                />
-                            </div>
-                            <div>
-                                <p class="font-bold text-gray-900">My Mom</p>
-                                <p class="text-gray-500 text-sm">
-                                    The person who made me this way
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+            <!-- recommendations -->
+            <section class="pt-4 pb-20">
+                <h2 class="text-2xl font-medium tracking-tight mb-8">Unpaid endorsements</h2>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <article>
+                        <p class="pull">Rigor and thoughtfulness you&rsquo;d expect from a much more tenured researcher.</p>
+                        <div class="mt-5 flex items-center gap-3"><img src="images/molly.jpeg" alt="" class="w-9 h-9 rounded-full object-cover" /><p class="text-sm"><span class="font-medium">Molly Rempe</span><br /><span class="text-gray-500">Senior Staff UXR, Workiva</span></p></div>
+                        <details class="mt-4"><summary>read the full recommendation</summary><p class="mt-3 text-sm text-gray-600 leading-relaxed">&ldquo;I&rsquo;ve had the pleasure of working with Jess over the past year at Workiva, where she&rsquo;s been a Research Intern &mdash; and to say <strong class="text-black font-medium">she performs above her level would be an understatement.</strong> Jess is adept across a wide range of research methods and brings a level of <strong class="text-black font-medium">rigor and thoughtfulness you&rsquo;d expect from a much more tenured researcher.</strong> She&rsquo;s fluent in stakeholder management, confidently partners with cross-functional teams, and has the judgment to identify, shape, and run studies independently. She doesn&rsquo;t wait to be told what to do &mdash; she sees the opportunity, crafts the approach, and delivers meaningful insights. Beyond her skill set, Jess is a <strong class="text-black font-medium">witty, engaged, and genuinely fun teammate. She raises the bar while also making the work enjoyable.</strong> I truly enjoy collaborating with her. Jess should be on anyone&rsquo;s shortlist when hiring researchers. She&rsquo;s an incredibly valuable addition to any team and has a very bright future ahead of her.&rdquo;</p></details>
+                    </article>
+                    <article>
+                        <p class="pull">She consistently showed up thoughtful, prepared, and ready to contribute.</p>
+                        <div class="mt-5 flex items-center gap-3"><img src="images/max.jpeg" alt="" class="w-9 h-9 rounded-full object-cover" /><p class="text-sm"><span class="font-medium">Max Wechlser-Azen</span><br /><span class="text-gray-500">Staff UXR, Workiva</span></p></div>
+                        <details class="mt-4"><summary>read the full recommendation</summary><p class="mt-3 text-sm text-gray-600 leading-relaxed">&ldquo;I worked closely with Jessica throughout her internship on the UXR team at Workiva. From the start, <strong class="text-black font-medium">she consistently showed up thoughtful, prepared, and ready to contribute.</strong> Jessica has a strong growth mindset and was always eager to learn. She asked sharp questions, came to the table with ideas, and actively sought feedback to improve. What stood out most was her <strong class="text-black font-medium">ability to navigate ambiguity.</strong> She could be dropped into a new space, quickly get up to speed, and propose clear, practical next steps. She executes with a high level of detail and care while still keeping the broader context in mind. Beyond her work, she is genuinely loved by the team. She collaborated easily, got along well with everyone, and brought a positive energy to the group. I would strongly recommend Jessica to any team looking for someone who is curious, reliable, and quick to grow.&rdquo;</p></details>
+                    </article>
+                    <article>
+                        <p class="pull">Please hire Jessica if you need someone to fix the internet, run the company, or call her mother back.</p>
+                        <div class="mt-5 flex items-center gap-3"><img src="images/mom.jpeg" alt="" class="w-9 h-9 rounded-full object-cover" /><p class="text-sm"><span class="font-medium">My Mom</span><br /><span class="text-gray-500">The person who made me this way</span></p></div>
+                        <details class="mt-4"><summary>read the full recommendation</summary><p class="mt-3 text-sm text-gray-600 leading-relaxed">&ldquo;During our time together Jessica has proved to be bright, inquisitive and diligent in her work, except of course when she was in diapers, or going through puberty, and then she was a complete nightmare. Her collaboration and leadership skills are truly impressive, except when she refused to allow any visiting child to touch her things, screaming &ldquo;MINE&rdquo; at the top of her lungs. I am happy to report this habit did abate by the time she was fourteen.<br /><br />In closing, please hire Jessica if you need someone to fix the internet, run the company, or call her mother back&mdash;she&rsquo;s the one. Please hire her immediately before I order her home to take over my life, because I miss her so much.<br /><br />Feel free to call me. I also have baby pictures.&rdquo;</p></details>
+                    </article>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
-        <footer class="py-20 bg-gray-50 border-t border-gray-100">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl font-bold mb-8">Let's Connect!</h2>
-                <div
-                    class="flex justify-center space-x-8 text-sm font-bold uppercase tracking-widest text-gray-500"
-                >
-                    <a
-                        href="https://www.linkedin.com/in/jessica-applegate-197b6b230/"
-                        class="hover:text-black transition-colors"
-                        >LinkedIn</a
-                    >
-                    <a
-                        href="mailto:jessicapplegate@gmail.com"
-                        class="hover:text-black transition-colors"
-                        >Email</a
-                    >
-                </div>
-                <p class="mt-12 text-gray-400 text-sm">
-                    &copy; 2026 Jessica Applegate.
-                </p>
-            </div>
+        <footer class="max-w-6xl mx-auto px-8 py-16 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 text-sm">
+            <p class="text-2xl font-medium tracking-tight">Let&rsquo;s commune.</p>
+            <div class="flex gap-8"><a href="https://www.linkedin.com/in/jessica-applegate-197b6b230/" target="_blank" rel="noopener" class="link">LinkedIn &nearr;</a><a href="mailto:jessicapplegate@gmail.com" class="link">Email &nearr;</a></div>
         </footer>
+        <p class="max-w-6xl mx-auto px-8 pb-10 text-xs text-gray-400">Illustrations from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener" class="hover:text-gray-600 transition-colors">Wikimedia Commons</a>.</p>
     </body>
 </html>
