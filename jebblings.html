@@ -577,6 +577,8 @@
         @keyframes blink { 50% { opacity: 0.2; } }
         .soon-big { font-size: 4.5rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin: 0; }
         .soon-big::after { content: "_"; color: var(--blue); animation: blink 1s steps(1) infinite; }
+        .soon-note a { color: var(--ink); border-bottom: 2px solid var(--blue); }
+        .soon-note a:hover { color: var(--blue); }
         .soon-note { font-size: 1.1rem; line-height: 1.5; color: #555; margin: 1rem 0 0; border-left: 3px solid var(--blue); padding-left: 1rem; }
 
         /* ---------- writing: two substacks ---------- */
@@ -830,7 +832,7 @@
                 <section class="panel p-tools">
                     <div class="soon">
                         <p class="soon-big">coming soon</p>
-                        <p class="soon-note">using ricochet to host my prompt a day tool and other things i&rsquo;ve vibe coded!</p>
+                        <p class="soon-note">using <a href="https://ricochet.rs/" target="_blank" rel="noopener">ricochet</a> to host my prompt a day tool and other things i&rsquo;ve vibe coded!</p>
                     </div>
                 </section>
 
