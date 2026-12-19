@@ -5,204 +5,118 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>About - Jessica Applegate</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
         <style>
-            body {
-                font-family: "Inter", sans-serif;
-                background-color: #ffffff;
-                color: #1a1a1a;
-                -webkit-font-smoothing: antialiased;
-            }
-            nav {
-                backdrop-filter: blur(10px);
-                background-color: rgba(255, 255, 255, 0.8);
-            }
-            h1 {
-                letter-spacing: -0.04em;
-                font-weight: 700;
-            }
-            html {
-                scroll-behavior: smooth;
-            }
+            :root { --ink: #111; --accent: #4a7ba3; --wash: #f3f6f9; }
+            html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+            html, body { overflow-x: clip; }
+            body { font-family: "Geist", system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+            ::selection { background: var(--accent); color: #fff; }
+            .navlink { color: #6b7280; transition: color 0.15s; }
+            .navlink:hover { color: var(--ink); }
+            .link { border-bottom: 1px solid #d1d5db; transition: color 0.15s, border-color 0.15s; }
+            .link:hover { color: var(--accent); border-color: var(--accent); }
+            .eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9ca3af; font-weight: 500; }
+            .accent { color: var(--accent); }
+            .tattoo { position: fixed; z-index: -1; left: 0; bottom: 9vh; height: 76vh; opacity: 0.08; mix-blend-mode: multiply; pointer-events: none; user-select: none; }
+
+            /* side index: shows where you are, links to each section */
+            .toc a { display: block; padding: 0.4rem 0 0.4rem 1rem; margin-left: -1px; border-left: 1px solid transparent; color: #9ca3af; font-size: 0.9rem; transition: color 0.15s, border-color 0.15s; }
+            .toc a:hover { color: var(--ink); border-color: #111; }
+            body:has(#overview:target) .toc a[href="#overview"],
+            body:has(#understand:target) .toc a[href="#understand"],
+            body:has(#research:target) .toc a[href="#research"],
+            body:has(#outcome:target) .toc a[href="#outcome"],
+            body:has(#takeaways:target) .toc a[href="#takeaways"] { color: var(--accent); border-color: var(--accent); }
+
+            /* text */
+            .prose p, .prose li { color: #374151; line-height: 1.7; }
+            .prose strong { color: #111; font-weight: 600; }
+            h2.sec { font-size: 1.9rem; font-weight: 500; letter-spacing: -0.02em; }
+            h3.sub { font-size: 1.3rem; font-weight: 500; letter-spacing: -0.015em; }
+            .tag { display: inline-block; font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid #e5e7eb; color: #4b5563; transition: border-color 0.15s, color 0.15s; }
+            .tag:hover { border-color: var(--accent); color: var(--accent); }
+            .stat { font-size: 2.6rem; font-weight: 500; letter-spacing: -0.03em; color: var(--accent); line-height: 1; }
+
+            /* images */
+            .shot { border-radius: 14px; border: 1px solid #ececec; background: #fff; transition: box-shadow 0.3s, transform 0.3s; }
+            .shot:hover { box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08); transform: translateY(-2px); }
+            figcaption, .cap { font-size: 0.8rem; color: #9ca3af; margin-top: 0.6rem; }
+
+            /* quotes and callouts */
+            blockquote { border-left: 2px solid var(--accent); padding-left: 1.25rem; font-size: 1.25rem; line-height: 1.5; letter-spacing: -0.01em; }
+            blockquote cite { display: block; margin-top: 0.5rem; font-size: 0.8rem; font-style: normal; color: #9ca3af; }
+            .callout { background: var(--wash); border-radius: 14px; padding: 1.75rem 2rem; }
+
+            /* tables: thin rules, no boxes */
+            table.clean { width: 100%; font-size: 0.92rem; text-align: left; }
+            table.clean th { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; font-weight: 500; padding: 0 1rem 0.75rem 0; border-bottom: 1px solid #111; }
+            table.clean td { padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid #e5e7eb; color: #374151; vertical-align: top; }
+            table.clean td:first-child { color: #111; font-weight: 500; }
+            table.clean tr { transition: background 0.15s; }
+            table.clean tbody tr:hover { background: var(--wash); }
+
+            /* survey bars */
+            .bar { display: flex; height: 1.75rem; border-radius: 6px; overflow: hidden; font-size: 0.75rem; font-weight: 500; }
+            .bar .c { background: var(--accent); color: #fff; display: flex; align-items: center; padding-left: 0.5rem; }
+            .bar .n { background: #e5e7eb; }
+            .bar .u { background: #cddbe7; color: #2f5677; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; }
+            .key { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.05em; }
         </style>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-XBKCQCB5FH');
+        </script>
     </head>
-    <!-- Google tag (gtag.js) -->
-    <script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"
-    ></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag("js", new Date());
+    <body>
+        <img src="images/ink/bat-flying.jpg" alt="" aria-hidden="true" class="tattoo" style="height: auto; width: 46vw" />
 
-        gtag("config", "G-XBKCQCB5FH");
-    </script>
-    <body class="selection:bg-blue-100 selection:text-blue-900">
-        <nav class="fixed top-0 w-full z-50 py-6">
-            <div
-                class="container mx-auto px-6 flex justify-between items-center"
-            >
-                <a href="/" class="text-xl font-bold tracking-tighter"
-                    >Jessica Applegate</a
-                >
-                <div
-                    class="hidden md:flex items-center space-x-10 text-sm font-medium text-gray-500"
-                >
-                    <a
-                        href="/#projects"
-                        class="hover:text-black transition-colors"
-                        >Work</a
-                    >
-                    <a
-                        href="about.html"
-                        class="hover:text-black transition-colors"
-                        >About</a
-                    >
-                    <a href="jebblings.html" class="hover:text-black transition-colors">Jebblings</a>
-                    <a
-                        href="https://docs.google.com/document/d/15MfiJ6FZPKg8WslcF1OjXYO_8v2TTUzG/edit"
-                        target="_blank"
-                        class="px-5 py-2.5 bg-black text-white rounded-full hover:bg-gray-800 transition-all"
-                        >Resume</a
-                    >
-                </div>
+        <header class="sticky top-0 z-50 bg-white/90 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between">
+                <a href="/" class="font-semibold tracking-tight">Jessica Applegate</a>
+                <nav class="flex items-center gap-8 text-sm">
+                    <a href="/#work" class="navlink">Work</a>
+                    <a href="about.html" class="navlink" style="color: var(--ink)">About</a>
+                    <a href="jebblings.html" class="navlink">Jebblings</a>
+                    <a href="https://docs.google.com/document/d/15MfiJ6FZPKg8WslcF1OjXYO_8v2TTUzG/edit" target="_blank" rel="noopener" class="px-5 py-2 rounded-full bg-black text-white hover:bg-gray-800 transition-colors">Resume</a>
+                </nav>
             </div>
-        </nav>
+        </header>
 
-        <section class="pt-40 pb-24 md:pt-52 md:pb-32">
-            <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                    <!-- Image Collage Column -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="col-span-2">
-                            <img
-                                src="images/jesstable.jpg"
-                                alt="Jessica at a table"
-                                class="shadow-lg w-full object-cover aspect-[4/3]"
-                            />
-                        </div>
-                        <div>
-                            <img
-                                src="images/jebnjosi.jpg"
-                                alt="Jessica and a friend"
-                                class="shadow-lg w-full object-cover aspect-square"
-                            />
-                        </div>
-                        <div>
-                            <img
-                                src="images/image10.jpeg"
-                                alt="two cats in a tub"
-                                class="shadow-lg w-full object-cover aspect-square"
-                            />
+        <main class="prose max-w-6xl mx-auto px-8 pt-16 pb-24">
+            <div class="grid md:grid-cols-12 gap-12 md:gap-16 items-start">
+                <div class="md:col-span-7">
+                    <h1 class="text-5xl md:text-6xl font-medium tracking-tight leading-[1.04] text-gray-900">About Me</h1>
+                    <p class="mt-8 text-2xl text-gray-700">one sec deciding what else i haven't disclosed. brb</p>
+
+                    <div class="mt-10 border-t border-gray-200 pt-6">
+                        <p class="eyebrow">Contact</p>
+                        <div class="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+                            <a href="mailto:jessicapplegate@gmail.com" class="link">jessicapplegate@gmail.com &nearr;</a>
+                            <a href="https://www.linkedin.com/in/jessica-applegate-197b6b230/" target="_blank" rel="noopener" class="link">LinkedIn &nearr;</a>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Text Content Column -->
-                    <div class="prose lg:prose-xl max-w-none space-y-8">
-                        <h1 class="text-5xl md:text-6xl mb-8 text-blue-800">
-                            About Me
-                        </h1>
-
-                        <p>
-                            I'm <strong>Jess</strong>, I recently graduated with
-                            my Master's in
-                            <strong
-                                >Human-Centered Design & Engineering
-                                (HCDE)</strong
-                            >
-                            from the University of Washington. I'm a
-                            <strong>UX Researcher</strong> by day at
-                            <strong>Paradigm</strong>, and a cat lady by night.
-                        </p>
-
-                        <p>
-                            Before diving into research, I got my 'professional'
-                            start in the high-pressure world of
-                            restaurants—working front of house at award winning
-                            taquerias and Michelin-starred fine-dining
-                            institutions.
-                        </p>
-
-                        <p>
-                            I'm originally from Georgia, but have lived in 5 US
-                            states! Reach out if you want restaurant recs in
-                            Portland, ME, Richmond, VA, Atlanta, GA, or in
-                            Seattle, WA.
-                        </p>
-
-                        <h3 class="font-bold text-2xl mt-12 mb-4 text-blue-800">
-                            Beyond Work
-                        </h3>
-                        <ul class="list-disc list-inside">
-                            <p>
-                                I’m in the gym at least four days a week or
-                                playing mermaid (I started swimming
-                                competitively in 3rd grade!) I'm a proud 'cat
-                                mom' to Juice and Onion, who (unsuccessfully)
-                                try to help me with my research and a recent
-                                newlywed to Josiah who tries to (unsuccessfully)
-                                fold our laundry.
-                            </p>
-                        </ul>
-
-                        <h2 class="font-bold text-3xl mt-16 mb-6 text-blue-800">
-                            Contact
-                        </h2>
-                        <ul class="list-none space-y-2">
-                            <li>
-                                <strong>Email:</strong>
-                                <a href="mailto:jessicapplegate@gmail.com"
-                                    >jessicapplegate@gmail.com</a
-                                >
-                            </li>
-                            <li class="flex items-center space-x-3">
-                                <a
-                                    href="https://www.linkedin.com/in/jessica-applegate-197b6b230/"
-                                    target="_blank"
-                                    class="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-2"
-                                >
-                                    <i
-                                        class="fa-brands fa-linkedin text-xl"
-                                    ></i>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="md:col-span-5 grid grid-cols-2 gap-4">
+                    <img src="images/jess-hair-up.jpg" alt="Jessica in sunglasses, tying her hair up on a city street" class="shot col-span-2 w-full object-cover aspect-[3/2]" />
+                    <img src="images/jebnjosi.jpg" alt="Jessica and her husband, Josiah" class="shot w-full object-cover aspect-square" />
+                    <img src="images/image10.jpeg" alt="Juice and Onion, two cats in a tub" class="shot w-full object-cover aspect-square" />
                 </div>
             </div>
-        </section>
+        </main>
 
-        <footer class="py-20 bg-gray-50 border-t border-gray-100">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl font-bold mb-8">Let's Connect!</h2>
-                <div
-                    class="flex justify-center space-x-8 text-sm font-bold uppercase tracking-widest text-gray-500"
-                >
-                    <a
-                        href="https://www.linkedin.com/in/jessica-applegate-197b6b230/"
-                        class="hover:text-black transition-colors"
-                        >LinkedIn</a
-                    >
-                    <a
-                        href="mailto:jessicapplegate@gmail.com"
-                        class="hover:text-black transition-colors"
-                        >Email</a
-                    >
-                </div>
-                <p class="mt-12 text-gray-400 text-sm">
-                    &copy; 2026 Jessica Applegate.
-                </p>
-            </div>
+        <footer class="max-w-6xl mx-auto px-8 py-16 border-t border-gray-200 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 text-sm">
+            <p class="text-2xl font-medium tracking-tight">Let&rsquo;s commune.</p>
+            <div class="flex gap-8"><a href="https://www.linkedin.com/in/jessica-applegate-197b6b230/" target="_blank" rel="noopener" class="link">LinkedIn &nearr;</a><a href="mailto:jessicapplegate@gmail.com" class="link">Email &nearr;</a></div>
         </footer>
+        <p class="max-w-6xl mx-auto px-8 pb-10 text-xs text-gray-400">Illustrations from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener" class="hover:text-gray-600 transition-colors">Wikimedia Commons</a>.</p>
     </body>
 </html>
