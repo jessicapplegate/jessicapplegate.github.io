@@ -29,7 +29,8 @@
             body:has(#understand:target) .toc a[href="#understand"],
             body:has(#research:target) .toc a[href="#research"],
             body:has(#outcome:target) .toc a[href="#outcome"],
-            body:has(#takeaways:target) .toc a[href="#takeaways"] { color: var(--accent); border-color: var(--accent); }
+            body:has(#takeaways:target) .toc a[href="#takeaways"],
+            body:has(#appendix:target) .toc a[href="#appendix"] { color: var(--accent); border-color: var(--accent); }
 
             /* text */
             .prose p, .prose li { color: #374151; line-height: 1.7; }
@@ -64,6 +65,7 @@
             .bar .n { background: #e5e7eb; }
             .bar .u { background: #cddbe7; color: #2f5677; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; }
             .key { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.05em; }
+                    details.appx summary::-webkit-details-marker { display: none; }
         </style>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBKCQCB5FH"></script>
@@ -80,7 +82,7 @@
 
         <header class="sticky top-0 z-50 bg-white/90 backdrop-blur">
             <div class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between">
-                <a href="/" class="font-semibold tracking-tight">Jessica Applegate</a>
+                <a href="/" class="text-xl font-semibold tracking-tight">Jessica Applegate</a>
                 <nav class="flex items-center gap-8 text-sm">
                     <a href="/#work" class="navlink">Work</a>
                     <a href="about.html" class="navlink">About</a>
@@ -99,13 +101,13 @@
                     <a href="#research">Research</a>
                     <a href="#outcome">Outcome &amp; Impact</a>
                     <a href="#takeaways">Takeaways</a>
+                    <a href="#appendix">Appendix</a>
                 </nav>
             </aside>
 
             <main class="prose min-w-0">
                 <!-- title -->
-                <a href="/#work" class="text-sm navlink">&larr; All work</a>
-                <h1 class="mt-6 text-4xl md:text-5xl font-medium tracking-tight leading-[1.08]">
+                <h1 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.08]">
                     <span class="accent">UW Medicine:</span> Pivoting from a Digital App to a Healthcare Service
                 </h1>
                 <p class="mt-6 text-lg max-w-3xl">
@@ -207,7 +209,6 @@
                         </p>
                     </div>
 
-                    <img src="images/icup-slide-who-we-are.png" alt="Who we are: sponsor, participants, our role and how might we" class="shot w-full mt-10" />
 
                     <ul class="mt-10 space-y-3 list-disc pl-4 marker:text-gray-300">
                         <li><strong>Literature Review:</strong> Midstream device trials, including an RCT with n=1,264, showed device design alone hasn't fixed contamination. <strong>The participant experience is the missing data.</strong></li>
@@ -215,18 +216,11 @@
                         <li><strong>Design Constraints:</strong> IRB and HIPAA requirements which included a fixed 3-round study protocol and a 4-hour sample viability window.</li>
                     </ul>
 
-                    <h3 class="sub mt-16">Jobs-to-be-Done</h3>
-                    <p class="mt-3">
-                        We framed needs for two groups: <strong>patients</strong>, who want to give a sample with ease, and the <strong>care team</strong>, who need a clean sample to properly treat UTIs.
-                    </p>
-                    <img src="images/icup-slide-jtbd.png" alt="Jobs-to-be-Done for patients and the care team" class="shot w-full mt-6" />
-
                     <h3 class="sub mt-16">Design Principles</h3>
                     <p class="mt-3">
                         Four principles kept every decision anchored to the participant:
                         <strong>Inclusive, Easy to Understand, Empathetic, and Private.</strong>
                     </p>
-                    <img src="images/icup-slide-design-principles.png" alt="The four iCUP design principles" class="shot w-full mt-6" />
                 </section>
 
                 <!-- RESEARCH -->
@@ -262,7 +256,6 @@
                         Using storyboarding, we mapped 10 participant journey moments from the box arriving to the sample
                         being returned back to the lab. This helped us understand key moments where questions would emerge and how our solution could mitigate them.
                     </p>
-                    <img src="images/icup-process.png" alt="Our process: Discover, Define and Develop, with storyboard sketches and early kit prototypes" class="shot w-full mt-6" />
 
                     <h3 class="sub mt-16">Survey Findings that Changed our Approach</h3>
 
@@ -347,29 +340,7 @@
                 <section id="outcome" class="pt-24">
                     <h2 class="sec">Outcome &amp; Impact</h2>
 
-                    <h3 class="sub mt-8">What We Explored First: The App</h3>
-                    <p class="mt-3">
-                        We started our design with the prescribed solution—an app where users narrated their experience giving an at-home urine sample. We initially mapped the happy path for each collection cycle and
-                        designed MyCap screens that showed which round and device came next before deciding to pivot towards a physical service design solution.
-                    </p>
-                    <img src="images/icup-happy-path.png" alt="Happy-path workflow for one collection cycle" class="shot w-full mt-6" />
-                    <div class="mt-8 grid grid-cols-2 gap-6 max-w-md mx-auto">
-                        <figure>
-                            <img src="images/icup-app-home.png" alt="App home screen showing round progress" class="shot w-full" />
-                            <figcaption class="text-center">App home</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="images/icup-app-survey-question.png" alt="Post-collection survey question" class="shot w-full" />
-                            <figcaption class="text-center">Post-collection question</figcaption>
-                        </figure>
-                    </div>
-                    <p class="mt-8">
-                        The mapping showed that <strong>the step telling users to "set the phone aside" was doing
-                        the most work.</strong> That matched the survey: the phone helps before and after
-                        collection.
-                    </p>
-
-                    <h3 class="sub mt-16">The Pivot: From a Digital App to a Healthcare Service</h3>
+                    <h3 class="sub mt-8">The Pivot: From a Digital App to a Healthcare Service</h3>
                     <p class="mt-3">
                         The research showed the hardest problems weren't on a screen. They were in
                         <strong>unpacking a box, reading instructions in a cramped bathroom, keeping track of three
@@ -394,7 +365,135 @@
                         </table>
                     </div>
 
-                    <h3 class="sub mt-16">Bridging Digital Design into the Physical World</h3>
+                    <h3 class="sub mt-16">Final Deliverables</h3>
+                    <div class="mt-6 grid md:grid-cols-3 gap-8">
+                        <div class="border-t border-gray-900 pt-4">
+                            <span class="tag">Survey</span>
+                            <p class="mt-3 font-medium text-gray-900">Usability Question Package</p>
+                            <p class="mt-2 text-sm">Pre-screening and post-collection question sets for each device, plus photo-upload instructions, in plain language.</p>
+                        </div>
+                        <div class="border-t border-gray-900 pt-4">
+                            <span class="tag">Physical</span>
+                            <p class="mt-3 font-medium text-gray-900">Study Kit</p>
+                            <p class="mt-2 text-sm">Packaging grouped by day and color-coded by device (A, B, C), with labels, info cards, stickers and vial labels.</p>
+                        </div>
+                        <div class="border-t border-gray-900 pt-4">
+                            <span class="tag">Print</span>
+                            <p class="mt-3 font-medium text-gray-900">Tri-fold Overview Guide</p>
+                            <p class="mt-2 text-sm">Checklist format with day-based headers, a support line and a QR code to start in MyCap.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <p class="eyebrow accent mb-3">The Complete Print System</p>
+                            <img src="images/icup-print-system.png" alt="Lid panel, tri-fold guide, A/B/C collection cards, device stickers and vial labels" class="shot w-full" />
+                        <p class="mt-4 text-sm">All kit cards, labels and the poster are in the <a href="#appendix" class="link">appendix</a>.</p>
+                    </div>
+                </section>
+
+                <!-- TAKEAWAYS -->
+                <section id="takeaways" class="pt-24">
+                    <h2 class="sec">Takeaways</h2>
+                    <ol class="mt-6 border-t border-gray-900">
+                        <li class="flex gap-6 py-7 border-b border-gray-200">
+                            <span class="text-lg font-medium accent w-8 shrink-0">01</span>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Question that you are solving for the right problem.</p>
+                                <p class="mt-2">The brief from our sponsor handed us a solution and it was up to us to investigate that it was solving the right thing. Through research, discussions with our sponsor, help from our instructor (Linda Wagner), we were able to find direction after uncovering the problem we were actually solving—helping Dr. Chandru's lab complete their study in accordance to IRB constraints. We framed our solution around the decision that needed to be made: <strong>how do participants contaminate samples, and how can Dr. Chandru's lab capture that without being in the room?</strong> Reframing our problem helped us define our design direction for our service design solution.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 py-7 border-b border-gray-200">
+                            <span class="text-lg font-medium accent w-8 shrink-0">02</span>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Use research to de-risk decisions.</p>
+                                <p class="mt-2">Before anyone designed a screen, we ran a survey to test the assumption that people would talk to their phone mid-collection. <strong>Thirteen responses, analyzed in R, invalidated this assumption</strong>, before our team spent a quarter building for it.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 py-7 border-b border-gray-200">
+                            <span class="text-lg font-medium accent w-8 shrink-0">03</span>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Navigate ambiguity by reducing it.</p>
+                                <p class="mt-2">The sponsor's timeline, IRB status and study design kept shifting. Instead of waiting for certainty, we <strong>scoped to what the study needed no matter what changed</strong>: a reusable survey package and a kit that would work for any device.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 py-7 border-b border-gray-200">
+                            <span class="text-lg font-medium accent w-8 shrink-0">04</span>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Influence without authority.</p>
+                                <p class="mt-2">Changing a sponsor's core concept is a stakeholder problem as much as a research one. I <strong>brought evidence and an alternative</strong>, and framed the pivot around her goal of reliable data. She approved it the same meeting.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-6 py-7 border-b border-gray-200">
+                            <span class="text-lg font-medium accent w-8 shrink-0">05</span>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Build research infrastructure that outlasts the project.</p>
+                                <p class="mt-2">During the first few weeks of the project, we knew that the lab team needed to be able to leverage our deliverable for their study. We made sure that REDCap (and the MyCap app) were at the center of what we created. <strong>The question sets we designed in MyCap are modular</strong> to enable the lab team to reuse and re-organize after we handed our project over. We wanted this solution to be usable and useful for our sponsor and her lab team after handoff.</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="callout mt-12">
+                        <p class="eyebrow accent">What I'd Measure Next</p>
+                        <p class="mt-2">The real test is the study itself. I'd pair each participant's survey ratings with their <strong>lab contamination results by device</strong>, to see whether perceived ease predicts a clean sample. I'd also track <strong>kit completion and on-time return rates</strong> as the service's own success metrics.</p>
+                    </div>
+                </section>
+
+                <!-- APPENDIX -->
+                <section id="appendix" class="pt-24">
+                    <h2 class="sec">Appendix</h2>
+                    <p class="mt-3 text-sm">The full artifacts behind the case study. Open any section.</p>
+                    <div class="mt-6 border-t border-gray-900">
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Framing: Who We Are, Jobs-to-be-Done &amp; Design Principles<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <img src="images/icup-slide-who-we-are.png" alt="Who we are: sponsor, participants, our role and how might we" class="shot w-full mt-10" />
+<h3 class="sub mt-2">Jobs-to-be-Done</h3>
+                    <p class="mt-3">
+                        We framed needs for two groups: <strong>patients</strong>, who want to give a sample with ease, and the <strong>care team</strong>, who need a clean sample to properly treat UTIs.
+                    </p>
+                    <img src="images/icup-slide-jtbd.png" alt="Jobs-to-be-Done for patients and the care team" class="shot w-full mt-6" />
+
+                    
+<img src="images/icup-slide-design-principles.png" alt="The four iCUP design principles" class="shot w-full mt-6" />
+                        </div>
+                    </details>
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Process &amp; Storyboard<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <img src="images/icup-process.png" alt="Our process: Discover, Define and Develop, with storyboard sketches and early kit prototypes" class="shot w-full mt-6" />
+                        </div>
+                    </details>
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">The App We Explored First<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <h3 class="sub mt-2">What We Explored First: The App</h3>
+                    <p class="mt-3">
+                        We started our design with the prescribed solution—an app where users narrated their experience giving an at-home urine sample. We initially mapped the happy path for each collection cycle and
+                        designed MyCap screens that showed which round and device came next before deciding to pivot towards a physical service design solution.
+                    </p>
+                    <img src="images/icup-happy-path.png" alt="Happy-path workflow for one collection cycle" class="shot w-full mt-6" />
+                    <div class="mt-8 grid grid-cols-2 gap-6 max-w-md mx-auto">
+                        <figure>
+                            <img src="images/icup-app-home.png" alt="App home screen showing round progress" class="shot w-full" />
+                            <figcaption class="text-center">App home</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/icup-app-survey-question.png" alt="Post-collection survey question" class="shot w-full" />
+                            <figcaption class="text-center">Post-collection question</figcaption>
+                        </figure>
+                    </div>
+                    <p class="mt-8">
+                        The mapping showed that <strong>the step telling users to "set the phone aside" was doing
+                        the most work.</strong> That matched the survey: the phone helps before and after
+                        collection.
+                    </p>
+
+                    
+                        </div>
+                    </details>
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Digital Patterns in Physical Form<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <h3 class="sub mt-2">Bridging Digital Design into the Physical World</h3>
                     <p class="mt-3">
                         We didn't leave our digital skills behind. <strong>We translated familiar interface patterns
                         into paper, packaging and labels</strong>, so the physical kit works the way a well-designed
@@ -414,7 +513,13 @@
                         </table>
                     </div>
 
-                    <h3 class="sub mt-16">Iterations from Testing</h3>
+                    
+                        </div>
+                    </details>
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Iterations from Testing<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <h3 class="sub mt-2">Iterations from Testing</h3>
                     <p class="mt-3">
                         The overview guide went through three rounds: a dense single sheet, two competing concepts
                         tested in class, and a final tri-fold.
@@ -447,26 +552,13 @@
                         </table>
                     </div>
 
-                    <h3 class="sub mt-16">Final Deliverables</h3>
-                    <div class="mt-6 grid md:grid-cols-3 gap-8">
-                        <div class="border-t border-gray-900 pt-4">
-                            <span class="tag">Survey</span>
-                            <p class="mt-3 font-medium text-gray-900">Usability Question Package</p>
-                            <p class="mt-2 text-sm">Pre-screening and post-collection question sets for each device, plus photo-upload instructions, in plain language.</p>
+                    
                         </div>
-                        <div class="border-t border-gray-900 pt-4">
-                            <span class="tag">Physical</span>
-                            <p class="mt-3 font-medium text-gray-900">Study Kit</p>
-                            <p class="mt-2 text-sm">Packaging grouped by day and color-coded by device (A, B, C), with labels, info cards, stickers and vial labels.</p>
-                        </div>
-                        <div class="border-t border-gray-900 pt-4">
-                            <span class="tag">Print</span>
-                            <p class="mt-3 font-medium text-gray-900">Tri-fold Overview Guide</p>
-                            <p class="mt-2 text-sm">Checklist format with day-based headers, a support line and a QR code to start in MyCap.</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-14 space-y-16">
+                    </details>
+                    <details class="appx group border-b border-gray-200">
+                        <summary class="flex justify-between items-center py-5 cursor-pointer list-none text-lg font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Kit Details: Box, Cards, Labels &amp; Poster<span class="text-gray-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span></summary>
+                        <div class="pb-10">
+                        <div class="space-y-16">
                         <div>
                             <p class="eyebrow accent mb-3">Box Interior</p>
                             <img src="images/icup-box-interior.png" alt="Box interior with the What's Inside lid above the Day 1, Day 2 and Day 3 kits" class="shot w-full max-w-2xl" />
@@ -532,10 +624,7 @@
                                 <img src="images/icup-label-c.png" alt="Collection C kit label" class="shot w-full" />
                             </div>
                         </div>
-                        <div>
-                            <p class="eyebrow accent mb-3">The Complete Print System</p>
-                            <img src="images/icup-print-system.png" alt="Lid panel, tri-fold guide, A/B/C collection cards, device stickers and vial labels" class="shot w-full" />
-                        </div>
+                        
                         <div>
                             <p class="eyebrow accent mb-3">Final Poster</p>
                             <a href="images/icup-poster.png" target="_blank">
@@ -544,53 +633,16 @@
                             <p class="cap">click to open full size</p>
                         </div>
                     </div>
-                </section>
-
-                <!-- TAKEAWAYS -->
-                <section id="takeaways" class="pt-24">
-                    <h2 class="sec">Takeaways</h2>
-                    <ol class="mt-6 border-t border-gray-900">
-                        <li class="flex gap-6 py-7 border-b border-gray-200">
-                            <span class="text-lg font-medium accent w-8 shrink-0">01</span>
-                            <div>
-                                <p class="text-lg font-medium text-gray-900">Question that you are solving for the right problem.</p>
-                                <p class="mt-2">The brief from our sponsor handed us a solution and it was up to us to investigate that it was solving the right thing. Through research, discussions with our sponsor, help from our instructor (Linda Wagner), we were able to find direction after uncovering the problem we were actually solving—helping Dr. Chandru's lab complete their study in accordance to IRB constraints. We framed our solution around the decision that needed to be made: <strong>how do participants contaminate samples, and how can Dr. Chandru's lab capture that without being in the room?</strong> Reframing our problem helped us define our design direction for our service design solution.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-6 py-7 border-b border-gray-200">
-                            <span class="text-lg font-medium accent w-8 shrink-0">02</span>
-                            <div>
-                                <p class="text-lg font-medium text-gray-900">Use research to de-risk decisions.</p>
-                                <p class="mt-2">Before anyone designed a screen, we ran a survey to test the assumption that people would talk to their phone mid-collection. <strong>Thirteen responses, analyzed in R, invalidated this assumption</strong>, before our team spent a quarter building for it.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-6 py-7 border-b border-gray-200">
-                            <span class="text-lg font-medium accent w-8 shrink-0">03</span>
-                            <div>
-                                <p class="text-lg font-medium text-gray-900">Navigate ambiguity by reducing it.</p>
-                                <p class="mt-2">The sponsor's timeline, IRB status and study design kept shifting. Instead of waiting for certainty, we <strong>scoped to what the study needed no matter what changed</strong>: a reusable survey package and a kit that would work for any device.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-6 py-7 border-b border-gray-200">
-                            <span class="text-lg font-medium accent w-8 shrink-0">04</span>
-                            <div>
-                                <p class="text-lg font-medium text-gray-900">Influence without authority.</p>
-                                <p class="mt-2">Changing a sponsor's core concept is a stakeholder problem as much as a research one. I <strong>brought evidence and an alternative</strong>, and framed the pivot around her goal of reliable data. She approved it the same meeting.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-6 py-7 border-b border-gray-200">
-                            <span class="text-lg font-medium accent w-8 shrink-0">05</span>
-                            <div>
-                                <p class="text-lg font-medium text-gray-900">Build research infrastructure that outlasts the project.</p>
-                                <p class="mt-2">During the first few weeks of the project, we knew that the lab team needed to be able to leverage our deliverable for their study. We made sure that REDCap (and the MyCap app) were at the center of what we created. <strong>The question sets we designed in MyCap are modular</strong> to enable the lab team to reuse and re-organize after we handed our project over. We wanted this solution to be usable and useful for our sponsor and her lab team after handoff.</p>
-                            </div>
-                        </li>
-                    </ol>
-                    <div class="callout mt-12">
-                        <p class="eyebrow accent">What I'd Measure Next</p>
-                        <p class="mt-2">The real test is the study itself. I'd pair each participant's survey ratings with their <strong>lab contamination results by device</strong>, to see whether perceived ease predicts a clean sample. I'd also track <strong>kit completion and on-time return rates</strong> as the service's own success metrics.</p>
+                
+                        </div>
+                    </details>
                     </div>
                 </section>
+
+                <!-- NEXT PROJECT -->
+                <div class="mt-16 flex justify-end">
+                    <a href="workiva.html" class="group inline-flex items-center gap-2 text-sm font-medium text-gray-900 hover:text-[color:var(--accent)] transition-colors">Next project <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span></a>
+                </div>
             </main>
         </div>
 
